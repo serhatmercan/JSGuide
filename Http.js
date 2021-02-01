@@ -77,6 +77,7 @@ form.addEventListener('submit', event => {
     createPost(enteredTitle, enteredContent);
 });
 
+// Delete Data
 postList.addEventListener('click', event => {
     if (event.target.tagName === 'BUTTON') {
         const postId = event.target.closest('li').id;
