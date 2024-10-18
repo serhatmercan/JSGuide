@@ -9,11 +9,11 @@ window.close(); // Close the Current Window
 // LOCATION
 location.href = "https://google.com.tr"; // Go To The Page
 
-const sCurrentHref = window.location.href; // "https://example.com/"
-const sCurrentHostname = window.location.hostname; // "example.com"
-const sCurrentPathname = window.location.pathname; // "/W3/Index.html"
-const sCurrentProtocol = window.location.protocol; // "https:"
-const sCurrentPort = window.location.port; // ""
+const sCurrentHref = window.location.href; 			// "https://example.com/"
+const sCurrentHostname = window.location.hostname; 	// "example.com"
+const sCurrentPathname = window.location.pathname; 	// "/W3/Index.html"
+const sCurrentProtocol = window.location.protocol; 	// "https:"
+const sCurrentPort = window.location.port; 			// ""
 
 window.location.assign("https://www.w3schools.com"); // Open Page in Current Page
 
