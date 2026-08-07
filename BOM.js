@@ -9,7 +9,7 @@ window.close(); // Close the Current Window
 // LOCATION
 location.href = "https://google.com.tr"; // Go To The Page
 
-const sCurrentHref = window.location.href; 			// "https://example.com/"
+const sCurrentHref = window.location.href; 			// "https://example.com/Index.html?param=value"
 const sCurrentHostname = window.location.hostname; 	// "example.com"
 const sCurrentPathname = window.location.pathname; 	// "/W3/Index.html"
 const sCurrentProtocol = window.location.protocol; 	// "https:"
@@ -80,7 +80,8 @@ clearTimeout(oTime);
 // Create & Stop Current Time
 // HTML = <p id="demo"/>
 const oIntervalTime = setInterval(() => {
-	document?.getElementById("demo")?.innerHTML = new Date().toLocaleTimeString();
+	const oDemo = document?.getElementById("demo");
+	if (oDemo) oDemo.innerHTML = new Date().toLocaleTimeString(); // NOTE: `?.` cannot be used as an assignment target
 }, 1000);
 
 clearInterval(oIntervalTime);
