@@ -83,10 +83,10 @@ withTimeLimit(resolveAfter(1, "in time"), 50);                                  
 withTimeLimit(resolveAfter(50, "too late"), 5).catch(oError => oError.message);  // => no result after 5 ms
 
 // Empty Input
-Promise.all([]);                                    // => []
-Promise.allSettled([]);                             // => []
-Promise.any([]).catch(oError => oError.name);       // => AggregateError
-Promise.race([Promise.race([]), "still pending"]);  // => still pending (an empty race never settles)
+Promise.all([]);                               // => []
+Promise.allSettled([]);                        // => []
+Promise.any([]).catch(oError => oError.name);  // => AggregateError
+Promise.race([Promise.race([]), "fallback"]);  // => fallback (an empty race never settles)
 
 // Functions Are Values, Not Operations
 const loadPrice = async () => 10;
