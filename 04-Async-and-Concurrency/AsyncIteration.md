@@ -74,13 +74,14 @@ An async generator handles its requests in a queue. Two `next()` calls at once d
 
 ## Performance
 
-Measured on one computer, time per item in a loop over 100,000 items, median of 7 runs:
+Measured on one computer, time per item in a loop over 100,000 items. Two series of 7 runs; the table shows the range of
+their medians:
 
 | Loop on Windows 11 | Node.js 24.24 | Node.js 26.15 |
 |---|---:|---:|
-| `for...of` over an array | 0.02 µs | 0.02 µs |
-| `for await...of` over the same array | 0.15 µs | 0.14 µs |
-| `for await...of` over an async generator | 0.18 µs | 0.14 µs |
+| `for...of` over an array | 17 ns | 15 ns |
+| `for await...of` over the same array | 143 to 152 ns | 137 to 147 ns |
+| `for await...of` over an async generator | 148 to 176 ns | 126 to 139 ns |
 
 This matters only when the items are already in memory. If a step waits for the network, it disappears.
 

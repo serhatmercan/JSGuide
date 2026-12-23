@@ -43,6 +43,9 @@ no such promise: compilers and processors may change the order, and a loop on a 
 `Atomics.wait(aShared, 0, 0)` sleeps only if the cell still holds 0, so a wake-up between the check and the sleep is not
 lost. It blocks the whole thread, including its event loop. `Atomics.waitAsync` returns a promise instead.
 
+In a project a worker lives in its own file, loaded with `new Worker(new URL("./worker.js", import.meta.url))`; the
+examples send the code as text only to keep one file per topic.
+
 ## Trade-offs
 
 - **Messages or shared memory:** messages cannot race. Shared memory is faster for large data, but every access needs a
@@ -71,16 +74,18 @@ lost. It blocks the whole thread, including its event loop. `Atomics.waitAsync` 
 
 ## Performance
 
-Measured on one computer, time until the worker has answered, median of 7 runs with 64 MB:
+Measured on one computer, time until the worker has answered a message of 64 MB. Two series of 7 runs; the table shows
+the range of their medians:
 
 | Message on Windows 11 | Node.js 24.24 | Node.js 26.15 |
 |---|---:|---:|
-| copy | 41 ms | 38 ms |
-| transfer | 1.2 ms | 0.9 ms |
-| share | 0.1 ms | 0.1 ms |
+| copy | 32 to 41 ms | 34 to 38 ms |
+| transfer | 0.9 to 1.2 ms | 0.9 to 1.0 ms |
+| share | 0.08 to 0.11 ms | 0.07 ms |
 
-On the same computer a new worker needed 27 ms (Node.js 24) and 10 ms (Node.js 26) until its first message, and one
-`Atomics.add` took 10 ns, `aCells[0]++` 2 ns, without another thread on the same memory.
+On the same computer a new worker needed 21 to 27 ms (Node.js 24) and 9 to 10 ms (Node.js 26) until its first message, in
+two series of 9 runs. One `Atomics.add` took 9 to 10 ns and `aCells[0]++` about 2 ns, in two series of 7 runs without
+another thread on the same memory.
 
 ## Version
 
