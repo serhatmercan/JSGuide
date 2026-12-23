@@ -54,7 +54,8 @@ An async generator handles its requests in a queue. Two `next()` calls at once d
   `async* [Symbol.asyncIterator]()` gives every loop a new start.
 - **`Array.fromAsync()` or `Promise.all()`:** the first reads one value after the other and accepts async iterables. The
   second starts everything together. Both hold the whole result in memory.
-- **Async iterator or stream:** a stream adds a buffer, locking and piping. An iterator is enough inside one program.
+- **Async iterator or stream:** a stream adds a buffer, locking and piping, see [WebStreams.md](WebStreams.md). An
+  iterator is enough inside one program.
 
 ## Common mistakes
 
@@ -114,5 +115,6 @@ Node.js 24 nor 26 has them. The helpers for normal iterators exist, but do not a
 ## Related files
 
 - [Loop.js](../01-Language-Core/Loop.js): the synchronous loops
+- [WebStreams.md](WebStreams.md): streams are async iterables, too
 - [ConcurrencyLimits.md](ConcurrencyLimits.md): several workers read one async generator
 - [AsyncErrors.md](AsyncErrors.md): where the error of a loop arrives

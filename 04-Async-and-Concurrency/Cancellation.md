@@ -90,5 +90,6 @@ In a loop without such calls, `throwIfAborted()` between two steps is enough.
 
 - [PromiseCombinators.md](PromiseCombinators.md): `Promise.race` as a time limit without cancellation
 - [ConcurrencyLimits.md](ConcurrencyLimits.md): one signal stops all workers of a pool
+- [WebStreams.md](WebStreams.md): stop a pipe with a signal
 - [AsyncErrors.md](AsyncErrors.md): handle the expected error, pass on the rest
 - [Http.js](../05-Browser-Platform/Http.js): requests in the browser

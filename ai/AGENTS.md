@@ -51,6 +51,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Promise.js`: `Promise`, `async` / `await`, `Promise.all` / `allSettled` / `race`; for Node.js see `PromiseCombinators.js`
 - `PromiseCombinators.js`: `Promise.all` / `allSettled` / `any` / `race`, `Promise.try`, `Promise.withResolvers` [ES2025]; chapter `PromiseCombinators.md`
 - `Time.js`: `setTimeout`, `setInterval` and how to clear them
+- `WebStreams.js`: `ReadableStream`, `WritableStream`, `TransformStream`, backpressure, `pipeTo`, `tee`, text and gzip; chapter `WebStreams.md`
 
 ### 05-Browser-Platform
 
@@ -74,7 +75,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ## 3 Labels to respect
 
 - Browser files need a page, and some also a library; do not run them in Node.js: `04-Async-and-Concurrency/Promise.js`, `05-Browser-Platform/DOM.js`, `05-Browser-Platform/BOM.js`, `05-Browser-Platform/Event.js`, `05-Browser-Platform/Storage.js`, `05-Browser-Platform/AJAX.js`, `05-Browser-Platform/Http.js`, `12-Third-Party/Axios.js`, `12-Third-Party/jQuery.js`, `12-Third-Party/GoogleMap.js`.
-- `Node.js, browser` files run in both: `04-Async-and-Concurrency/Cancellation.js`, `04-Async-and-Concurrency/EventLoop.js`.
+- `Node.js, browser` files run in both: `04-Async-and-Concurrency/Cancellation.js`, `04-Async-and-Concurrency/EventLoop.js`, `04-Async-and-Concurrency/WebStreams.js`.
 - Files that stop in Node.js as expected, which is not a defect to fix: `01-Language-Core/TryCatch.js`, `04-Async-and-Concurrency/Time.js`. Their `// STOPS IN NODE.JS:` line names the error.
 - All other examples run to the end with Node.js 24 and 26, unless their first line names a newer version.
 - `VERSION-DEPENDENT`: the first line of a file, or a note in a chapter, names the edition, the Node.js version and the browser support. Check them against the target before you use the feature.

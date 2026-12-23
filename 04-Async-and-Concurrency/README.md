@@ -1,6 +1,6 @@
 # 04 — Async and Concurrency
 
-The event loop, promises, their combinators, errors, cancellation, concurrency limits, async iteration and timers.
+The event loop, promises, their combinators, errors, cancellation, concurrency limits, async iteration, web streams and timers.
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ The event loop, promises, their combinators, errors, cancellation, concurrency l
 | [Promise.js](Promise.js) | `Promise`, `async` / `await`, `Promise.all` / `allSettled` / `race`; for Node.js see `PromiseCombinators.js` | Browser | — | — |
 | [PromiseCombinators.js](PromiseCombinators.js) | `Promise.all` / `allSettled` / `any` / `race`, `Promise.try`, `Promise.withResolvers` | Node.js | ES2025 | [PromiseCombinators.md](PromiseCombinators.md) |
 | [Time.js](Time.js) | `setTimeout`, `setInterval` and how to clear them | Node.js, stops | — | — |
+| [WebStreams.js](WebStreams.js) | `ReadableStream`, `WritableStream`, `TransformStream`, backpressure, `pipeTo`, `tee`, text and gzip | Node.js, browser | — | [WebStreams.md](WebStreams.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Node.js, browser` means checked in both, `Browser` means it needs a page.
