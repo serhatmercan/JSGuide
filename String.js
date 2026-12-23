@@ -39,7 +39,7 @@ sText.lastIndexOf("Doe"); // => 25
 sText.replace("John", "Oliver");
 
 // Replace: Replace First Matched Ignore Case Sensitive
-sText.replace("/JOHN/i", "Oliver");
+sText.replace(/JOHN/i, "Oliver"); // => Oliver Doe locates in John Doe
 
 // Replace: Replace All Matched 
 sText.replace(/John/g, "Oliver");
