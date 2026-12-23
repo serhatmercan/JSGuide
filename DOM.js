@@ -52,7 +52,7 @@ oParent.appendChild(oParagraph);          // Add Node To Division Ending
 oParent.insertBefore(oParagraph, oChild); // Add Node To Insert Before Child
 oParent.replaceChild(oParagraph, oChild); // Replace Place Children
 oParent.remove();                         // Remove Node From Page
-oParent.removeChild(oChild);              // Remove Node From Parent
+oParent.removeChild(oParagraph);          // Remove Node From Parent (NOTE: oChild is no longer a child, replaceChild() removed it)
 
 document.body.insertAdjacentElement("afterbegin", oParent); // Add Item to Body
 document.body.removeChild(oParent);                         // Remove Item From Body 
@@ -76,28 +76,32 @@ aNodes.forEach(oNode => {
 // Create Element in HTML
 // <ul id="List"></ul>;
 
-const aData = [];
-
-// Create Elements
-aData.forEach(oData => this.createElement(oData));
-
-// Delete Element
-this.deleteElement("X");
+const aData = [
+  { id: "X", title: "First Movie", rating: 4, URL: "https://example.com/first.jpg" },
+  { id: "Y", title: "Second Movie", rating: 5, URL: "https://example.com/second.jpg" }
+];
 
 // eslint-disable-next-line no-unused-vars
 const createElement = (oData) => {
   const oNewElement = document.createElement("li");
+  const oImageBox = document.createElement("div");
+  const oImage = document.createElement("img");
+  const oInfoBox = document.createElement("div");
+  const oTitle = document.createElement("h2");
+  const oRating = document.createElement("p");
 
+  // NOTE: textContent shows data as plain text - innerHTML would run markup that the data contains (XSS)
   oNewElement.className = "movie-element";
-  oNewElement.innerHTML = `
-    <div class="movie-element__image">
-      <img src="${oData.URL}" alt="${oData.title}">
-    </div>
-    <div class="movie-element__info">
-      <h2>${oData.title}</h2>
-      <p>${oData.rating}/5 stars</p>
-    </div>
-  `;
+  oImageBox.className = "movie-element__image";
+  oImage.src = oData.URL;
+  oImage.alt = oData.title;
+  oInfoBox.className = "movie-element__info";
+  oTitle.textContent = oData.title;
+  oRating.textContent = `${oData.rating}/5 stars`;
+
+  oImageBox.append(oImage);
+  oInfoBox.append(oTitle, oRating);
+  oNewElement.append(oImageBox, oInfoBox);
 
   oNewElement.addEventListener("click", deleteElement.bind(null, oData.id));
   document.getElementById("List").append(oNewElement);
@@ -107,9 +111,17 @@ const createElement = (oData) => {
 const deleteElement = (sID) => {
   const iDataIndex = aData.findIndex(oData => oData.id === sID); // NOTE: property is `id`, not `sID`
 
+  if (iDataIndex === -1) return; // NOTE: splice(-1, 1) would remove the last item
+
   aData.splice(iDataIndex, 1); // NOTE: splice() takes an index, not the id itself
   document.getElementById("List")?.children[iDataIndex]?.remove();
 };
+
+// Create Elements
+aData.forEach(oData => createElement(oData));
+
+// Delete Element
+deleteElement("X");
 
 // HTML DOM Audio Object
 const onRecord = (oEvent) => {
