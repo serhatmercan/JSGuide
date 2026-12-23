@@ -83,7 +83,13 @@ This is what Chrome 159 did with a test page (own test, 2026-12-23):
 
 ## Sources
 
-- W3C: [Content Security Policy Level 3](https://w3c.github.io/webappsec-csp/)
+- W3C, Content Security Policy Level 3: [introduction](https://w3c.github.io/webappsec-csp/#intro), [policy delivery](https://w3c.github.io/webappsec-csp/#policy-delivery),
+  [reporting](https://w3c.github.io/webappsec-csp/#reporting), [`base-uri`](https://w3c.github.io/webappsec-csp/#directive-base-uri),
+  [`form-action`](https://w3c.github.io/webappsec-csp/#directive-form-action),
+  [`frame-ancestors`](https://w3c.github.io/webappsec-csp/#directive-frame-ancestors),
+  [`report-uri`](https://w3c.github.io/webappsec-csp/#directive-report-uri),
+  [matching of inline scripts](https://w3c.github.io/webappsec-csp/#match-element-to-source-list),
+  [security](https://w3c.github.io/webappsec-csp/#security-considerations), [authoring](https://w3c.github.io/webappsec-csp/#authoring-considerations)
 - MDN: [CSP guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP),
   [`Content-Security-Policy`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy),
   [`script-src`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src),
