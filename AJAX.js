@@ -15,24 +15,16 @@ function submitAJAX() {
       }
     }
   };
-  xhttp.open("GET", "https://reqres.in/api/products/3", true); // Set the XHR Request Parameters
+  xhttp.open("GET", "https://jsonplaceholder.typicode.com/posts/3", true); // Set the XHR Request Parameters
   xhttp.send(); // Fire the XHR Request
 }
 // => Response Text
 /*
 {
-  "data": {
-    "id": 3,
-    "name": "true red",
-    "year": 2002,
-    "color": "#BF1932",
-    "pantone_value": "19-1664"
-  },
-  "ad": {
-    "company": "StatusCode Weekly",
-    "url": "http://statuscode.org/",
-    "text": "A weekly newsletter focusing on software development, infrastructure, the server, performance, and the stack end of things."
-  }
+  "userId": 1,
+  "id": 3,
+  "title": "ea molestias quasi exercitationem repellat qui ipsa sit aut",
+  "body": "et iusto sed quo iure\nvoluptatem occaecati omnis eligendi aut ad\nvoluptatem doloribus vel accusantium quis pariatur\nmolestiae porro eius odio et labore et velit aut"
 }
 */
 function decodeXML(xhr) {
@@ -41,24 +33,23 @@ function decodeXML(xhr) {
 }
 
 // AJAX: Fetch
-async function getWeather(WOEID) {
+async function getPost(iPostID) {
   try {
-    const oResponse = await fetch(`https://crossorigin.me/https://www.metaweather.com/api/location/${WOEID}/`);
+    const oResponse = await fetch(`https://jsonplaceholder.typicode.com/posts/${iPostID}`);
     const oData = await oResponse?.json();
-    const oToday = oData?.consolidated_weather[0];
 
-    console.log(`Temperatures today in ${oData?.title} stay between ${oToday?.min_temp} and ${oToday?.max_temp}.`);
+    console.log(`Post ${oData?.id}: ${oData?.title}`);
   } catch (oError) {
     console.error(oError);
   }
 }
 
-getWeather(2487956);
-getWeather(44418);
+getPost(1); // => Post 1: sunt aut facere repellat provident occaecati excepturi optio reprehenderit
+getPost(2); // => Post 2: qui est esse
 
 // AJAX: Fetch II with jQuery (third-party library, requires jQuery to be loaded)
 let sURL = "/example/service.xsjs";
-sURL = "/sap/opu/odata/SAP/ZSM_TST_SRV/ValueSet?$filter=ID eq('X')";
+sURL = "/sap/opu/odata/SAP/ZSM_TST_SRV/ValueSet?$filter=ID eq 'X'";
 
 $.ajax({
   accept: "application/json",
