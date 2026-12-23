@@ -54,7 +54,7 @@ Values that are not promises are allowed; they count as fulfilled.
 - `any` gives the answer of the fastest source, but every source gets the load of every call.
 - `race` with a timer limits your waiting, not the work. To stop the work you need an `AbortSignal`.
 - All four start as many operations as you pass. A thousand items mean a thousand requests at once; limit
-  the number that run together *(team advice)*.
+  the number that run together *(team advice)*, see [ConcurrencyLimits.md](ConcurrencyLimits.md).
 
 ## Common mistakes
 
@@ -105,5 +105,6 @@ stage 3 proposal and exist in neither Node.js 24 nor 26 (2026-12-23).
 
 - [Promise.js](Promise.js): the same methods with browser APIs
 - [Cancellation.md](Cancellation.md): stop the operation, not only the waiting
+- [ConcurrencyLimits.md](ConcurrencyLimits.md): run many operations, but only a few at a time
 - [AsyncErrors.md](AsyncErrors.md): where a rejection is caught
 - [EventLoop.md](EventLoop.md): when the callbacks run
