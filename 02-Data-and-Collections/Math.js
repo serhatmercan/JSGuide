@@ -30,8 +30,8 @@ const iPowValueI = Math.pow(5, 2); // => 25
 const iPowValueII = 5 ** 2;        // => 25
 
 // RANDOM: Generate Random Number
-const fRandomValue = Math.random();                      // => Between 0 And 1
-const iRandomValue = Math.floor(Math.random() * 10) + 1; // => Between 1 And 10
+const fRandomValue = Math.random();                      // => e.g. 0.42 (between 0 and 1)
+const iRandomValue = Math.floor(Math.random() * 10) + 1; // => e.g. 7 (between 1 and 10)
 
 // ROUND: Rounded To The Nearest Integer
 const iRoundValueI = Math.round(2.8);  // => 3

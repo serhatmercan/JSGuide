@@ -1,3 +1,4 @@
+// STOPS IN NODE.JS: Error: An error occurred!
 // TRY CATCH
 try {
 	console.log("Welcome John!");

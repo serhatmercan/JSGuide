@@ -33,4 +33,4 @@ import("./Module.js").then(oModule => {
 globalThis.DEFAULT_VALUE = "JDOE";
 
 // Reach a Global Value
-globalThis.DEFAULT_VALUE; // => Return Global Value
+globalThis.DEFAULT_VALUE; // => "JDOE"

@@ -24,7 +24,7 @@ var sVarValue = "Hoisted";
 // console.log(sLetValue); // => ReferenceError: Cannot access before initialization (Temporal Dead Zone)
 let sLetValue = "Not Hoisted The Same Way";
 
-hoistedFunction(); // => Works: function declarations are fully hoisted
+hoistedFunction(); // => I am hoisted! (function declarations are fully hoisted)
 
 function hoistedFunction() {
     console.log("I am hoisted!");

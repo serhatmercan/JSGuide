@@ -57,7 +57,7 @@ for (const key in oData) {
 const oPersonX = {};
 
 // Method: Accessing The Prototype
-Object.getPrototypeOf(oPersonX); // {constructor: ƒ, __defineGetter__: ƒ, __defineSetter__: ƒ, hasOwnProperty: ƒ, __lookupGetter__: ƒ, ...}
+Object.getPrototypeOf(oPersonX); // => [Object: null prototype] {} (this is Object.prototype, its methods are not enumerable)
 
 // Method: Check Object Contains Property
 oData.hasOwnProperty("ID"); // => true

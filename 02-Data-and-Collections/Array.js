@@ -35,15 +35,15 @@ aNumbers.find(iNumber => iNumber > 10); // => 99
 
 // Array: Find Index
 aNumbers.findIndex(iNumber => iNumber === 99); // => 2
-aNumbers.findIndex(iNumber => iNumber === 0);  // => -1 : Does Not Include
+aNumbers.findIndex(iNumber => iNumber === 0);  // => -1 (does not include)
 
 // Array: Find Item Index
 aNumbers.indexOf(7); // => 5
-aNumbers.indexOf(2); // => -1 : Does Not Include
+aNumbers.indexOf(2); // => -1 (does not include)
 
 // Array: Find Last Item Index
 aNumbers.lastIndexOf(7); // => 5
-aNumbers.lastIndexOf(2); // => -1 : Does Not Include
+aNumbers.lastIndexOf(2); // => -1 (does not include)
 
 // Array: Iteration - For
 for (let i = 0; i < aData.length; i++) {
@@ -86,10 +86,10 @@ aData.shift(); // => FB
 // NOTE: `delete` only removes the value and leaves an empty/undefined hole, it does NOT re-index the array.
 // Use splice() instead when you actually want to remove an item.
 delete aData[0]; // => aData = [<empty>, "Oliver", "John", "Doe"]
-aData.splice(0, 1); // => Correct way to remove an item by index -> aData = ["Oliver", "John", "Doe"]
+aData.splice(0, 1); // => aData = ["Oliver", "John", "Doe"] (correct way to remove an item by index)
 
 // Array: Remove Items w/ Indexes (Begin Index, Items Count)
-aData.splice(2, 1); // => ["Doe"]  => aData = ["Oliver", "John"]
+aData.splice(2, 1); // => aData = ["Oliver", "John"] (returns ["Doe"])
 
 // Array: Remove Last Item
 aData.pop(); // => John

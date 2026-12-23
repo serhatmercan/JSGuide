@@ -1,3 +1,4 @@
+// STOPS IN NODE.JS: ReferenceError: alert is not defined
 // Set Time Out w/ Timer
 setTimeout(() => alert("Hello"), 1000);
 

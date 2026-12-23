@@ -35,13 +35,13 @@ class Model extends Car {
 const oCar = new Car("Opel");
 const oCarModel = new Model("Ford", "Mustang");
 
-oCar.name; // Opel
-oCar.present(); // I have a Opel
+oCar.name; // => Opel
+oCar.present(); // => I have a Opel
 
 oCar.CarName = "Ford";
-oCar.CarName; // "Ford" 
+oCar.CarName; // => "Ford" 
 
-oCarModel.show(); // "I have a Ford, it is a Mustang"
+oCarModel.show(); // => "I have a Ford, it is a Mustang"
 
 // InstanceOf Operator
 oCar instanceof Car; // => true
