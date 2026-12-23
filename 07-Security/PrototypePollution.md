@@ -37,7 +37,7 @@ Each defence covers one part of the problem:
 
 | Defence | What it does not stop |
 |---|---|
-| accept only known keys | nothing left to stop, if every level is checked |
+| read only known keys, and only own properties | nothing left to stop, if every level is checked |
 | go down only into own properties (`Object.hasOwn()`) | code in other packages that merges without this check |
 | `Map` for names from outside | objects that you build from the map later |
 | `Object.create(null)`, `{ __proto__: null }` | pollution of other objects; nested objects are normal again |
@@ -71,7 +71,7 @@ Each defence covers one part of the problem:
   `Object.hasOwn()`.
 - **`if (oPrices[sName])` as an "exists" check.** `constructor` and `toString` exist in every normal object.
 - **Destructuring defaults as a defence.** `{ Admin = false }` uses the default only for `undefined`, so a polluted
-  value wins.
+  value wins. Test with `Object.hasOwn()` first, as `readSettings` in the example does.
 - **Only the server is checked.** The same happens in the page, with values from the URL. The result there is often
   [XSS](XSS.md).
 

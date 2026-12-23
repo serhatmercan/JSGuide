@@ -62,15 +62,32 @@ isPolluted(mergeSafe, sProto);        // => false
 isPolluted(mergeSafe, sConstructor);  // => false
 mergeSafe({ Page: { Size: 10, Sort: "ID" } }, { Page: { Size: 50 } });  // => { Page: { Size: 50, Sort: "ID" } }
 
-// Allowed Keys: Read Only What You Expect
+// Allowed Keys: Read Only What You Expect, and Only Own Properties
 function readSettings(oInput) {
-    const { Language = "en", PageSize = 10 } = oInput;
-    if (typeof Language !== "string" || !Number.isInteger(PageSize)) {
+    const oSettings = { Language: "en", PageSize: 10 };
+    for (const sKey of Object.keys(oSettings)) {
+        if (Object.hasOwn(oInput, sKey)) {
+            oSettings[sKey] = oInput[sKey];
+        }
+    }
+    if (typeof oSettings.Language !== "string" || !Number.isInteger(oSettings.PageSize)) {
         throw new TypeError("Invalid settings");
     }
-    return { Language, PageSize };
+    return oSettings;
 }
 readSettings(JSON.parse(`{ "Language": "de", "__proto__": { "IsAdmin": true } }`));  // => { Language: "de", PageSize: 10 }
+
+// Default Value: Destructuring Takes the Polluted Value, readSettings Does Not
+function readPageSizes() {
+    Object.prototype.PageSize = 1000;  // simulates pollution by some other code
+    try {
+        const { PageSize = 10 } = {};
+        return [PageSize, readSettings({}).PageSize];
+    } finally {
+        delete Object.prototype.PageSize;
+    }
+}
+readPageSizes();  // => [1000, 10]
 
 // JSON.parse: "__proto__" Is a Normal Own Property
 Object.keys(JSON.parse(sProto));                        // => ["__proto__"]
