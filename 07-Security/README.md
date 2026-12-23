@@ -4,13 +4,14 @@ Typical attacks on web pages and Node.js servers, and the defence for each. The 
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
-| [ContentSecurityPolicy.js](ContentSecurityPolicy.js) | policy header, nonces, hashes, `strict-dynamic`, report-only rollout, violation reports | Node.js | — | [ContentSecurityPolicy.md](ContentSecurityPolicy.md) |
-| [Injection.js](Injection.js) | shell commands, program options, file paths, SQL placeholders, query objects, `eval`, `node:vm` | Node.js | — | [Injection.md](Injection.md) |
+| [ContentSecurityPolicy.js](ContentSecurityPolicy.js) | policy header, nonces, hashes, `strict-dynamic`, report-only rollout, violation reports | Node.js | CSP `report-to` | [ContentSecurityPolicy.md](ContentSecurityPolicy.md) |
+| [Injection.js](Injection.js) | shell commands, program options, file paths, SQL placeholders, query objects, `eval`, `node:vm` | Node.js | `node:sqlite`, Node.js 24.9 | [Injection.md](Injection.md) |
 | [PrototypePollution.js](PrototypePollution.js) | `__proto__` and `constructor` in merges and paths, safe lookups, `--disable-proto`, freezing | Node.js | — | [PrototypePollution.md](PrototypePollution.md) |
-| [XSS.js](XSS.js) | sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types | Browser | — | [XSS.md](XSS.md) |
+| [XSS.js](XSS.js) | sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types | Browser | Trusted Types, Sanitizer API | [XSS.md](XSS.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Browser` means it needs a page.
-- **Version:** the ECMAScript edition to watch, `—` if there is none.
+- **Version:** the ECMAScript edition or the feature to watch, `—` if there is none. The first line of
+  the file and the chapter give the details.
 - **Chapter:** the text that explains the why, `—` if there is none.
 
 `XSS.js` needs a page with a `body`. Its last examples switch on Trusted Types for the whole page.
