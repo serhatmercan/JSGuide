@@ -4,15 +4,15 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **44 example files**, about 3,900 lines of JavaScript, in 8 of 12 planned folders
-  ([Topics Covered](#topics-covered)). **Chapters:** 12.
-- **What runs where:** 31 files run to the end in Node.js, 2 stop there as expected, and 11 need
+- **45 example files**, about 4,100 lines of JavaScript, in 8 of 12 planned folders
+  ([Topics Covered](#topics-covered)). **Chapters:** 13.
+- **What runs where:** 32 files run to the end in Node.js, 2 stop there as expected, and 11 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
   compares their `// =>` comments with the real results. Files marked `Node.js, browser` and
   `07-Security/XSS.js` were also run once in Chrome 159. The other browser files are
   syntax-checked, not run as a whole.
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (7.3 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (7.4 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -63,7 +63,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | event loop, promises and combinators, `async` / `await`, errors, cancellation, concurrency limits, async iteration, web streams, shared memory, timers | 10 |
 | [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events, storage, `fetch` | 6 |
 | 06-Node | processes, files, streams, HTTP servers, worker threads | *planned* |
-| [07-Security](07-Security/README.md) | cross-site scripting, Content Security Policy, prototype pollution, injection; later CORS, CSRF | 4 |
+| [07-Security](07-Security/README.md) | cross-site scripting, Content Security Policy, CORS, prototype pollution, injection; later CSRF | 5 |
 | 08-Performance-and-Memory | memory leaks, long tasks, layout, measuring | *planned* |
 | 09-Testing | the Node.js test runner, mocks, test design | *planned* |
 | [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, later CommonJS, packages and bundling | 1 |
