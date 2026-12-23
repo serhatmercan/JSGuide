@@ -76,7 +76,10 @@ This is what Chrome 159 did with a test page (own test, 2026-12-23):
 
 - Nonces, hashes and `frame-ancestors`: widely available. `'strict-dynamic'`: Baseline since 2022-03-14, now widely
   available.
-- Chrome sent the violations of the test page to `report-uri`. Delivery through `report-to` was not tested here.
+- The two directives send different formats: `report-uri` one object `csp-report` with names such as `blocked-uri`,
+  `report-to` a list of reports with names such as `blockedURL`. The reader in the example accepts both.
+- Own test, Chrome 159: `report-to` delivered over HTTPS, but not from a page on `http://127.0.0.1`. With both
+  directives, only `report-to` got a report. So test the reports over HTTPS.
 
 ## Sources
 

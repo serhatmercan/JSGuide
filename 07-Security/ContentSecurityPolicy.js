@@ -116,20 +116,40 @@ withServer((oRequest, oResponse) => {
 }, async (sURL) => (await fetch(sURL)).headers.get("content-security-policy"));
 // => default-src 'self', img-src *
 
-// Reports: Read Them as Untrusted Input
+// Reports: Read Both Formats as Untrusted Input
+// NOTE: report-to sends a list, the older report-uri sends one object with other names.
+const iMaxReportSize = 100_000;
+const formatReport = (sDirective, sURL) => `${sDirective}: ${sURL}`.replace(/[^\x20-\x7e]/g, "?").slice(0, 200);
+
 function readReports(sBody) {
-    if (sBody.length > 10_000) {
+    if (sBody.length > iMaxReportSize) {
         return [];
     }
-    return JSON.parse(sBody)
-        .filter((oReport) => oReport.type === "csp-violation")
-        .map(({ body }) => `${body.effectiveDirective}: ${body.blockedURL}`.replace(/[^\x20-\x7e]/g, "?").slice(0, 200));
+    let xData;
+    try {
+        xData = JSON.parse(sBody);
+    } catch {
+        return [];
+    }
+    if (Array.isArray(xData)) {
+        return xData
+            .filter((oReport) => oReport?.type === "csp-violation" && oReport.body)
+            .map(({ body }) => formatReport(body.effectiveDirective, body.blockedURL));
+    }
+    const oOldReport = xData?.["csp-report"];
+    return oOldReport ? [formatReport(oOldReport["effective-directive"], oOldReport["blocked-uri"])] : [];
 }
+readReports(`{ "csp-report": { "effective-directive": "img-src", "blocked-uri": "https://cdn.example/a.png" } }`);
+// => ["img-src: https://cdn.example/a.png"]
+readReports("no JSON");  // => []
 
+// Reports: Receive Them, and Stop Storing When the Body Is Too Long
 async function collectReports(oRequest, oResponse) {
     let sBody = "";
     for await (const sChunk of oRequest.setEncoding("utf8")) {
-        sBody += sChunk;
+        if (sBody.length <= iMaxReportSize) {
+            sBody += sChunk;
+        }
     }
     oResponse.end(readReports(sBody).join("\n"));
 }
