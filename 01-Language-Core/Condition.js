@@ -7,6 +7,12 @@ const sValue = oSettings.Title ?? ""; // => ""
 const iAge = 10;
 const sMessage = isNaN(iAge) ? "Input is not a number" : (iAge < 18 ? "Too Young" : "Old Enough");
 
+// Number.isNaN
+// NOTE: isNaN() converts the value to a number first, Number.isNaN() is true only for the value NaN
+isNaN("John");        // => true
+Number.isNaN("John"); // => false
+Number.isNaN(NaN);    // => true
+
 // Logical Operators
 // OR
 const sUserInput = "";
