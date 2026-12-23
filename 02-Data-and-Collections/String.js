@@ -53,6 +53,16 @@ sText.search("John"); // => 0
 // Split
 "John,Doe,30".split(","); // => ["John", "Doe", "30"]
 
+// Slice: From ... To ...
+sText.slice(5, 8); // => Doe
+
+// Slice: From ... To End
+sText.slice(20); // => John Doe
+
+// Slice: From Last Back To End
+sText.slice(-8); // => John Doe
+
+// NOTE: substr() is deprecated and kept for comparison - use slice(), its second value is an end index, not a length
 // Substr: From ... Forward To ...
 sText.substr(5, 3); // => Doe
 
