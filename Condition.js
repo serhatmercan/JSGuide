@@ -1,5 +1,7 @@
 // Definition
-const sValue = oEvent?.getParameter("arguments")?.getValue() ?? "";
+const oSettings = { Count: 0 };
+const iCount = oSettings.Count ?? 10; // => 0
+const sValue = oSettings.Title ?? ""; // => ""
 
 // isNaN
 const iAge = 10;

@@ -1,5 +1,5 @@
 // Call Parent
-const oItem = this.byId("Item").getDomRef(); // => this.document.getElementById("Item").
+const oItem = document.getElementById("Item");
 
 // NOTE: optional chaining (?.) cannot be used as an assignment target (SyntaxError).
 // Guard first, then assign.
@@ -124,20 +124,17 @@ aData.forEach(oData => createElement(oData));
 deleteElement("X");
 
 // HTML DOM Audio Object
-const onRecord = (oEvent) => {
-  const oParent = oEvent?.getSource()?.getParent();
-  const oContext = oParent?.getParent()?.getBindingContext()?.getObject();
+const addAudio = (sURL) => {
   const oAudio = document.createElement("audio");
   const oSource = document.createElement("source");
 
-  // NOTE: `?.` cannot be used as an assignment target (SyntaxError) - assign directly, elements exist here
   oSource.type = "audio/mpeg";
-  oSource.src = oContext?.CallRecUrl;
+  oSource.src = sURL;
 
   oAudio.appendChild(oSource);
   oAudio.controls = true;
 
-  if (!oParent || !oAudio) return;
-
-  oParent?.addItem(new HTML().setDOMContent(oAudio));
+  document.body.append(oAudio);
 };
+
+addAudio("https://example.com/record.mp3");

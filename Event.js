@@ -17,9 +17,8 @@ oButton.removeEventListener("click", onClickButton);
 oButton.addEventListener("click", oEvent => console.log(oEvent));
 
 // Window Event
-const onInit = () => {
-    this.oClickHandler = () => console.count("clicked");
-    window.addEventListener("click", this.oClickHandler);
-}
+const onWindowClick = () => console.count("clicked");
 
-const onExit = () => window.removeEventListener("click", this.oClickHandler);
+const addWindowClick = () => window.addEventListener("click", onWindowClick);
+
+const removeWindowClick = () => window.removeEventListener("click", onWindowClick);

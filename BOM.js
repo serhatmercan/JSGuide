@@ -64,7 +64,7 @@ console.log(xResult);
 
 // VARIABLE
 if (window.iCount !== 0) {
-	this.byId("Table")?.getBinding("items")?.refresh(true);
+	window.iCount = 0;
 } else {
 	window.iCount++;
 }

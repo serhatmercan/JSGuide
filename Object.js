@@ -1,5 +1,11 @@
 // Check Object Property
-const oBeginDate = oEvent.getParameter("exportSettings")?.workbook?.columns?.find(oColumn => oColumn.property === "BeginDate");
+const oExport = {
+  Columns: [
+    { Property: "ID", Label: "ID" },
+    { Property: "BeginDate", Label: "Begin Date" }
+  ]
+};
+const oBeginDate = oExport?.Columns?.find(oColumn => oColumn.Property === "BeginDate"); // => { Property: "BeginDate", Label: "Begin Date" }
 
 // Copy Object
 const oData = {

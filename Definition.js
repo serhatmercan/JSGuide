@@ -1,6 +1,7 @@
 // Array & Variable
-const { removedTokens: aRemovedTokens } = oEvent.getParameters() || {};
-const [sFieldName, sFieldKey] = (aRemovedTokens?.[0]?.getKey()?.split("---") || []);
+const oChange = { RemovedKeys: ["City---34"] };
+const { RemovedKeys: aRemovedKeys } = oChange || {};                     // => aRemovedKeys = ["City---34"]
+const [sFieldName, sFieldKey] = (aRemovedKeys?.[0]?.split("---") || []); // => sFieldName = "City", sFieldKey = "34"
 
 // Const: Global - Just Changeable in Array
 const sValue = "Serhat";
