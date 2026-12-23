@@ -14,8 +14,8 @@
 // Finding HTML Element(s);
 const oDemo = $("#Demo");				// by ID
 const aParagraphs = $("p");				// by Tag Name
-const oClass = $(".intro");				// by Class Name
-const oClassParagraphs = $("p.intro");	// by CSS Selectors
+const oClass = $(".Intro");				// by Class Name
+const oClassParagraphs = $("p.Intro");	// by CSS Selectors
 
 // Text Content
 oDemo.text();			// GET 		
