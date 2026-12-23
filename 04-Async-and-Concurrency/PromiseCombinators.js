@@ -69,7 +69,7 @@ Promise.race([rejectAfter(1, "mirror 1 failed"), resolveAfter(10, "mirror 2")])
     .catch(oError => oError.message);  // => mirror 1 failed
 
 // Race: Limit the Waiting Time
-// NOTE: This limits only the waiting; the operation goes on.
+// NOTE: This limits only the waiting; the operation goes on. ./Cancellation.js stops it.
 async function withTimeLimit(oPromise, iLimit) {
     const { promise: oLimit, reject } = Promise.withResolvers();
     const iTimerID = setTimeout(() => reject(new Error(`no result after ${iLimit} ms`)), iLimit);
