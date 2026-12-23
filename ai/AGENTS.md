@@ -43,6 +43,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 
 ### 04-Async-and-Concurrency
 
+- `AsyncErrors.js`: `try` / `catch` with `await`, `finally`, `cause`, loops, unhandled rejections; chapter `AsyncErrors.md`
 - `EventLoop.js`: order of tasks and microtasks, `await`, `queueMicrotask`, splitting long work; chapter `EventLoop.md`
 - `Promise.js`: `Promise`, `async` / `await`, `Promise.all` / `allSettled` / `race`; for Node.js see `PromiseCombinators.js`
 - `PromiseCombinators.js`: `Promise.all` / `allSettled` / `any` / `race`, `Promise.try`, `Promise.withResolvers` [ES2025]; chapter `PromiseCombinators.md`

@@ -104,4 +104,5 @@ stage 3 proposal and exist in neither Node.js 24 nor 26 (2026-12-23).
 ## Related files
 
 - [Promise.js](Promise.js): the same methods with browser APIs
+- [AsyncErrors.md](AsyncErrors.md): where a rejection is caught
 - [EventLoop.md](EventLoop.md): when the callbacks run
