@@ -1,11 +1,12 @@
 # 04 — Async and Concurrency
 
-The event loop, promises and timers.
+The event loop, promises, their combinators and timers.
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
 | [EventLoop.js](EventLoop.js) | order of tasks and microtasks, `await`, `queueMicrotask`, splitting long work | Node.js, browser | — | [EventLoop.md](EventLoop.md) |
-| [Promise.js](Promise.js) | `Promise`, `async` / `await`, `Promise.all` / `allSettled` / `race` | Browser | — | — |
+| [Promise.js](Promise.js) | `Promise`, `async` / `await`, `Promise.all` / `allSettled` / `race`; for Node.js see `PromiseCombinators.js` | Browser | — | — |
+| [PromiseCombinators.js](PromiseCombinators.js) | `Promise.all` / `allSettled` / `any` / `race`, `Promise.try`, `Promise.withResolvers` | Node.js | ES2025 | [PromiseCombinators.md](PromiseCombinators.md) |
 | [Time.js](Time.js) | `setTimeout`, `setInterval` and how to clear them | Node.js, stops | — | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there

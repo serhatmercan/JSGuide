@@ -4,14 +4,14 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **33 example files**, about 2,100 lines of JavaScript, in 7 of 12 planned folders
-  ([Topics Covered](#topics-covered)). **Chapters:** 1.
-- **What runs where:** 21 files run to the end in Node.js, 2 stop there as expected, and 10 need
+- **34 example files**, about 2,200 lines of JavaScript, in 7 of 12 planned folders
+  ([Topics Covered](#topics-covered)). **Chapters:** 2.
+- **What runs where:** 22 files run to the end in Node.js, 2 stop there as expected, and 10 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
   compares their `// =>` comments with the real results. Files marked `Node.js, browser` were also
   run once in Chrome 159. The other browser files are syntax-checked, not run as a whole.
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (5.5 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (5.7 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -59,7 +59,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [01-Language-Core](01-Language-Core/README.md) | values, conditions, loops, errors, scope, closures, `this` | 6 |
 | [02-Data-and-Collections](02-Data-and-Collections/README.md) | arrays, objects, `Map`, `Set`, strings, numbers, dates, regular expressions | 9 |
 | [03-Functions-and-Patterns](03-Functions-and-Patterns/README.md) | functions, classes, iterators, small patterns | 5 |
-| [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | event loop, promises, `async` / `await`, timers | 3 |
+| [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | event loop, promises and combinators, `async` / `await`, timers | 4 |
 | [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events, storage, `fetch` | 6 |
 | 06-Node | processes, files, streams, HTTP servers, worker threads | *planned* |
 | 07-Security | XSS, Content Security Policy, prototype pollution, CSRF, CORS | *planned* |

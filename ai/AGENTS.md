@@ -44,7 +44,8 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 04-Async-and-Concurrency
 
 - `EventLoop.js`: order of tasks and microtasks, `await`, `queueMicrotask`, splitting long work; chapter `EventLoop.md`
-- `Promise.js`: `Promise`, `async` / `await`, `Promise.all` / `allSettled` / `race`
+- `Promise.js`: `Promise`, `async` / `await`, `Promise.all` / `allSettled` / `race`; for Node.js see `PromiseCombinators.js`
+- `PromiseCombinators.js`: `Promise.all` / `allSettled` / `any` / `race`, `Promise.try`, `Promise.withResolvers` [ES2025]; chapter `PromiseCombinators.md`
 - `Time.js`: `setTimeout`, `setInterval` and how to clear them
 
 ### 05-Browser-Platform
