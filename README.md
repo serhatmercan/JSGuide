@@ -4,14 +4,15 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **40 example files**, about 3,300 lines of JavaScript, in 7 of 12 planned folders
-  ([Topics Covered](#topics-covered)). **Chapters:** 8.
-- **What runs where:** 28 files run to the end in Node.js, 2 stop there as expected, and 10 need
+- **41 example files**, about 3,400 lines of JavaScript, in 8 of 12 planned folders
+  ([Topics Covered](#topics-covered)). **Chapters:** 9.
+- **What runs where:** 28 files run to the end in Node.js, 2 stop there as expected, and 11 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
-  compares their `// =>` comments with the real results. Files marked `Node.js, browser` were also
-  run once in Chrome 159. The other browser files are syntax-checked, not run as a whole.
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (6.6 KB) maps topics to files and names the
+  compares their `// =>` comments with the real results. Files marked `Node.js, browser` and
+  `07-Security/XSS.js` were also run once in Chrome 159. The other browser files are
+  syntax-checked, not run as a whole.
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (6.8 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -62,7 +63,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | event loop, promises and combinators, `async` / `await`, errors, cancellation, concurrency limits, async iteration, web streams, shared memory, timers | 10 |
 | [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events, storage, `fetch` | 6 |
 | 06-Node | processes, files, streams, HTTP servers, worker threads | *planned* |
-| 07-Security | XSS, Content Security Policy, prototype pollution, CSRF, CORS | *planned* |
+| [07-Security](07-Security/README.md) | cross-site scripting; later Content Security Policy, injection, CORS, CSRF | 1 |
 | 08-Performance-and-Memory | memory leaks, long tasks, layout, measuring | *planned* |
 | 09-Testing | the Node.js test runner, mocks, test design | *planned* |
 | [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, later CommonJS, packages and bundling | 1 |
@@ -76,7 +77,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 1. Start with `01-Language-Core`, `02-Data-and-Collections` and `03-Functions-and-Patterns`, in this order.
 2. Continue with `04-Async-and-Concurrency` and `10-Modules-and-Tooling`; the later areas build on them.
 3. Choose your platform: `05-Browser-Platform`, or `06-Node` *(planned)*.
-4. Go deeper with `07-Security`, `08-Performance-and-Memory`, `09-Testing` and `11-TypeScript-Interop` *(all planned)*.
+4. Go deeper with `07-Security`, then `08-Performance-and-Memory`, `09-Testing` and `11-TypeScript-Interop` *(all three planned)*.
 5. Use `12-Third-Party` only when a project already uses one of the libraries.
 
 Experienced developers can skip the path and go to a folder directly.
@@ -98,7 +99,7 @@ The column "Runs in" in each folder README says where a file runs:
 
 - **One file:** `node 02-Data-and-Collections/Array.js` from the repository root, or open a page that loads the browser file.
 - **All Node.js files:** `python tools/run_examples.py` runs them and compares every `// =>` comment with the real result, except samples marked `e.g.` It uses `node` from the PATH; the environment variable `JSGUIDE_NODE` can list several Node.js binaries instead, separated like PATH.
-- **Browser files:** they are syntax-checked, not run as a whole. Some call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
+- **Browser files:** except `07-Security/XSS.js` they are syntax-checked, not run as a whole. Some call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
 
 ## For AI Assistants
 

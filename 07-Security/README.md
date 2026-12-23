@@ -1,0 +1,15 @@
+# 07 — Security
+
+Typical attacks on web pages and Node.js servers, and the defence for each. The examples attack only their own code.
+
+| File | Covers | Runs in | Version | Chapter |
+|---|---|---|---|---|
+| [XSS.js](XSS.js) | sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types | Browser | — | [XSS.md](XSS.md) |
+
+- **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Browser` means it needs a page.
+- **Version:** the ECMAScript edition to watch, `—` if there is none.
+- **Chapter:** the text that explains the why, `—` if there is none.
+
+`XSS.js` needs a page with a `body`. Its last examples switch on Trusted Types for the whole page.
+
+Back to the [overview](../README.md#topics-covered).
