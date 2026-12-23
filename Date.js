@@ -22,4 +22,4 @@ const aDates = [
 const oMinDate = new Date(Math.min(...aDates.map(oDate => new Date(oDate.Tarih))));
 
 // Get Year
-const sYear = new Date().getUTCFullYear().toString(); // => Current Year: "2026"
+const sYear = new Date().getUTCFullYear().toString(); // => current year, e.g. "2026"
