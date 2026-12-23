@@ -4,6 +4,7 @@ Typical attacks on web pages and Node.js servers, and the defence for each. The 
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
+| [ContentSecurityPolicy.js](ContentSecurityPolicy.js) | policy header, nonces, hashes, `strict-dynamic`, report-only rollout, violation reports | Node.js | — | [ContentSecurityPolicy.md](ContentSecurityPolicy.md) |
 | [XSS.js](XSS.js) | sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types | Browser | — | [XSS.md](XSS.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Browser` means it needs a page.
