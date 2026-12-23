@@ -2,6 +2,22 @@
 
 Personal Notes, Practical Examples & JavaScript Reference
 
+**At a glance**
+
+- **32 example files**, about 1,900 lines of JavaScript, in 7 of 12 planned folders
+  ([Topics Covered](#topics-covered)). **Chapters:** 0 yet.
+- **What runs where:** 20 files run to the end in Node.js, 2 stop there as expected, and 10 need
+  a browser ([Running Examples](#running-examples)).
+- **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
+  compares their `// =>` comments with the real results. The browser files are syntax-checked,
+  not run as a whole.
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (5.4 KB) maps topics to files and names the
+  labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
+  ([For AI Assistants](#for-ai-assistants)).
+- **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
+- **Context7:** not indexed yet.
+- **Latest release:** none yet.
+
 ## Overview
 
 This repository contains my personal JavaScript notes and practical, example-driven code snippets collected while learning and working with JavaScript. Each file focuses on a single topic and contains short examples. The guide is growing from the basics toward senior level; new topics also get a short chapter where the reasons matter: trade-offs, pitfalls and performance.
@@ -30,6 +46,8 @@ NN-Area/
   README.md   what each file covers, where it runs, version, chapter
   Topic.js    examples with "// => " results
   Topic.md    chapter, only where the why matters
+ai/           entry file for AI assistants, generated
+tools/        generator and example runner (Python, standard library)
 ```
 
 The conventions are in [CLAUDE.md](CLAUDE.md).
@@ -37,21 +55,21 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 ## Topics Covered
 
 | Folder | Covers | Files |
-|---|---|---|
-| [01-Language-Core](01-Language-Core/README.md) | values, conditions, loops, errors, scope, closures, `this` | [Definition.js](01-Language-Core/Definition.js), [Condition.js](01-Language-Core/Condition.js), [SwitchCase.js](01-Language-Core/SwitchCase.js), [Loop.js](01-Language-Core/Loop.js), [TryCatch.js](01-Language-Core/TryCatch.js), [Fundamentals.js](01-Language-Core/Fundamentals.js) |
-| [02-Data-and-Collections](02-Data-and-Collections/README.md) | arrays, objects, `Map`, `Set`, strings, numbers, dates, regular expressions | [Array.js](02-Data-and-Collections/Array.js), [ArrayObject.js](02-Data-and-Collections/ArrayObject.js), [Object.js](02-Data-and-Collections/Object.js), [Map.js](02-Data-and-Collections/Map.js), [Set.js](02-Data-and-Collections/Set.js), [String.js](02-Data-and-Collections/String.js), [Math.js](02-Data-and-Collections/Math.js), [Date.js](02-Data-and-Collections/Date.js), [RegExp.js](02-Data-and-Collections/RegExp.js) |
-| [03-Functions-and-Patterns](03-Functions-and-Patterns/README.md) | functions, classes, iterators, small patterns | [Function.js](03-Functions-and-Patterns/Function.js), [Arrow.js](03-Functions-and-Patterns/Arrow.js), [Class.js](03-Functions-and-Patterns/Class.js), [OOP.js](03-Functions-and-Patterns/OOP.js), [MetaProgramming.js](03-Functions-and-Patterns/MetaProgramming.js) |
-| [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | promises, `async` / `await`, timers | [Promise.js](04-Async-and-Concurrency/Promise.js), [Time.js](04-Async-and-Concurrency/Time.js) |
-| [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events, storage, `fetch` | [DOM.js](05-Browser-Platform/DOM.js), [BOM.js](05-Browser-Platform/BOM.js), [Event.js](05-Browser-Platform/Event.js), [Storage.js](05-Browser-Platform/Storage.js), [AJAX.js](05-Browser-Platform/AJAX.js), [Http.js](05-Browser-Platform/Http.js) |
+|---|---|---:|
+| [01-Language-Core](01-Language-Core/README.md) | values, conditions, loops, errors, scope, closures, `this` | 6 |
+| [02-Data-and-Collections](02-Data-and-Collections/README.md) | arrays, objects, `Map`, `Set`, strings, numbers, dates, regular expressions | 9 |
+| [03-Functions-and-Patterns](03-Functions-and-Patterns/README.md) | functions, classes, iterators, small patterns | 5 |
+| [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | promises, `async` / `await`, timers | 2 |
+| [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events, storage, `fetch` | 6 |
 | 06-Node | processes, files, streams, HTTP servers, worker threads | *planned* |
 | 07-Security | XSS, Content Security Policy, prototype pollution, CSRF, CORS | *planned* |
 | 08-Performance-and-Memory | memory leaks, long tasks, layout, measuring | *planned* |
 | 09-Testing | the Node.js test runner, mocks, test design | *planned* |
-| [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, later CommonJS, packages and bundling | [Module.js](10-Modules-and-Tooling/Module.js) |
+| [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, later CommonJS, packages and bundling | 1 |
 | 11-TypeScript-Interop | JSDoc types, type stripping, runtime validation | *planned* |
-| [12-Third-Party](12-Third-Party/README.md) | Axios, jQuery, Google Maps *(third-party)* | [Axios.js](12-Third-Party/Axios.js), [jQuery.js](12-Third-Party/jQuery.js), [GoogleMap.js](12-Third-Party/GoogleMap.js) |
+| [12-Third-Party](12-Third-Party/README.md) | Axios, jQuery, Google Maps *(third-party)* | 3 |
 
-Folders marked *planned* do not exist yet.
+**Files** is the number of rows in the table of the folder's `README.md`, which lists every file. Folders marked *planned* do not exist yet.
 
 ## Learning Path
 
@@ -69,21 +87,47 @@ Open a folder, find the file in its table, read the short comments above each ex
 
 ## Running Examples
 
-| Folder | Node.js | Node.js, stops | Browser |
-|---|---|---|---|
-| `01-Language-Core` | `Definition.js`, `Condition.js`, `SwitchCase.js`, `Loop.js`, `Fundamentals.js` | `TryCatch.js` | — |
-| `02-Data-and-Collections` | `Array.js`, `ArrayObject.js`, `Object.js`, `Map.js`, `Set.js`, `String.js`, `Math.js`, `Date.js`, `RegExp.js` | — | — |
-| `03-Functions-and-Patterns` | `Function.js`, `Arrow.js`, `Class.js`, `OOP.js`, `MetaProgramming.js` | — | — |
-| `04-Async-and-Concurrency` | — | `Time.js` | `Promise.js` |
-| `05-Browser-Platform` | — | — | `DOM.js`, `BOM.js`, `Event.js`, `Storage.js`, `AJAX.js`, `Http.js` |
-| `10-Modules-and-Tooling` | `Module.js` | — | — |
-| `12-Third-Party` | — | — | `Axios.js`, `jQuery.js`, `GoogleMap.js` |
+The column "Runs in" in each folder README says where a file runs:
 
-- The files in the first two columns were run with Node.js 24 and 26. Run one from the repository root: `node 02-Data-and-Collections/Array.js`.
-- "Stops" is expected: `TryCatch.js` ends with an error that it throws on purpose, and `Time.js` calls `alert`, which exists only in a browser.
-- The browser files need an HTML page with the elements they select. They were syntax-checked, not run as a whole.
-- `Axios.js` and `jQuery.js` need their library, `AJAX.js` needs jQuery for its last example, and `GoogleMap.js` needs the Google Maps API and a key.
-- `AJAX.js`, `Http.js` and `Axios.js` call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
+| Runs in | Meaning |
+|---|---|
+| Node.js | runs to the end with Node.js 24 and 26 |
+| Node.js, stops | stops in Node.js as expected; a line at the top of the file names the error |
+| Node.js, browser | runs in both |
+| Browser | needs an HTML page with the elements it selects, and some files also need a library |
+
+- **One file:** `node 02-Data-and-Collections/Array.js` from the repository root, or open a page that loads the browser file.
+- **All Node.js files:** `python tools/run_examples.py` runs them and compares every `// =>` comment with the real result, except samples marked `e.g.` It uses `node` from the PATH; the environment variable `JSGUIDE_NODE` can list several Node.js binaries instead, separated like PATH.
+- **Browser files:** they are syntax-checked, not run as a whole. Some call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
+
+## For AI Assistants
+
+The entry file is [ai/AGENTS.md](ai/AGENTS.md). It has no rules of its own: it maps topics to
+files and names the labels an assistant must respect.
+
+1. **Import the entry file into your project.** Claude Code, GitHub Copilot and Cursor can read a
+   file named AGENTS.md. Claude Code reads AGENTS.md only when the folder and the folders above it
+   have no CLAUDE.md; with a CLAUDE.md, import the file there. With the guide cloned next to your
+   project, the import line in your CLAUDE.md is:
+
+   ```
+   @../JSGuide/ai/AGENTS.md
+   ```
+
+2. **Rules for UI5 code.** JSGuide has no numbered rules and no UI5 code. In a UI5 project, clone
+   UIGuide next to it and also import `@../UIGuide/ai/AGENTS.md`, the compact form of the
+   [UI development rules](https://github.com/serhatmercan/UIGuide/blob/master/docs/UI-Development-Rules.md).
+3. **Point the assistant to a file by name** ("sort by a string
+   field as in `02-Data-and-Collections/ArrayObject.js`").
+   An example is a pattern to adapt, not code to paste.
+4. **Guide conventions.** [CLAUDE.md](CLAUDE.md) in this repository holds them: folders and
+   chapters, file names, label comments, variable prefixes and the form of result comments.
+
+`ai/AGENTS.md` is generated by `tools/build_agents_map.py` from the tables in the folder READMEs.
+After a change to one of them, regenerate it; `python tools/build_agents_map.py --check` must pass.
+
+[context7.json](context7.json) describes the guide and its conventions for Context7. The guide is
+not indexed there yet.
 
 ## JavaScript Version
 
