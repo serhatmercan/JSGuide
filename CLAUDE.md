@@ -105,7 +105,8 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   - `// => <label>` on its own line and a `/* */` block below it: the block is
     the result of the statement above.
   - `e.g. <value>` anywhere in the text: a sample, not compared. Use it only
-    for dates, time zones, locales, random numbers and timings.
+    for dates, time zones, locales, random numbers, timings and counts that
+    depend on threads or timing (a race between workers).
 - Text that is not a result gets a comment without an arrow.
 - The runner sets the time zone to UTC. Use a fixed date, or mark a sample.
 - A `Node.js, stops` file names its error in one line at the top:
