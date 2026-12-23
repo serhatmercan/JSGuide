@@ -27,7 +27,7 @@ The browser sends the `Origin` header, the server answers with headers, and the 
 
 | Measure | What it does not stop |
 |---|---|
-| no CORS header | the request itself: a simple `POST` still changes data, see CSRF (planned) |
+| no CORS header | the request itself: a simple `POST` still changes data, see [CSRF.md](CSRF.md) |
 | list of exact origins | an [XSS](XSS.md) hole in a listed origin: its scripts may read everything too |
 | no `Access-Control-Allow-Credentials` | reading of data that needs no login, for example in an internal network |
 | strict preflight answer | simple requests, and every client that is not a browser |
