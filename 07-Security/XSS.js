@@ -99,6 +99,9 @@ function showMarkup(sHTML, oOptions) {
 }
 showMarkup(sComment);  // => <b>Hi</b>
 
+// Sanitizer API: Without a Configuration, Ids, Classes, data-* Attributes and Comments Go Too
+showMarkup(`<p id="a" class="b" data-id="1" title="Note">One<!-- two --></p>`);  // => <p title="Note">One</p>
+
 // Sanitizer API: Allow Only Some Elements
 const oOnlyP = { elements: ["p"] };
 const oKeepText = { elements: ["p"], replaceWithChildrenElements: ["em"] };

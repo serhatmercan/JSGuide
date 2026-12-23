@@ -80,9 +80,11 @@ Each context has its own rules, so there is no single function that makes a valu
 ## Sources
 
 - HTML Standard: [HTML parsing and insertion methods](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#html-parsing-methods),
-  [HTML sanitization](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#html-sanitization),
+  [HTML sanitization](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#html-sanitization) (introduction and [constants](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#sanitization-constants)),
   [security considerations of the sanitizer](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#sanitizer-security-considerations)
-- W3C: [Trusted Types](https://w3c.github.io/trusted-types/dist/spec/)
+- W3C, Trusted Types: [introduction](https://w3c.github.io/trusted-types/dist/spec/#introduction), [framework](https://w3c.github.io/trusted-types/dist/spec/#framework),
+  [integration with CSP](https://w3c.github.io/trusted-types/dist/spec/#integration-with-content-security-policy),
+  [security](https://w3c.github.io/trusted-types/dist/spec/#security-considerations)
 - MDN: [Cross-site scripting](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS),
   [Trusted Types API](https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API),
   [HTML Sanitizer API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Sanitizer_API),

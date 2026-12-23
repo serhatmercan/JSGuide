@@ -66,7 +66,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 07-Security
 
 - `ContentSecurityPolicy.js`: policy header, nonces, hashes, `strict-dynamic`, report-only rollout, violation reports; chapter `ContentSecurityPolicy.md`
-- `Injection.js`: shell commands, program options, file paths, SQL placeholders, `eval`, `node:vm`; chapter `Injection.md`
+- `Injection.js`: shell commands, program options, file paths, SQL placeholders, query objects, `eval`, `node:vm`; chapter `Injection.md`
 - `PrototypePollution.js`: `__proto__` and `constructor` in merges and paths, safe lookups, `--disable-proto`, freezing; chapter `PrototypePollution.md`
 - `XSS.js`: sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types; chapter `XSS.md`
 

@@ -1,3 +1,5 @@
+// VERSION-DEPENDENT: node:sqlite, release candidate (stability 1.2); createTagStore, Node.js 24.9+
+
 import { exec, execFile } from "node:child_process";
 import { mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -119,6 +121,34 @@ sortOrders("owner", true);  // => [2, 1, 3]
 
 // SQL: With a Placeholder, the Column Name Is Only a Text
 oDatabase.prepare("SELECT ID FROM Orders ORDER BY ? DESC").all("ID").map(({ ID }) => ID);  // => [1, 2, 3] (not sorted)
+
+// Query Object: The Input Is an Object with an Operator, Not a Text
+// NOTE: Some query parsers build this object from "id[$ne]=1". isMatch() stands for a database with operators.
+const oQuery = { id: { $ne: "1" } };
+const isMatch = (xCondition, sValue) => (
+    typeof xCondition === "object" ? sValue !== xCondition.$ne : sValue === xCondition
+);
+const findIDs = (xID) => ["1", "2", "3"].filter((sID) => isMatch(xID, sID));
+
+findIDs("1");        // => ["1"]
+findIDs(oQuery.id);  // => ["2", "3"]
+
+// Query Object: Check the Type Before Use
+function readID(xID) {
+    if (typeof xID !== "string") {
+        throw new TypeError("ID must be a text");
+    }
+    return xID;
+}
+function tryFindIDs(xID) {
+    try {
+        return findIDs(readID(xID));
+    } catch (oError) {
+        return oError.message;
+    }
+}
+tryFindIDs("1");        // => ["1"]
+tryFindIDs(oQuery.id);  // => ID must be a text
 
 // Code: eval Runs the Input with All Rights of the Program
 const sFormula = "globalThis.sResult = 'code ran'";

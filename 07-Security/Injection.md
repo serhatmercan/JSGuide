@@ -29,6 +29,7 @@ Look for this problem in every place where a string with outside data goes to:
 | File path | resolve, check with `path.relative()`, open the checked path | a link that is changed between the check and the opening |
 | SQL value | placeholder `?` | a user who reads data of others with a valid ID: check the rights too |
 | SQL name, sort direction | choose from a fixed list | a listed column that this user may not see |
+| Query object | check the type (`typeof xID === "string"`) before the query | a text that is valid, but belongs to another user |
 | JavaScript code | do not run it; `JSON.parse()` for data | wrong values: check the type and the range |
 
 - **Shell:** `exec()` gives the whole text to `/bin/sh` or `cmd.exe`. `execFile()` starts the program directly and gives
@@ -64,6 +65,9 @@ Look for this problem in every place where a string with outside data goes to:
 - **Placeholder in quotes** (`'?'`). Then it is a text with a question mark, not a placeholder.
 - **Placeholder for a column name.** The database sorts by a constant text: no error, but a wrong order.
 - **Input check instead of placeholders.** `O'Brien` is a valid name. Checks and placeholders have different tasks.
+- **"No SQL, so no injection".** A query parser that builds nested objects, such as `qs` *(third-party)*, turns
+  `id[$ne]=1` into `{ id: { $ne: "1" } }`. A database with query objects reads `$ne` as "not equal" and returns all
+  other records. A JSON body can contain such an object too. Check that the value is a text.
 - **Error text sent to the user.** Messages of the database or the shell can show the structure to an attacker. Log
   them, and send a neutral text.
 
@@ -86,6 +90,7 @@ Look for this problem in every place where a string with outside data goes to:
 - OWASP (read 2026-12-23): [OS Command Injection Defense](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html),
   [SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html),
   [Path Traversal Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.html),
+  [NoSQL Security](https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html),
   [Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html),
   [Node.js Security](https://cheatsheetseries.owasp.org/cheatsheets/Nodejs_Security_Cheat_Sheet.html)
 
