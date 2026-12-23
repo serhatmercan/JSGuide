@@ -70,6 +70,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `CSRF.js`: Fetch Metadata and origin check, signed token, JSON only, session cookie attributes; chapter `CSRF.md`
 - `Injection.js`: shell commands, program options, file paths, SQL placeholders, query objects, `eval`, `node:vm` [`node:sqlite`, Node.js 24.9]; chapter `Injection.md`
 - `PrototypePollution.js`: `__proto__` and `constructor` in merges and paths, safe lookups, `--disable-proto`, freezing; chapter `PrototypePollution.md`
+- `TokenStorage.md`: session cookie or web storage, `__Host-`, session ID or token, rotation, logout, passkeys
 - `XSS.js`: sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types [Trusted Types, Sanitizer API]; chapter `XSS.md`
 
 ### 10-Modules-and-Tooling

@@ -53,7 +53,7 @@ This is what Chrome 159 did with a page and a server on two ports of `127.0.0.1`
 - **CORS or a proxy on your own origin:** a proxy needs no preflight, no cookie questions and no list, but it is one
   more part to run.
 - **Cookies or a token in a header:** a token in `Authorization` needs no `Allow-Credentials`, but the script has to
-  hold the token. See TokenStorage (planned).
+  hold the token. See [TokenStorage.md](TokenStorage.md).
 - **Long or short `Access-Control-Max-Age`:** a long time saves requests, a short time makes a changed list work sooner.
   Without the header it is 5 seconds, and browsers have their own upper limit.
 
