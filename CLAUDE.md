@@ -8,9 +8,8 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
 ## Purpose and scope
 - Personal, example-driven JavaScript reference up to senior level: short
   snippets, one topic per file, plus a chapter where the reasons matter. A
-  reference, not a runnable project; add no `package.json`, build or linter
-  config. The one planned exception to "no test setup" is a script in
-  `tools/` that runs the examples and compares their `// =>` comments.
+  reference, not a runnable project; add no `package.json`, build, linter
+  config or test setup. The one exception is `tools/run_examples.py`.
 - Covers the language, browser APIs, Node.js, security, performance,
   testing, modules and interop with TypeScript. Third-party libraries and
   APIs (Axios, jQuery, Google Maps) are marked *(third-party)*. UI5-specific
@@ -27,11 +26,15 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   core, `02` data, `03` functions, `04` async, `05` browser, `06` Node.js,
   `07` security, `08` performance, `09` testing, `10` modules, `11`
   TypeScript, `12` third-party. No subfolders. Create a folder with its
-  first topic.
+  first topic. The only other folders are `ai/` (entry file for AI
+  assistants) and `tools/` (its generator and the example runner, Python
+  standard library plus one Node.js hook).
 - Each folder has a `README.md`: title `# NN — Title` (em dash), one
   sentence, then the table `File | Covers | Runs in | Version | Chapter`.
   "Runs in" is exactly `Node.js`, `Node.js, stops`, `Browser` or
-  `Node.js, browser` (checked in both). `—` marks an empty cell.
+  `Node.js, browser` (checked in both). `—` marks an empty cell. A topic with
+  only a chapter has `[Topic.md](Topic.md)` under File and `—` under Runs in
+  and Chapter.
 - File names are `PascalCase.js` named after the topic (`ArrayObject.js`);
   acronyms stay upper case (`DOM.js`, `AJAX.js`); `jQuery.js` keeps the
   library's own spelling.
@@ -44,9 +47,17 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   `## When to use it`, `## How it works`, `## Trade-offs`,
   `## Common mistakes`, `## Performance` (only if measured), `## Version`,
   `## Sources`, `## Related files`. Code blocks stay short.
-- A new file gets a row in its folder README and a place in the root README
-  tables "Topics Covered" and "Running Examples". Example, chapter and rows go
-  into one commit.
+- A new file gets a row in its folder README only. The root README lists no
+  files: its table "Topics Covered" has the number of rows per folder, which
+  changes with the row and is checked by the generator. A folder's first topic
+  replaces its *planned* row. Example, chapter, row and count go into one
+  commit.
+- `ai/AGENTS.md` is generated from the folder READMEs by
+  `tools/build_agents_map.py`; never edit it by hand. Its fixed text (rules,
+  labels) lives in the script. Before a commit that touches a folder README or
+  "Topics Covered", adds, moves or removes a topic file, or changes the
+  script, regenerate it;
+  `python tools/build_agents_map.py --check` must pass.
 - Move files with `git mv` in a commit without edits.
 - A file is a flat list of independent examples, each introduced by a
   Title Case label comment: `// Set Time Out w/ Timer`. Collection files
@@ -71,6 +82,32 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   placeholders for keys (`const GOOGLE_API_KEY = "xxx";`); never a real
   key, internal URL or real service path.
 
+## Example runner
+- `python tools/run_examples.py` runs every file whose "Runs in" is not
+  Browser and compares its `// =>` comments with the real results. It must
+  pass with Node.js 24 and 26 before a commit that touches such a file. Set
+  `JSGUIDE_NODE` to the binaries, separated like PATH; never write a machine
+  path into the repository.
+- The runner compares only comments with an arrow, and a comment that it does
+  not reach fails. Write the text after `// => ` in one of these forms:
+  - `<value>`: the value of the statement or of the declared variable, or
+    what the statement prints, also later in a callback. A promise is
+    compared once it is settled.
+  - `<value> (<explanation>)`: the last part in parentheses is not compared.
+  - `aData = <value>, sName = <value>`: variables after the statement. Use it
+    after a destructuring declaration.
+  - `J o h n` or `John, Anna`: all results of a statement that runs or prints
+    several times, in order.
+  - `// => <label>` on its own line and a `/* */` block below it: the block is
+    the result of the statement above.
+  - `e.g. <value>` anywhere in the text: a sample, not compared. Use it only
+    for dates, time zones, locales, random numbers and timings.
+- Text that is not a result gets a comment without an arrow.
+- The runner sets the time zone to UTC. Use a fixed date, or mark a sample.
+- A `Node.js, stops` file names its error in one line at the top:
+  `// STOPS IN NODE.JS: ReferenceError: alert is not defined`.
+- In a file whose first line says `Node.js 26+`, older versions are skipped.
+
 ## Versions and sources
 - A file that needs a feature newer than Node.js 24 or not yet widely
   available starts with this comment as its first line:
@@ -86,10 +123,9 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
 - Mark advice without a primary source as team advice.
 
 ## Links
-- README tables link files relatively, plain file name as link text:
-  `[Map.js](Map.js)` in the folder README,
-  `[Map.js](02-Data-and-Collections/Map.js)` in the root README. API names are
-  in backticks. In-page anchors use the heading text
+- Folder READMEs link files relatively, plain file name as link text
+  (`[Map.js](Map.js)`); the root README links the folder READMEs. API names
+  are in backticks. In-page anchors use the heading text
   (`[Topics Covered](#topics-covered)`).
 - Code comments name other files by file name (`./Module.js`).
 - External links: sibling guides in github.com/serhatmercan, the primary
