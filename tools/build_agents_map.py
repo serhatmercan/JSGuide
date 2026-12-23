@@ -19,10 +19,16 @@ checked, not used for the map: every area folder needs a row with a link and
 the number of rows in its folder table; a folder that does not exist yet has
 no link and the text *planned*.
 
+The numbers under "At a glance" in the root README.md are checked in the same
+way: example files, chapters, and the files that run to the end in Node.js,
+stop there, or need a browser. The rounded number of lines and the size of
+ai/AGENTS.md are not checked.
+
 Input errors: a listed file that does not exist, a file listed twice, a
 tracked topic file (.js, .cjs, .mjs, .ts, .md) that no folder README lists,
 an unknown "Runs in" value, an area folder without a README, a table or
-title in another form, and a root table that does not match the folders.
+title in another form, and a root table or "At a glance" numbers that do not
+match the folders.
 
 --check fails if ai/AGENTS.md is not the file this script would write.
 
@@ -54,6 +60,7 @@ RUNS_IN = (NODE, STOPS, BOTH, BROWSER)
 ROOT_SECTION = "Topics Covered"
 ROOT_COLUMNS = ["Folder", "Covers", "Files"]
 PLANNED = "*planned*"
+GLANCE_TITLE = "**At a glance**"
 NONE = "—"
 TOPIC_SUFFIXES = (".js", ".cjs", ".mjs", ".ts", ".md")
 
@@ -109,6 +116,14 @@ LABELS = (
 AREA = re.compile(r"^[0-9]{2}-[A-Za-z0-9-]+$")
 TITLE = re.compile(r"^# [0-9]{2} — (.+)$")
 LINK = re.compile(r"^\[([^\]]+)\]\(([^)/]+)\)$")
+# the numbers under "At a glance"; a space in a pattern also matches a line break
+GLANCE = {
+    "example files": r"\*\*([0-9]+) example files\*\*",
+    "chapters": r"\*\*Chapters:\*\* ([0-9]+)",
+    "files that run to the end in Node.js": r"([0-9]+) files run to the end in Node\.js",
+    "files that stop in Node.js": r"([0-9]+) stop there as expected",
+    "files that need a browser": r"([0-9]+) need a browser",
+}
 
 
 class Topic(NamedTuple):
@@ -219,6 +234,32 @@ def check_root_table(areas: list[Area]) -> None:
         raise SystemExit(f"error: README.md: no row for {', '.join(missing)}")
 
 
+def check_glance(areas: list[Area]) -> None:
+    """Compare the numbers under "At a glance" in the root README with the folder tables."""
+    _, title, rest = README.read_text(encoding="utf-8").partition(f"{GLANCE_TITLE}\n")
+    if not title:
+        raise SystemExit(f'error: README.md: no line "{GLANCE_TITLE}"')
+    text = rest.partition("\n## ")[0]
+    topics = [topic for area in areas for topic in area.topics]
+    runs_in = [topic.runs_in for topic in topics]
+    expected = {
+        "example files": len(topics) - runs_in.count(NONE),
+        "chapters": runs_in.count(NONE) + sum(bool(topic.chapter) for topic in topics),
+        "files that run to the end in Node.js": runs_in.count(NODE) + runs_in.count(BOTH),
+        "files that stop in Node.js": runs_in.count(STOPS),
+        "files that need a browser": runs_in.count(BROWSER),
+    }
+    wrong: list[str] = []
+    for name, pattern in GLANCE.items():
+        found = re.findall(pattern.replace(" ", r"\s+"), text)
+        if len(found) != 1:
+            wrong.append(f"{name}: expected one number, found {len(found)}")
+        elif int(found[0]) != expected[name]:
+            wrong.append(f"{name}: {found[0]}, the folder tables have {expected[name]}")
+    if wrong:
+        raise SystemExit(f'error: README.md, "At a glance": {"; ".join(wrong)}')
+
+
 def map_lines(area: Area) -> list[str]:
     """Return the heading and one line per topic of a folder."""
     lines = [f"\n### {area.folder}\n\n"]
@@ -232,6 +273,7 @@ def map_lines(area: Area) -> list[str]:
 def build() -> str:
     areas = read_areas()
     check_root_table(areas)
+    check_glance(areas)
 
     def names(runs_in: str) -> str:
         found = [f"`{topic.path}`" for area in areas for topic in area.topics if topic.runs_in == runs_in]
@@ -254,7 +296,7 @@ def main() -> int:
         return 0
     if args.check:
         if OUTPUT.exists() and OUTPUT.read_bytes() == data:
-            print("ai/AGENTS.md is current; the folder tables and the root table match the files.")
+            print("ai/AGENTS.md is current; the folder tables and the numbers in README.md match the files.")
             return 0
         print("ai/AGENTS.md is not current; run python tools/build_agents_map.py", file=sys.stderr)
         return 1
