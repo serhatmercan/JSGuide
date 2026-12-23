@@ -1,3 +1,5 @@
+// VERSION-DEPENDENT: Promise.try, ES2025, Baseline newly available (2025-01-07)
+
 // Helper: Settle After a Delay
 const resolveAfter = (iDelay, xValue) => new Promise(resolve => setTimeout(resolve, iDelay, xValue));
 const rejectAfter = (iDelay, sMessage) => new Promise((resolve, reject) => {
