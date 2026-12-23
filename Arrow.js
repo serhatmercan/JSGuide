@@ -11,7 +11,9 @@ const arrowParameters = (sTextI, sTextII) => `Hello ${sTextI} ${sTextII}`;
 arrowParameters("John", "Doe"); // => "Hello John Doe"
 
 // Loop => FOR - EACH - Arrow Function
-aData.forEach(({ Name }) => console.log(Name));
+const aData = [{ Name: "John" }, { Name: "Anna" }];
+
+aData.forEach(({ Name }) => console.log(Name)); // => John Anna
 
 // Return Array Object
 const getObject = () => ({ ID: "", Name: "" }); // { ID: "", Name: "" }
