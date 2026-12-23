@@ -22,6 +22,18 @@ for (const i in aData) {
   }
 }
 
+// for...in - Object w/ Object.hasOwn
+// NOTE: Object.hasOwn() also works for an object w/out a prototype, where hasOwnProperty() does not exist
+const oPerson = Object.create(null);
+oPerson.FirstName = "John";
+oPerson.LastName = "Doe";
+
+for (const sKey in oPerson) {
+  if (Object.hasOwn(oPerson, sKey)) {
+    console.log(`${sKey}: ${oPerson[sKey]}`); // => FirstName: John, LastName: Doe
+  }
+}
+
 // for...of - Array
 for (const oData of aData) {
   console.log(oData);
