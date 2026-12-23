@@ -22,7 +22,7 @@ document.forms["Form"][0];                    // Find Element w/ Form			    => F
 */
 
 // NOTE: `?.` can only be used to READ safely, never as an assignment target - guard first instead.
-const oDemoEl = this.document.getElementById("Demo");
+const oDemoEl = document.getElementById("Demo");
 if (oDemoEl) {
   oDemoEl.style.display = "none";            // Hide Element (fixed typo: dispaly -> display)
   oDemoEl.style.color = "blue";              // Change Element Text Color
