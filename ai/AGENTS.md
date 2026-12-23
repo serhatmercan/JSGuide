@@ -1,0 +1,80 @@
+# JSGuide — entry file for AI assistants
+
+JSGuide is a JavaScript reference for lookup: short examples, one topic per file, and chapters that explain the reasons. An example shows how a feature works; adapt it to the project, do not paste it.
+
+Generated from the folder READMEs of JSGuide (https://github.com/serhatmercan/JSGuide) by `tools/build_agents_map.py`; do not edit by hand.
+
+## 1 Rules
+
+This file has no rules, and JSGuide has no numbered rules to cite; name the file instead (`02-Data-and-Collections/Array.js`). UI5 code follows the UI rules of UIGuide (https://github.com/serhatmercan/UIGuide); import UIGuide's `ai/AGENTS.md` next to this file and cite its rules by number (UI Rule 6.4).
+
+## 2 Where to look
+
+Each heading is a folder in the root of JSGuide; the lines below it are its files. In a project that imports this file, read them under `../JSGuide/` when the guide is cloned next to the project, or under https://github.com/serhatmercan/JSGuide/blob/master/. Brackets show the version to watch.
+
+### 01-Language-Core
+
+- `Definition.js`: `const` / `let` / `var`, destructuring, `typeof`
+- `Condition.js`: nullish coalescing, ternary, `isNaN` and `Number.isNaN`, logical operators, double NOT
+- `SwitchCase.js`: `switch` statement
+- `Loop.js`: `for`, `for...in`, `for...of`, `while`, `do...while`, `forEach`, `Object.hasOwn` [ES2022]
+- `TryCatch.js`: error handling with `try` / `catch` / `finally`, `throw`
+- `Fundamentals.js`: scope, hoisting, closures, `this`, prototype chain, equality, shallow vs deep copy, event loop, `WeakMap` / `WeakSet`
+
+### 02-Data-and-Collections
+
+- `Array.js`: add, remove, search, iterate, sort, copy and merge
+- `ArrayObject.js`: arrays of objects: grouping, duplicates, mapping, sorting
+- `Object.js`: destructuring, spread, optional chaining, `Object` static methods [ES2022]
+- `Map.js`: `Map` collection
+- `Set.js`: `Set` collection, removing duplicates
+- `String.js`: search, replace, split, slice, case conversion, padding
+- `Math.js`: `Math` methods, parsing, rounding, random numbers
+- `Date.js`: `Date` object, UTC and local time, formatting
+- `RegExp.js`: regular expressions, common patterns
+
+### 03-Functions-and-Patterns
+
+- `Function.js`: rest and default parameters, recursion, `call` / `apply` / `bind`, IIFE
+- `Arrow.js`: arrow function syntax and usage
+- `Class.js`: `class`, constructors, getters and setters, static methods, inheritance, `instanceof`
+- `OOP.js`: a small practical example (product list)
+- `MetaProgramming.js`: `Symbol`, iterators, the iterable protocol
+
+### 04-Async-and-Concurrency
+
+- `Promise.js`: `Promise`, `async` / `await`, `Promise.all` / `allSettled` / `race`
+- `Time.js`: `setTimeout`, `setInterval` and how to clear them
+
+### 05-Browser-Platform
+
+- `DOM.js`: selecting, creating and changing DOM elements
+- `BOM.js`: `window`, `location`, `history`, `navigator`, clipboard, pop-ups
+- `Event.js`: adding and removing event listeners
+- `Storage.js`: `localStorage`, `sessionStorage`, cookies, IndexedDB
+- `AJAX.js`: `XMLHttpRequest` (legacy), `fetch`, `$.ajax` (needs jQuery)
+- `Http.js`: GET, POST and DELETE requests with `fetch`
+
+### 10-Modules-and-Tooling
+
+- `Module.js`: ES module `import` / `export`, dynamic `import()`, `globalThis` [ES2020]
+
+### 12-Third-Party
+
+- `Axios.js`: HTTP requests with the Axios library *(third-party)*
+- `jQuery.js`: jQuery selectors and DOM manipulation *(third-party)*
+- `GoogleMap.js`: Google Maps JavaScript API example *(third-party)*
+
+## 3 Labels to respect
+
+- Browser files need a page, and some also a library; do not run them in Node.js: `04-Async-and-Concurrency/Promise.js`, `05-Browser-Platform/DOM.js`, `05-Browser-Platform/BOM.js`, `05-Browser-Platform/Event.js`, `05-Browser-Platform/Storage.js`, `05-Browser-Platform/AJAX.js`, `05-Browser-Platform/Http.js`, `12-Third-Party/Axios.js`, `12-Third-Party/jQuery.js`, `12-Third-Party/GoogleMap.js`.
+- `Node.js, browser` files run in both: none yet.
+- Files that stop in Node.js as expected, which is not a defect to fix: `01-Language-Core/TryCatch.js`, `04-Async-and-Concurrency/Time.js`. Their `// STOPS IN NODE.JS:` line names the error.
+- All other examples run to the end with Node.js 24 and 26, unless their first line names a newer version.
+- `VERSION-DEPENDENT`: the first line of a file, or a note in a chapter, names the edition, the Node.js version and the browser support. Check them against the target before you use the feature.
+- Chapters are the `.md` files next to the examples. Read the chapter before you choose between alternatives; it explains trade-offs and links its sources.
+- `// NOTE:` explains a trap or a fix that is not obvious. Read it before you reuse the lines below it.
+- `// => <value>` is the result of the statement. Results marked `e.g.` are samples and differ between runs or machines.
+- Third-party libraries, not plain JavaScript: everything in `12-Third-Party`, and `$.ajax` in `05-Browser-Platform/AJAX.js`. Use them only if the project already does.
+- Legacy patterns are kept on purpose for comparison: `XMLHttpRequest` and `$.ajax` in `AJAX.js`, `substr` in `String.js`, `var` in `Definition.js` and `Fundamentals.js`. Do not modernize them; in new code use `fetch`, `slice`, `const` and `let`.
+- Demo endpoints (`jsonplaceholder.typicode.com`), service paths, keys (`"xxx"`) and names are placeholders. Replace them with values of the project.
