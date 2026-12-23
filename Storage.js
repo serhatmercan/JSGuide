@@ -27,7 +27,7 @@ localStorage.removeItem("Data");
 sessionStorage.setItem("UID", sUserID);
 
 // Retrieve Data
-sessionStorage.getItem(sUserID);
+sessionStorage.getItem("UID"); // => "123"
 
 // Cookie
 // Store Data
@@ -40,7 +40,15 @@ document.cookie;
 let oDB;
 const oDBRequest = indexedDB.open("StorageDummy", 1);
 
-oDBRequest.onsuccess = oEvent => oDB = oEvent?.target?.result;
+oDBRequest.onsuccess = oEvent => {
+    oDB = oEvent?.target?.result;
+
+    // Add Item to IndexedDB
+    addProduct(oProduct);
+
+    // Get Item From Indexed DB
+    getProduct("PII"); // => { ID: "PII", Title: "A Second Product", Price: 122.99 }
+};
 oDBRequest.onerror = () => console.log("Error!");
 
 oDBRequest.onupgradeneeded = oEvent => {
@@ -58,24 +66,15 @@ oDBRequest.onupgradeneeded = oEvent => {
 };
 
 // Reach Indexed DB
-if (!oDB) return;
-
-const oProductsStore = oDB?.transaction("Products", "readwrite").objectStore("Products");
-
-if (!oProductsStore) return;
+// NOTE: oDB is empty until onsuccess fires, and a top-level `return` is a SyntaxError - open the store in a function that onsuccess uses
+const getProductsStore = () => oDB?.transaction("Products", "readwrite").objectStore("Products");
 
 const oProduct = { ID: "PII", Title: "A Second Product", Price: 122.99 };
 const addProduct = (oProduct) => {
-    oProductsStore?.add(oProduct);
+    getProductsStore()?.add(oProduct);
 };
 const getProduct = (sID) => {
-    const oRequest = oProductsStore?.get(sID);
+    const oRequest = getProductsStore()?.get(sID);
     // NOTE: `?.` cannot be used as an assignment target (SyntaxError) - guard then assign
     if (oRequest) oRequest.onsuccess = () => console.log(oRequest.result);
 };
-
-// Add Item to IndexedDB
-addProduct(oProduct);
-
-// Get Item From Indexed DB
-getProduct("PII");
