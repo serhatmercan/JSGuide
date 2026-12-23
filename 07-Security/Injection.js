@@ -1,0 +1,140 @@
+import { exec, execFile } from "node:child_process";
+import { mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { promisify } from "node:util";
+import vm from "node:vm";
+
+const execAsync = promisify(exec);
+const execFileAsync = promisify(execFile);
+
+// Shell: The Input Becomes a Second Command
+// NOTE: "&&" separates commands in sh and in cmd.exe. The second command only prints a word.
+const sFileName = "report.txt && echo INJECTED";
+
+async function printWithShell(sName) {
+    const { stdout } = await execAsync(`echo ${sName}`);
+    return stdout.trim().split(/\s*\n/);
+}
+printWithShell(sFileName);  // => ["report.txt", "INJECTED"]
+
+// Shell: execFile Starts the Program Directly, the Input Stays One Argument
+async function printWithoutShell(...aArguments) {
+    const { stdout } = await execFileAsync(process.execPath, ["--print", "process.argv[1]", ...aArguments]);
+    return stdout.trim();
+}
+printWithoutShell(sFileName);  // => report.txt && echo INJECTED
+
+// Arguments: Without a Shell, an Input Can Still Be an Option
+printWithoutShell("--eval=1").then((sText) => sText === "--eval=1");        // => false (Node.js read it as its own option)
+printWithoutShell("--", "--eval=1").then((sText) => sText === "--eval=1");  // => true
+
+// Command: Let the Input Choose from a Fixed List
+const mReports = new Map([["version", ["--version"]], ["platform", ["--print", "process.platform"]]]);
+
+async function runReport(sName) {
+    const aArguments = mReports.get(sName);
+    if (!aArguments) {
+        throw new RangeError("Unknown report");
+    }
+    return (await execFileAsync(process.execPath, aArguments)).stdout.trim();
+}
+runReport("version").then((sVersion) => sVersion === process.version);  // => true
+runReport("version && echo INJECTED").catch((oError) => oError.message);  // => Unknown report
+
+// Path: join and resolve Do Not Keep the Input Inside the Folder
+path.posix.join("/srv/files", "../secret.txt");        // => /srv/secret.txt
+path.posix.resolve("/srv/files", "/etc/secret.txt");   // => /etc/secret.txt
+
+// Path: Check the Result with relative, Not with startsWith
+function isInside(sBase, sTarget, oPath = path) {
+    const sRelative = oPath.relative(sBase, sTarget);
+    const bOutside = sRelative === ".." || sRelative.startsWith(`..${oPath.sep}`) || oPath.isAbsolute(sRelative);
+    return sRelative !== "" && !bOutside;
+}
+"/srv/files-old/a.txt".startsWith("/srv/files");                      // => true (but it is another folder)
+isInside("/srv/files", "/srv/files-old/a.txt", path.posix);           // => false
+isInside("/srv/files", "/srv/files/2026/a.txt", path.posix);          // => true
+isInside("C:\\srv\\files", "D:\\a.txt", path.win32);                  // => false
+
+// Path: Resolve Links First, Then Check, Then Open the Checked Path
+async function readInside(sBase, sName) {
+    const sRoot = await realpath(sBase);
+    const sTarget = path.resolve(sRoot, sName);
+    if (!isInside(sRoot, sTarget) || !isInside(sRoot, await realpath(sTarget))) {
+        throw new RangeError("Path is outside the folder");
+    }
+    return readFile(sTarget, "utf8");
+}
+
+async function withFolder(useFolder) {
+    const sFolder = await mkdtemp(path.join(os.tmpdir(), "injection-"));
+    try {
+        await writeFile(path.join(sFolder, "a.txt"), "Hello");
+        return await useFolder(sFolder);
+    } finally {
+        await rm(sFolder, { recursive: true });
+    }
+}
+withFolder((sFolder) => readInside(sFolder, "a.txt"));                                        // => Hello
+withFolder((sFolder) => readInside(sFolder, "../a.txt")).catch((oError) => oError.message);   // => Path is outside the folder
+
+// SQL: A Small Database in Memory
+// NOTE: node:sqlite is a release candidate (stability 1.2). Node.js 26.11 renamed DatabaseSync to Database
+// and keeps the old name as a deprecated alias. Node.js 24 has only the old name.
+const oDatabase = new DatabaseSync(":memory:");
+oDatabase.exec("CREATE TABLE Orders (ID INTEGER, Owner TEXT)");
+oDatabase.exec("INSERT INTO Orders VALUES (1, 'Ann'), (2, 'Bob'), (3, 'Ann')");
+
+// SQL: The Input Changes the Condition
+const sOwner = "x' OR 'a' = 'a";
+const findOrdersUnsafe = (sName) => oDatabase.prepare(`SELECT ID FROM Orders WHERE Owner = '${sName}'`).all();
+
+findOrdersUnsafe(sOwner).length;  // => 3
+
+// SQL: A Placeholder Sends the Value Separately
+const findOrders = (sName) => oDatabase.prepare("SELECT ID FROM Orders WHERE Owner = ?").all(sName);
+
+findOrders(sOwner).length;                 // => 0
+findOrders("Ann").map(({ ID }) => ID);     // => [1, 3]
+
+// SQL: A Tagged Template Binds the Values Too
+// NOTE: Without the tag in front, the same text is unsafe.
+const oSQL = oDatabase.createTagStore();
+oSQL.all`SELECT ID FROM Orders WHERE Owner = ${sOwner}`.length;  // => 0
+
+// SQL: A Column Name Cannot Be a Placeholder, So Take It from a Fixed List
+const mColumns = new Map([["id", "ID"], ["owner", "Owner"]]);
+
+function sortOrders(sColumn, bDescending) {
+    const sName = mColumns.get(sColumn);
+    if (!sName) {
+        throw new RangeError("Unknown column");
+    }
+    const sDirection = bDescending ? "DESC" : "ASC";
+    return oDatabase.prepare(`SELECT ID FROM Orders ORDER BY ${sName} ${sDirection}, ID`).all().map(({ ID }) => ID);
+}
+sortOrders("owner", true);  // => [2, 1, 3]
+
+// SQL: With a Placeholder, the Column Name Is Only a Text
+oDatabase.prepare("SELECT ID FROM Orders ORDER BY ? DESC").all("ID").map(({ ID }) => ID);  // => [1, 2, 3] (not sorted)
+
+// Code: eval Runs the Input with All Rights of the Program
+const sFormula = "globalThis.sResult = 'code ran'";
+eval(sFormula);  // => code ran
+
+// Code: Read Data as Data
+function readNumbers(sInput) {
+    const aNumbers = JSON.parse(sInput);
+    if (!Array.isArray(aNumbers) || !aNumbers.every(Number.isFinite)) {
+        throw new TypeError("Expected a list of numbers");
+    }
+    return aNumbers;
+}
+readNumbers("[1, 2]");  // => [1, 2]
+
+// Code: node:vm Is Not a Sandbox
+// NOTE: The object comes from outside the context, and its constructor leads back to the main program.
+vm.runInNewContext("typeof process");                                                // => undefined
+vm.runInNewContext("this.constructor.constructor('return typeof process')()", {});   // => object
