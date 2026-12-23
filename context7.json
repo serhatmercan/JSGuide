@@ -1,0 +1,29 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "JSGuide",
+  "description": "A JavaScript reference with short examples, one topic per file, grouped by area: language core, data and collections, functions and patterns, async, browser platform, modules and third-party libraries. Results are shown as comments and checked in Node.js 24 and 26. Legacy patterns are kept for comparison.",
+  "excludeFolders": [
+    "ai",
+    "tools",
+    ".claude",
+    ".ai-log"
+  ],
+  "excludeFiles": [
+    "CLAUDE.md",
+    "LICENSE"
+  ],
+  "rules": [
+    "Prefix variable names by type, as the examples do: s string, i integer, f float, b Boolean, o object, a array, x mixed; oEvent for events and oError for errors.",
+    "Read a trailing // => comment as the result of that statement. A result marked e.g. is a sample and differs between runs or machines.",
+    "Declare variables with const, or with let when the value changes; var appears in 01-Language-Core only for comparison.",
+    "Use ?. only to read a value. It cannot be the target of an assignment, so check the object first and then assign.",
+    "Use Number.isNaN to test for NaN; isNaN converts its argument first and is also true for text such as John.",
+    "Use a regular function or a method when the code needs its own this; an arrow function takes this from the surrounding scope, and bind cannot change it.",
+    "Remove an array item with splice; delete leaves an empty slot and does not re-index the array.",
+    "Copy the objects before you delete or change fields inside map, because map passes the original objects.",
+    "Use slice instead of the deprecated substr; the second value of slice is an end index, not a length.",
+    "A date-only string such as 2001-01-15 is read as UTC, while new Date(2001, 0, 15) uses local time and counts months from 0.",
+    "Build page elements from data with createElement and textContent; innerHTML would run markup that the data contains.",
+    "Run only the files that the folder README marks as Node.js in Node.js. Browser files need a page, and the files in 12-Third-Party also need their library."
+  ]
+}
