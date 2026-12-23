@@ -6,8 +6,8 @@ const [sFieldName, sFieldKey] = (aRemovedTokens?.[0]?.getKey()?.split("---") || 
 const sValue = "Serhat";
 const aCars = ["Saab", "Volvo", "BMW"];
 
-aCars[0] = "Opel";  // ["Opel", "Volvo", "BMW"]
-aCars.push("Ford"); // ["Opel", "Volvo", "BMW", "Ford"]
+aCars[0] = "Opel";  // => aCars = ["Opel", "Volvo", "BMW"]
+aCars.push("Ford"); // => aCars = ["Opel", "Volvo", "BMW", "Ford"]
 
 // Let: Local - Changeable
 let sName = "Serhat";
@@ -20,4 +20,4 @@ for (let i = 0; i < 10; i++) {
 var sText = "Serhat";
 
 // Variable Type
-const sTypeOfVariable = typeof "Serhat"; // => String
+const sTypeOfVariable = typeof "Serhat"; // => "string"

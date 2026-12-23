@@ -5,10 +5,10 @@ const sText = "Serhat mercan serhat Mercan SERHAT MERCAN 1234567890";
 sText.match(/[h]/g); // => ["h", "h"]
 
 // Case Insensitive Matching => i
-sText.match(/MERCAN/i); // => ["mercan", index: 7, input: "Serhat mercan serhat Mercan SERHAT MERCAN", groups: undefined]
+sText.match(/MERCAN/i); // => ["mercan", index: 7, input: "Serhat mercan serhat Mercan SERHAT MERCAN 1234567890", groups: undefined]
 
 // All String [g] & Case Insensitive [i] 
-sText.match(/serhat/gi); // ["Serhat", "serhat", "SERHAT"]
+sText.match(/serhat/gi); // => ["Serhat", "serhat", "SERHAT"]
 
 // Any Digit Match => []
 sText.match(/[0-5]/g); // => ["1", "2", "3", "4", "5", "0"]
@@ -35,7 +35,7 @@ sText.match(/an*/g); // => ["a", "an", "a", "an"]
 sText.match(/10?/g); // => ["1"]
 
 // Check String Contains Number
-/\d/.test(sText); // true
+/\d/.test(sText); // => true
 
 // Get Left / Right Context (there is no built-in leftContext/rightContext on strings - use slice with the match index)
 const oMatch = sText.match(/Mercan/);
@@ -77,4 +77,4 @@ sText.match(/[^a-zA-Z ]/g); // => ["1", "2", "3", "4", "5", "6", "7", "8", "9", 
 const convertString = (sString) => sString.replace(/([A-Z])/g, '_$1').trim().toUpperCase();
 
 const aData = ["AbcIndicator"];
-const aConvertedData = aData.map(sData => convertString(sData)); // => ["ABC_INDICATOR"]
+const aConvertedData = aData.map(sData => convertString(sData)); // => ["_ABC_INDICATOR"]

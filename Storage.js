@@ -7,7 +7,7 @@ const oPerson = {
 };
 
 // Send Data
-const JSONData = JSON.stringify(oPerson); // => "{"name":"Serhat","age":26,"city":"İstanbul"}"
+const JSONData = JSON.stringify(oPerson); // => {"Name":"Serhat","Age":28,"City":"İstanbul"}
 
 // Display Data as Object
 JSON.parse(JSONData);

@@ -21,21 +21,22 @@ const oRecord = {
 
 const { Key, Text } = oRecord;
 
-Key; //  "123
-Text; // "XYZ"
+Key;  // => "123"
+Text; // => "XYZ"
 
 const { Key: sKey, Text: sTextII } = oRecord;
 
-sKey; //  "123
-sTextII; // "XYZ"
+sKey;    // => "123"
+sTextII; // => "XYZ"
 
 // Inner Object
+const oReferenceDate = new Date(2026, 0, 15);
 const oPerson = {
   FirstName: "Serhat",
   LastName: "Mercan",
-  Age: () => new Date().getFullYear() - 2001
+  Age: () => oReferenceDate.getFullYear() - 2001
 };
-const sPerson = `${oPerson.FirstName} ${oPerson.LastName} Age is ${oPerson.Age()}`; // Serhat Mercan Age is 28
+const sPerson = `${oPerson.FirstName} ${oPerson.LastName} Age is ${oPerson.Age()}`; // => Serhat Mercan Age is 25
 
 // Loop
 let sText = "";

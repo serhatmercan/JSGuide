@@ -13,7 +13,7 @@ const iValue = 5;
 
 // Escape Character
 "We are the so-called \"Vikings\" from the north."; // => We are the so-called "Vikings" from the north.
-"It\\'s alright.";                                  // => It's alright.
+"It\\'s alright.";                                  // => It\'s alright.
 "The character \\ is called backslash.";            // => The character \ is called backslash.
 
 // Index Of: First Index Of Text
@@ -29,8 +29,8 @@ sText.lastIndexOf("Mercan"); // => 32
 "123456789012345678901234567890".match(/.{1,10}/g); // => ["1234567890", "1234567890", "1234567890"]
 
 // One & Double Quotes
-"I am called 'Serhat'";   // I am called 'Serhat'
-"I am called \"Serhat\""; // I am called "Serhat"
+"I am called 'Serhat'";   // => I am called 'Serhat'
+"I am called \"Serhat\""; // => I am called "Serhat"
 
 // Pad Start: Add Characters To Complete Text
 "10".padStart(10, 0); // => "0000000010"
@@ -66,15 +66,15 @@ sText.substr(-13); // => Serhat Mercan
 sText.substring(7, 13); // => Mercan
 
 // To Case: Lower & Upper 
-"Serhat".toLowerCase(); // serhat
-"Serhat".toUpperCase(); // SERHAT
+"Serhat".toLowerCase(); // => serhat
+"Serhat".toUpperCase(); // => SERHAT
 
 // To Case: Locale Lower & Locale Upper 
-"ğüiçşö".toLocaleLowerCase(); // "ğüiçşö"
-"ğüiçşö".toLocaleUpperCase(); // "ĞÜIÇŞÖ"
+"ğüiçşö".toLocaleLowerCase(); // => "ğüiçşö"
+"ğüiçşö".toLocaleUpperCase(); // => "ĞÜIÇŞÖ" (in a Turkish locale "ĞÜİÇŞÖ")
 
 // To String: Conversion
 iValue.toString(); // => "5"
 
 // Trim: Remove Space
-"   Serhat Mercan   ".trim(); // Serhat Mercan
+"   Serhat Mercan   ".trim(); // => Serhat Mercan

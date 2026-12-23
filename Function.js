@@ -14,8 +14,8 @@ const oPersonX = {
   LastName: "Mercan",
 };
 
-oPerson.FullName.call(oPersonX, "İstanbul", "Turkey");    // => "Serhat Mercan,İstanbul,Turkey"
-oPerson.FullName.apply(oPersonX, ["İstanbul", "Turkey"]); // => "Serhat Mercan,İstanbul,Turkey"
+oPerson.FullName.call(oPersonX, "İstanbul", "Turkey");    // => "Serhat Mercan, İstanbul, Turkey"
+oPerson.FullName.apply(oPersonX, ["İstanbul", "Turkey"]); // => "Serhat Mercan, İstanbul, Turkey"
 
 // Function Binding
 const oUser = {
@@ -27,12 +27,12 @@ function sayHello(sValue) {
   console.log(sValue + " " + this.Name);
 }
 
-sayHello.bind(oUser)("Hello"); // Hello Serhat
+sayHello.bind(oUser)("Hello"); // => Hello Serhat
 
 // Default Parameters
 const getPersonInformations = (sFirstName, sLastName, sUserName = "JDOE") => console.log(`${sFirstName} ${sLastName} ${sUserName}`);
 getPersonInformations("Serhat", "Mercan");             // => Serhat Mercan JDOE             
-getPersonInformations("Serhat", "Mercan", "XJDOE"); // => Serhat Mercan XJDOE
+getPersonInformations("Serhat", "Mercan", "XJDOE");    // => Serhat Mercan XJDOE
 
 // Rest Operator
 const sumUp = (iValueI, iValueII, ...aNumbers) => aNumbers.reduce((iSum, iValue) => iSum + iValue, iValueI + iValueII);
@@ -45,4 +45,4 @@ const powerOf = (x, n) => n === 1 ? x : x * powerOf(x, n - 1);
 console.log(powerOf(2, 3)); // => 8
 
 // Automatic Function
-((x, y) => console.log(x * y))(5, 10); // 50
+((x, y) => console.log(x * y))(5, 10); // => 50
