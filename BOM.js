@@ -56,9 +56,9 @@ window.alert("XJDOE"); // Popup Alert
 window.alert("Hello\nHow are you?"); // Popup Alert w/ New Line
 
 // POPUP ALERT w/ Return
-let xResult = window.confirm("Are you Serhat"); // Yes or No Question Alert
+let xResult = window.confirm("Are you John"); // Yes or No Question Alert
 
-xResult = window.prompt("Please Enter Your Name:", "Serhat Mercan"); // Input Alert w/ Hint
+xResult = window.prompt("Please Enter Your Name:", "John Doe"); // Input Alert w/ Hint
 
 console.log(xResult);
 

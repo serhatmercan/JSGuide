@@ -1,13 +1,13 @@
 // Attributes
 const sUserID = "123";
 const oPerson = {
-    Name: "Serhat",
-    Age: 28,
+    Name: "John",
+    Age: 30,
     City: "İstanbul"
 };
 
 // Send Data
-const JSONData = JSON.stringify(oPerson); // => {"Name":"Serhat","Age":28,"City":"İstanbul"}
+const JSONData = JSON.stringify(oPerson); // => {"Name":"John","Age":30,"City":"İstanbul"}
 
 // Display Data as Object
 JSON.parse(JSONData);

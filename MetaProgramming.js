@@ -4,8 +4,8 @@ const UID = Symbol('uid');
 
 const oUser = {
     [UID]: 'PI',
-    Name: 'Serhat',
-    Age: 26
+    Name: 'John',
+    Age: 30
 };
 
 // Change the Symbol Value
@@ -13,19 +13,19 @@ oUser[UID] = 'PII';
 
 // Iterator
 const oPeople = {
-    CurrentMercan: 0,
-    Mercans: ['Serhat', 'Anna', 'Oliver'],
+    CurrentPerson: 0,
+    Persons: ['John', 'Anna', 'Oliver'],
     next() {
-        if (this.CurrentMercan >= this.Mercans.length) {
+        if (this.CurrentPerson >= this.Persons.length) {
             return { value: undefined, done: true };
         }
 
         const oValue = {
-            value: this.Mercans[this.CurrentMercan],
+            value: this.Persons[this.CurrentPerson],
             done: false
         };
 
-        this.CurrentMercan++;
+        this.CurrentPerson++;
 
         return oValue;
     },
@@ -36,8 +36,8 @@ const oPeople = {
     }
 };
 
-for (const oMercan of oPeople) {
-    console.log(oMercan);
+for (const sPerson of oPeople) {
+    console.log(sPerson);
 }
 
 // Show Symbol

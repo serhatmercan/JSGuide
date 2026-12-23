@@ -3,10 +3,10 @@
 // =====================
 // Scope
 // =====================
-const sGlobalName = "Serhat"; // Global scope - accessible everywhere in this file
+const sGlobalName = "John"; // Global scope - accessible everywhere in this file
 
 function showScope() {
-    const sLocalName = "Mercan"; // Function scope - only accessible inside showScope
+    const sLocalName = "Doe"; // Function scope - only accessible inside showScope
     console.log(sGlobalName, sLocalName);
 }
 
@@ -50,7 +50,7 @@ fnCounter(); // => 2
 // this
 // =====================
 const oPerson = {
-    Name: "Serhat",
+    Name: "John",
     sayHello() {
         return `Hello, ${this.Name}`; // `this` refers to oPerson here
     },
@@ -59,7 +59,7 @@ const oPerson = {
     }
 };
 
-oPerson.sayHello();      // => "Hello, Serhat"
+oPerson.sayHello();      // => "Hello, John"
 oPerson.sayHelloArrow(); // => "Hello, undefined" (no `Name` on the outer `this`)
 
 // =====================

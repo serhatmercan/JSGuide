@@ -133,13 +133,13 @@ const xGroupedData = aData.reduce((oData, oItem) => {
 Object.getOwnPropertyNames(xGroupedData);
 
 // Example: Filter & Map & Reduce
-const aMercans = [
-  { ID: 1, Name: "Serhat", Surname: "Mercan", Score: 75 },
-  { ID: 2, Name: "Anna", Surname: "Mercan", Score: 100 },
-  { ID: 3, Name: "Oliver", Surname: "Mercan", Score: 100 }
+const aPersons = [
+  { ID: 1, Name: "John", Surname: "Doe", Score: 75 },
+  { ID: 2, Name: "Anna", Surname: "Doe", Score: 100 },
+  { ID: 3, Name: "Oliver", Surname: "Doe", Score: 100 }
 ];
-const iCount = aMercans.reduce((iTotal, { Surname, ID }) => {
-  if (Surname === "Mercan") {
+const iCount = aPersons.reduce((iTotal, { Surname, ID }) => {
+  if (Surname === "Doe") {
     return iTotal + ID + 1;
   }
   return iTotal;

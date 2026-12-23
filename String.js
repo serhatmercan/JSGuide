@@ -1,12 +1,12 @@
 // String
-const sText = "Serhat Mercan locates in Serhat Mercan";
+const sText = "John Doe locates in John Doe";
 const iValue = 5;
 
 // Char At: Find Index of First Matched Character 
-"Serhat".charAt(4); // => a
+"John".charAt(3); // => n
 
 // Concatenate
-"Serhat" + " " + "Mercan"; // => Serhat Mercan
+"John" + " " + "Doe"; // => John Doe
 
 // Concatenate - ES6
 `${10} ${"+"} ${5}`; // => 10 + 5
@@ -17,10 +17,10 @@ const iValue = 5;
 "The character \\ is called backslash.";            // => The character \ is called backslash.
 
 // Index Of: First Index Of Text
-sText.indexOf("Mercan"); // => 7  
+sText.indexOf("Doe"); // => 5  
 
 // Last Index Of: Last Index Of Text
-sText.lastIndexOf("Mercan"); // => 32
+sText.lastIndexOf("Doe"); // => 25
 
 // Locale Compare: ASCII => Returns -1 , 0 , 1
 "abc".localeCompare("abd");	// => -1
@@ -29,45 +29,45 @@ sText.lastIndexOf("Mercan"); // => 32
 "123456789012345678901234567890".match(/.{1,10}/g); // => ["1234567890", "1234567890", "1234567890"]
 
 // One & Double Quotes
-"I am called 'Serhat'";   // => I am called 'Serhat'
-"I am called \"Serhat\""; // => I am called "Serhat"
+"I am called 'John'";   // => I am called 'John'
+"I am called \"John\""; // => I am called "John"
 
 // Pad Start: Add Characters To Complete Text
 "10".padStart(10, 0); // => "0000000010"
 
 // Replace: Replace First Matched 
-sText.replace("Serhat", "Oliver");
+sText.replace("John", "Oliver");
 
 // Replace: Replace First Matched Ignore Case Sensitive
-sText.replace("/SERHAT/i", "Oliver");
+sText.replace("/JOHN/i", "Oliver");
 
 // Replace: Replace All Matched 
-sText.replace(/Serhat/g, "Oliver");
+sText.replace(/John/g, "Oliver");
 
 // Search
-sText.search("Serhat"); // => 0
+sText.search("John"); // => 0
 
 // Slice: Remove Last Character
-"Serhat,".slice(0, -1); // => Serhat
+"John,".slice(0, -1); // => John
 
 // Split
-"Serhat,Mercan,26".split(","); // => ["Serhat", "Mercan", "26"]
+"John,Doe,30".split(","); // => ["John", "Doe", "30"]
 
 // Substr: From ... Forward To ...
-sText.substr(7, 6); // => Mercan
+sText.substr(5, 3); // => Doe
 
 // Substr: From ... Forward To End
-sText.substr(25); // => Serhat Mercan
+sText.substr(20); // => John Doe
 
 // Substr: From Last Back To ...
-sText.substr(-13); // => Serhat Mercan
+sText.substr(-8); // => John Doe
 
 // Substring: From ... To ...
-sText.substring(7, 13); // => Mercan
+sText.substring(5, 8); // => Doe
 
 // To Case: Lower & Upper 
-"Serhat".toLowerCase(); // => serhat
-"Serhat".toUpperCase(); // => SERHAT
+"John".toLowerCase(); // => john
+"John".toUpperCase(); // => JOHN
 
 // To Case: Locale Lower & Locale Upper 
 "ğüiçşö".toLocaleLowerCase(); // => "ğüiçşö"
@@ -77,4 +77,4 @@ sText.substring(7, 13); // => Mercan
 iValue.toString(); // => "5"
 
 // Trim: Remove Space
-"   Serhat Mercan   ".trim(); // => Serhat Mercan
+"   John Doe   ".trim(); // => John Doe

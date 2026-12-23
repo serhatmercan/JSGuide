@@ -3,25 +3,25 @@ let aData = [];
 const aNumbers = [1, 5, 99, 3, 4, 7];
 
 // Array: Add Item
-aData.push("Serhat");  // => aData = ["Serhat"]
+aData.push("John");  // => aData = ["John"]
 
 // Array: Add Item At The Beginning of Array
-aData.unshift("FB"); // => aData = ["FB", "Serhat"]
+aData.unshift("FB"); // => aData = ["FB", "John"]
 
 // Array: Add Items w/ Index
-aData.splice(1, 0, "Anna", "Oliver"); // => aData = ["FB", "Anna", "Oliver", "Serhat"]
+aData.splice(1, 0, "Anna", "Oliver"); // => aData = ["FB", "Anna", "Oliver", "John"]
 
 // Array: Declaration
-aData[4] = "Mercan"; // => aData = ["FB", "Anna", "Oliver", "Serhat", "Mercan"]
+aData[4] = "Doe"; // => aData = ["FB", "Anna", "Oliver", "John", "Doe"]
 
 // Array: Divide
 aData.slice(0, 2); // => ["FB", "Anna"]
 
 // Array: Convert To String
-aData.toString(); // => FB,Anna,Oliver,Serhat,Mercan
+aData.toString(); // => FB,Anna,Oliver,John,Doe
 
 // Array: Copy Array w/out Reference
-const aCopyData = [...aData]; // => ["FB", "Anna", "Oliver", "Serhat", "Mercan"]
+const aCopyData = [...aData]; // => ["FB", "Anna", "Oliver", "John", "Doe"]
 
 // Array: Every
 aNumbers.every(iNumber => iNumber > 0);  // => true
@@ -58,13 +58,13 @@ aData.forEach((oItem, iIndex) => {
 });
 
 // Array: Join
-aData.join(" * "); // => FB * Anna * Oliver * Serhat * Mercan
+aData.join(" * "); // => FB * Anna * Oliver * John * Doe
 
 // Array: Map
 aNumbers.map((iNumber) => iNumber * 2); // => [2, 10, 198, 6, 8, 14]
 
 // Array: Map w/ Index
-aData.map((oItem, iIndex) => iIndex + 1 + ". " + oItem); // => ["1. FB", "2. Anna", "3. Oliver", "4. Serhat", "5. Mercan"]
+aData.map((oItem, iIndex) => iIndex + 1 + ". " + oItem); // => ["1. FB", "2. Anna", "3. Oliver", "4. John", "5. Doe"]
 
 // Array: Max Value
 Math.max(...aNumbers); // => 99
@@ -73,8 +73,8 @@ Math.max(...aNumbers); // => 99
 Math.min(...aNumbers); // => 1
 
 // Array: Merge Two Arrays
-const aMergedData = aData.concat(["X", "Y"]); // => ["FB", "Anna", "Oliver", "Serhat", "Mercan", "X", "Y"]
-const aCombinedData = [...aData, ...aNumbers]; // => ["FB", "Anna", "Oliver", "Serhat", "Mercan", 1, 5, 99, 3, 4, 7]
+const aMergedData = aData.concat(["X", "Y"]); // => ["FB", "Anna", "Oliver", "John", "Doe", "X", "Y"]
+const aCombinedData = [...aData, ...aNumbers]; // => ["FB", "Anna", "Oliver", "John", "Doe", 1, 5, 99, 3, 4, 7]
 
 // Array: Reduce - Calculate Total Value
 const iTotalValue = aNumbers.reduce((iSum, oCurrent) => iSum + oCurrent, 0); // => 119
@@ -85,14 +85,14 @@ aData.shift(); // => FB
 // Array: Remove Item w/ Index
 // NOTE: `delete` only removes the value and leaves an empty/undefined hole, it does NOT re-index the array.
 // Use splice() instead when you actually want to remove an item.
-delete aData[0]; // => aData = [<empty>, "Oliver", "Serhat", "Mercan"]
-aData.splice(0, 1); // => Correct way to remove an item by index -> aData = ["Oliver", "Serhat", "Mercan"]
+delete aData[0]; // => aData = [<empty>, "Oliver", "John", "Doe"]
+aData.splice(0, 1); // => Correct way to remove an item by index -> aData = ["Oliver", "John", "Doe"]
 
 // Array: Remove Items w/ Indexes (Begin Index, Items Count)
-aData.splice(2, 1); // => ["Mercan"]  => aData = ["Oliver", "Serhat"]
+aData.splice(2, 1); // => ["Doe"]  => aData = ["Oliver", "John"]
 
 // Array: Remove Last Item
-aData.pop(); // => Serhat
+aData.pop(); // => John
 
 // Array: Show Array w/ Table Format
 console.table(aData);

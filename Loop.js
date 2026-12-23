@@ -28,9 +28,9 @@ for (const oData of aData) {
 }
 
 // for...of - String
-const sText = "Serhat";
+const sText = "John";
 for (const sChar of sText) {
-  console.log(sChar); // S e r h a t
+  console.log(sChar); // => J o h n
 }
 
 // for...of - Array Object

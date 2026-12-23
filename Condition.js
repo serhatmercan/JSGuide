@@ -10,14 +10,14 @@ const sMessage = isNaN(iAge) ? "Input is not a number" : (iAge < 18 ? "Too Young
 // Logical Operators
 // OR
 const sUserInput = "";
-const sDefaultUserInpu = sUserInput || "Serhat"; // => "Serhat"
+const sDefaultUserInpu = sUserInput || "John"; // => "John"
 
 // AND
 const bLoggedIn = true;
 const aBooks = bLoggedIn && ["Books"]; // => ["Books"]
 
 const sEnteredValue = "";
-const sDefaultEnteredValue = sEnteredValue && "Serhat"; // => ""
+const sDefaultEnteredValue = sEnteredValue && "John"; // => ""
 
 // Double NOT
 const sUserName = "JDOE";

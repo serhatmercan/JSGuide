@@ -19,7 +19,7 @@ const oClassParagraphs = $("p.Intro");	// by CSS Selectors
 
 // Text Content
 oDemo.text();			// GET 		
-oDemo.text("Serhat");	// SET 
+oDemo.text("John");		// SET 
 
 // HTML Content
 const oDiv = $("#Div");

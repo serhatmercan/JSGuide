@@ -4,21 +4,21 @@ const { RemovedKeys: aRemovedKeys } = oChange || {};                     // => a
 const [sFieldName, sFieldKey] = (aRemovedKeys?.[0]?.split("---") || []); // => sFieldName = "City", sFieldKey = "34"
 
 // Const: Global - Just Changeable in Array
-const sValue = "Serhat";
+const sValue = "John";
 const aCars = ["Saab", "Volvo", "BMW"];
 
 aCars[0] = "Opel";  // => aCars = ["Opel", "Volvo", "BMW"]
 aCars.push("Ford"); // => aCars = ["Opel", "Volvo", "BMW", "Ford"]
 
 // Let: Local - Changeable
-let sName = "Serhat";
+let sName = "John";
 
 for (let i = 0; i < 10; i++) {
 	console.log(i);
 }
 
 // Var: Global - Changeable 
-var sText = "Serhat";
+var sText = "John";
 
 // Variable Type
-const sTypeOfVariable = typeof "Serhat"; // => "string"
+const sTypeOfVariable = typeof "John"; // => "string"

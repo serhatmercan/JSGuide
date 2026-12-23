@@ -4,11 +4,11 @@ arrow(); // "Hello World!"
 
 // Using w/ Parameter
 const arrowParameter = sText => `Hello ${sText}`;
-arrowParameter("Serhat"); // "Hello Serhat"
+arrowParameter("John"); // => "Hello John"
 
 // Using w/ Parameters
 const arrowParameters = (sTextI, sTextII) => `Hello ${sTextI} ${sTextII}`;
-arrowParameters("Serhat", "Mercan"); // "Hello Serhat Mercan"
+arrowParameters("John", "Doe"); // => "Hello John Doe"
 
 // Loop => FOR - EACH - Arrow Function
 aData.forEach(({ Name }) => console.log(Name));

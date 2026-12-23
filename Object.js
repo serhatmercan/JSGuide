@@ -38,11 +38,11 @@ sTextII; // => "XYZ"
 // Inner Object
 const oReferenceDate = new Date(2026, 0, 15);
 const oPerson = {
-  FirstName: "Serhat",
-  LastName: "Mercan",
+  FirstName: "John",
+  LastName: "Doe",
   Age: () => oReferenceDate.getFullYear() - 2001
 };
-const sPerson = `${oPerson.FirstName} ${oPerson.LastName} Age is ${oPerson.Age()}`; // => Serhat Mercan Age is 25
+const sPerson = `${oPerson.FirstName} ${oPerson.LastName} Age is ${oPerson.Age()}`; // => John Doe Age is 25
 
 // Loop
 let sText = "";

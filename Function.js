@@ -10,16 +10,16 @@ const oPerson = {
   }
 };
 const oPersonX = {
-  FirstName: "Serhat",
-  LastName: "Mercan",
+  FirstName: "John",
+  LastName: "Doe",
 };
 
-oPerson.FullName.call(oPersonX, "İstanbul", "Turkey");    // => "Serhat Mercan, İstanbul, Turkey"
-oPerson.FullName.apply(oPersonX, ["İstanbul", "Turkey"]); // => "Serhat Mercan, İstanbul, Turkey"
+oPerson.FullName.call(oPersonX, "İstanbul", "Turkey");    // => "John Doe, İstanbul, Turkey"
+oPerson.FullName.apply(oPersonX, ["İstanbul", "Turkey"]); // => "John Doe, İstanbul, Turkey"
 
 // Function Binding
 const oUser = {
-  Name: "Serhat",
+  Name: "John",
 };
 
 // NOTE: arrow functions have no own `this`, so .bind() cannot rebind it - use a regular function instead
@@ -27,12 +27,12 @@ function sayHello(sValue) {
   console.log(sValue + " " + this.Name);
 }
 
-sayHello.bind(oUser)("Hello"); // => Hello Serhat
+sayHello.bind(oUser)("Hello"); // => Hello John
 
 // Default Parameters
 const getPersonInformations = (sFirstName, sLastName, sUserName = "JDOE") => console.log(`${sFirstName} ${sLastName} ${sUserName}`);
-getPersonInformations("Serhat", "Mercan");             // => Serhat Mercan JDOE             
-getPersonInformations("Serhat", "Mercan", "XJDOE");    // => Serhat Mercan XJDOE
+getPersonInformations("John", "Doe");             // => John Doe JDOE             
+getPersonInformations("John", "Doe", "XJDOE");    // => John Doe XJDOE
 
 // Rest Operator
 const sumUp = (iValueI, iValueII, ...aNumbers) => aNumbers.reduce((iSum, iValue) => iSum + iValue, iValueI + iValueII);

@@ -1,6 +1,6 @@
 // TRY CATCH
 try {
-	console.log("Welcome Serhat!");
+	console.log("Welcome John!");
 } catch (oError) {
 	console.error(oError.message);
 } finally {
