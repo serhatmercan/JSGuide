@@ -9,6 +9,7 @@ Typical attacks on web pages and Node.js servers, and the defence for each. The 
 | [CSRF.js](CSRF.js) | Fetch Metadata and origin check, signed token, JSON only, session cookie attributes | Node.js | — | [CSRF.md](CSRF.md) |
 | [Injection.js](Injection.js) | shell commands, program options, file paths, SQL placeholders, query objects, `eval`, `node:vm` | Node.js | `node:sqlite`, Node.js 24.9 | [Injection.md](Injection.md) |
 | [PrototypePollution.js](PrototypePollution.js) | `__proto__` and `constructor` in merges and paths, safe lookups, `--disable-proto`, freezing | Node.js | — | [PrototypePollution.md](PrototypePollution.md) |
+| [RegExpDoS.js](RegExpDoS.js) | catastrophic backtracking, measuring growth, safe patterns, length limit, worker with a time limit | Node.js | ES2025 | [RegExpDoS.md](RegExpDoS.md) |
 | [TokenStorage.md](TokenStorage.md) | session cookie or web storage, `__Host-`, session ID or token, rotation, logout, passkeys | — | — | — |
 | [XSS.js](XSS.js) | sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types | Browser | Trusted Types, Sanitizer API | [XSS.md](XSS.md) |
 
