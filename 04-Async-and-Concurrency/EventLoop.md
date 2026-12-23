@@ -29,7 +29,11 @@ You always use it. You have to think about it when
 1. Take one task and run it to its end. Nothing can interrupt it.
 2. When the call stack is empty, run microtasks until their queue is empty, including those that are
    added meanwhile.
-3. A browser may now update the screen. Then the next task starts.
+3. Start the next task. In a browser, updating the screen is such a task too. The browser queues it when
+   the display can take a new picture, and may skip it.
+
+A browser has several task queues and chooses the next one itself. Only tasks of the same source, for
+example two clicks, keep their order. Whether a timer or a click comes first is not defined.
 
 ```js
 setTimeout(() => console.log("task"), 0);
@@ -61,7 +65,8 @@ Node.js divides the tasks into phases (timers, I/O, `setImmediate` and others) a
 ## Common mistakes
 
 - **`await` as a pause for the screen.** `await null` is a microtask, so no click and no repaint comes in
-  between. Use a task.
+  between. A task gives the browser the chance to repaint, but no guarantee: it may run several timers
+  first. For work that belongs to the next picture, use `requestAnimationFrame()`.
 - **A delay taken as a promise.** `setTimeout(work, 100)` means "not before 100 ms". A busy thread makes
   it later, and browsers slow timers down in background tabs.
 - **An endless microtask chain.** A microtask that always queues the next one blocks timers, input and
@@ -74,17 +79,21 @@ Node.js divides the tasks into phases (timers, I/O, `setImmediate` and others) a
 
 ## Performance
 
-Measured on one Windows 11 computer, mean time of one step in a loop of 200 steps, median of 5 runs:
+Measured on one computer, mean time of one step in a loop of 200 steps, median of 5 runs:
 
-| Step | Node.js 24.24 | Node.js 26.15 | Chrome 159 |
+| Step on Windows 11 | Node.js 24.24 | Node.js 26.15 | Chrome 159 |
 |---|---:|---:|---:|
 | `await null` | under 0.001 ms | under 0.001 ms | under 0.001 ms |
 | `setImmediate` | 0.003 ms | 0.003 ms | — |
 | `scheduler.yield()` | — | — | 0.005 ms |
 | `setTimeout(resolve, 0)` | 15.4 ms | 15.4 ms | 4.7 ms |
 
-A timer of 0 ms is therefore an expensive way to yield after every item. Browsers must wait at least 4 ms
-after five nested timers. The 15 ms in Node.js belong to this computer; measure on your system.
+On this Windows 11 system, a timer of 0 ms is therefore an expensive way to yield after every item. Other
+systems were not measured.
+
+The browser value has a second reason. A timer that is started by a timer is nested, and above nesting level 5
+the HTML Standard raises a delay under 4 ms to 4 ms. In a chain of 12 timers in Chrome 159, the first six
+took 0.0 ms each (rounded) and the others 4.4 to 4.9 ms, with callbacks and with `await` (median of 21 runs).
 
 ## Version
 
@@ -97,11 +106,14 @@ after five nested timers. The 15 ms in Node.js belong to this computer; measure 
 ## Sources
 
 - ECMAScript: [Jobs and host operations to enqueue jobs](https://tc39.es/ecma262/#sec-jobs)
+- HTML Standard: [event loop processing model](https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model),
+  [timers](https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers)
 - MDN: [JavaScript execution model](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model),
   [Microtask guide](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide),
   [Microtasks in depth](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide/In_depth),
   [`queueMicrotask()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/queueMicrotask),
   [`setTimeout()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout),
+  [`requestAnimationFrame()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame),
   [`await`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await)
 - Node.js: [The event loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick),
   [Don't block the event loop](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop),
