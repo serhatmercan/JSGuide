@@ -1,0 +1,24 @@
+# 02 — Data and Collections
+
+Arrays, objects, `Map` and `Set`, strings, numbers, dates and regular expressions.
+
+| File | Covers | Runs in | Version | Chapter |
+|---|---|---|---|---|
+| [Array.js](Array.js) | add, remove, search, iterate, sort, copy and merge | Node.js | — | — |
+| [ArrayObject.js](ArrayObject.js) | arrays of objects: grouping, duplicates, mapping, sorting | Node.js | — | — |
+| [Object.js](Object.js) | destructuring, spread, optional chaining, `Object` static methods | Node.js | ES2022 | — |
+| [Map.js](Map.js) | `Map` collection | Node.js | — | — |
+| [Set.js](Set.js) | `Set` collection, removing duplicates | Node.js | — | — |
+| [String.js](String.js) | search, replace, split, slice, case conversion, padding | Node.js | — | — |
+| [Math.js](Math.js) | `Math` methods, parsing, rounding, random numbers | Node.js | — | — |
+| [Date.js](Date.js) | `Date` object, UTC and local time, formatting | Node.js | — | — |
+| [RegExp.js](RegExp.js) | regular expressions, common patterns | Node.js | — | — |
+
+- **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
+  as expected, `Browser` means it needs a page.
+- **Version:** the ECMAScript edition to watch, `—` if there is none.
+- **Chapter:** the text that explains the why, `—` if there is none.
+
+Some results in `Date.js` depend on the current date and the time zone. Random numbers in `Math.js` differ on each run.
+
+Back to the [overview](../README.md#topics-covered).

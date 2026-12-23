@@ -4,111 +4,94 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 ## Overview
 
-This repository contains my personal JavaScript notes and practical, example-driven code snippets collected while learning and working with JavaScript. Each file focuses on a single topic and contains short, runnable examples rather than long theoretical explanations.
+This repository contains my personal JavaScript notes and practical, example-driven code snippets collected while learning and working with JavaScript. Each file focuses on a single topic and contains short examples. The guide is growing from the basics toward senior level; new topics also get a short chapter where the reasons matter: trade-offs, pitfalls and performance.
 
 ## Purpose
 
 - Reinforce JavaScript fundamentals through practice.
-- Provide reusable, copy-paste-ready examples.
+- Explain the trade-offs that experienced developers have to decide.
+- Provide reusable examples to adapt.
 - Serve as a quick personal reference during development.
 - Track my own learning journey with JavaScript.
 
 ## Target Audience
 
-- JavaScript beginners looking for practical examples.
-- Frontend developers who want a quick reference.
+- Experienced JavaScript developers who want a compact reference with the reasons behind a choice.
+- Frontend and Node.js developers who look up a single topic.
 - Developers refreshing JavaScript fundamentals.
+- Beginners looking for practical examples, starting with folder 01.
 
 ## Repository Structure
 
-Files are kept **flat** (no subfolders) since the repository is small enough that a single topic-per-file layout is faster to browse and link to than nested folders. The list below groups the files by topic in a recommended learning order — see [Topics Covered](#topics-covered).
+Files are grouped by area in numbered folders. Each folder has a `README.md` with a table of its files.
+
+```
+NN-Area/
+  README.md   what each file covers, where it runs, version, chapter
+  Topic.js    examples with "// => " results
+  Topic.md    chapter, only where the why matters
+```
+
+The conventions are in [CLAUDE.md](CLAUDE.md).
 
 ## Topics Covered
 
-The repository is organized by topic. Files are kept flat (no folders) for quick access, but they follow the logical learning order below.
+| Folder | Covers | Files |
+|---|---|---|
+| [01-Language-Core](01-Language-Core/README.md) | values, conditions, loops, errors, scope, closures, `this` | [Definition.js](01-Language-Core/Definition.js), [Condition.js](01-Language-Core/Condition.js), [SwitchCase.js](01-Language-Core/SwitchCase.js), [Loop.js](01-Language-Core/Loop.js), [TryCatch.js](01-Language-Core/TryCatch.js), [Fundamentals.js](01-Language-Core/Fundamentals.js) |
+| [02-Data-and-Collections](02-Data-and-Collections/README.md) | arrays, objects, `Map`, `Set`, strings, numbers, dates, regular expressions | [Array.js](02-Data-and-Collections/Array.js), [ArrayObject.js](02-Data-and-Collections/ArrayObject.js), [Object.js](02-Data-and-Collections/Object.js), [Map.js](02-Data-and-Collections/Map.js), [Set.js](02-Data-and-Collections/Set.js), [String.js](02-Data-and-Collections/String.js), [Math.js](02-Data-and-Collections/Math.js), [Date.js](02-Data-and-Collections/Date.js), [RegExp.js](02-Data-and-Collections/RegExp.js) |
+| [03-Functions-and-Patterns](03-Functions-and-Patterns/README.md) | functions, classes, iterators, small patterns | [Function.js](03-Functions-and-Patterns/Function.js), [Arrow.js](03-Functions-and-Patterns/Arrow.js), [Class.js](03-Functions-and-Patterns/Class.js), [OOP.js](03-Functions-and-Patterns/OOP.js), [MetaProgramming.js](03-Functions-and-Patterns/MetaProgramming.js) |
+| [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | promises, `async` / `await`, timers | [Promise.js](04-Async-and-Concurrency/Promise.js), [Time.js](04-Async-and-Concurrency/Time.js) |
+| [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events, storage, `fetch` | [DOM.js](05-Browser-Platform/DOM.js), [BOM.js](05-Browser-Platform/BOM.js), [Event.js](05-Browser-Platform/Event.js), [Storage.js](05-Browser-Platform/Storage.js), [AJAX.js](05-Browser-Platform/AJAX.js), [Http.js](05-Browser-Platform/Http.js) |
+| 06-Node | processes, files, streams, HTTP servers, worker threads | *planned* |
+| 07-Security | XSS, Content Security Policy, prototype pollution, CSRF, CORS | *planned* |
+| 08-Performance-and-Memory | memory leaks, long tasks, layout, measuring | *planned* |
+| 09-Testing | the Node.js test runner, mocks, test design | *planned* |
+| [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, later CommonJS, packages and bundling | [Module.js](10-Modules-and-Tooling/Module.js) |
+| 11-TypeScript-Interop | JSDoc types, type stripping, runtime validation | *planned* |
+| [12-Third-Party](12-Third-Party/README.md) | Axios, jQuery, Google Maps *(third-party)* | [Axios.js](12-Third-Party/Axios.js), [jQuery.js](12-Third-Party/jQuery.js), [GoogleMap.js](12-Third-Party/GoogleMap.js) |
 
-### 1. Basics
-- [Definition.js](Definition.js) — `const` / `let`, nullish coalescing, logical operators
-- [Condition.js](Condition.js) — ternary, `isNaN`, logical operators, double NOT
-- [SwitchCase.js](SwitchCase.js) — `switch` statement
-- [Loop.js](Loop.js) — `for`, `for...in`, `for...of`, `while`, `do...while`, `forEach`
-- [TryCatch.js](TryCatch.js) — error handling with `try` / `catch` / `finally`
-- [Fundamentals.js](Fundamentals.js) — scope, hoisting, closures, `this`, prototype chain, equality, shallow vs deep copy, event loop, `WeakMap` / `WeakSet`
-
-### 2. Functions
-- [Function.js](Function.js) — parameters, default/rest parameters, recursion, `call` / `apply` / `bind`, IIFE
-- [Arrow.js](Arrow.js) — arrow function syntax and usage
-
-### 3. Data Structures
-- [Array.js](Array.js) — push/pop/shift/unshift/splice/slice, search, iteration, sorting, spread
-- [ArrayObject.js](ArrayObject.js) — working with arrays of objects: grouping, deduplication, mapping
-- [Object.js](Object.js) — object creation, destructuring, spread, `Object` static methods
-- [Map.js](Map.js) — `Map` collection
-- [Set.js](Set.js) — `Set` collection, removing duplicates
-
-### 4. Strings, Numbers & Dates
-- [String.js](String.js) — string methods (search, replace, split, case conversion, etc.)
-- [Math.js](Math.js) — `Math` methods, rounding, random numbers
-- [Date.js](Date.js) — `Date` object, formatting, comparisons
-- [Time.js](Time.js) — `setTimeout` / `clearTimeout`
-- [RegExp.js](RegExp.js) — regular expressions, common patterns
-
-### 5. OOP
-- [Class.js](Class.js) — `class`, constructors, getters/setters, static methods, inheritance
-- [OOP.js](OOP.js) — a small practical OOP example (product list)
-
-### 6. Async JavaScript
-- [Promise.js](Promise.js) — `Promise`, `async` / `await`, `Promise.all` / `allSettled` / `race`
-- [AJAX.js](AJAX.js) — `XMLHttpRequest` (legacy) and `fetch`
-- [Http.js](Http.js) — HTTP requests with native `fetch`
-- [Axios.js](Axios.js) — HTTP requests with the Axios library *(third-party)*
-
-### 7. Browser APIs
-> These examples rely on browser-only globals such as `document`, `window`, and `navigator`. They are not meant to run directly in Node.js.
-- [DOM.js](DOM.js) — selecting, creating, and manipulating DOM elements
-- [BOM.js](BOM.js) — `window`, `location`, `history`, `navigator`
-- [Event.js](Event.js) — event listeners
-- [Storage.js](Storage.js) — `localStorage`, `sessionStorage`, cookies, IndexedDB
-- [GoogleMap.js](GoogleMap.js) — Google Maps JavaScript API example *(third-party API)*
-
-### 8. Modules & Advanced JavaScript
-- [Module.js](Module.js) — ES module `import` / `export`, dynamic `import()`
-- [MetaProgramming.js](MetaProgramming.js) — `Symbol`, iterators, the iterable protocol
-
-### 9. Third-Party Libraries
-> Not part of native JavaScript — included for reference since they are commonly used together with it.
-- [jQuery.js](jQuery.js) — jQuery selectors, DOM manipulation
+Folders marked *planned* do not exist yet.
 
 ## Learning Path
 
-1. Basics (variables, conditions, loops, error handling, core JS concepts)
-2. Functions
-3. Data Structures (arrays, objects, Map, Set)
-4. Strings, Numbers & Dates
-5. OOP
-6. Async JavaScript
-7. Browser APIs
-8. Modules & Advanced JavaScript
-9. Third-Party Libraries
+1. Start with `01-Language-Core`, `02-Data-and-Collections` and `03-Functions-and-Patterns`, in this order.
+2. Continue with `04-Async-and-Concurrency` and `10-Modules-and-Tooling`; the later areas build on them.
+3. Choose your platform: `05-Browser-Platform`, or `06-Node` *(planned)*.
+4. Go deeper with `07-Security`, `08-Performance-and-Memory`, `09-Testing` and `11-TypeScript-Interop` *(all planned)*.
+5. Use `12-Third-Party` only when a project already uses one of the libraries.
+
+Experienced developers can skip the path and go to a folder directly.
 
 ## How to Use
 
-Open any topic file, read the short comments above each example, and try running or modifying the snippets locally to experiment.
+Open a folder, find the file in its table, read the short comments above each example, and try running or modifying the snippets locally.
 
 ## Running Examples
 
-- Files under **Basics**, **Functions**, **Data Structures**, **Strings/Numbers/Dates**, **OOP**, **Modules & Advanced JavaScript** are plain JavaScript and can be run directly with Node.js or in a browser console.
-- Files under **Browser APIs** (`DOM.js`, `BOM.js`, `Event.js`, `Storage.js`, `GoogleMap.js`) depend on browser globals (`document`, `window`, `navigator`) and are meant to run inside an HTML page, not Node.js.
-- `Axios.js` and `jQuery.js` require their respective libraries to be loaded (via `npm` or a `<script>` CDN tag).
-- `Http.js` / `AJAX.js` fetch examples call public demo APIs (e.g. `jsonplaceholder.typicode.com`) and require an internet connection.
+| Folder | Node.js | Node.js, stops | Browser |
+|---|---|---|---|
+| `01-Language-Core` | `Definition.js`, `Condition.js`, `SwitchCase.js`, `Loop.js`, `Fundamentals.js` | `TryCatch.js` | — |
+| `02-Data-and-Collections` | `Array.js`, `ArrayObject.js`, `Object.js`, `Map.js`, `Set.js`, `String.js`, `Math.js`, `Date.js`, `RegExp.js` | — | — |
+| `03-Functions-and-Patterns` | `Function.js`, `Arrow.js`, `Class.js`, `OOP.js`, `MetaProgramming.js` | — | — |
+| `04-Async-and-Concurrency` | — | `Time.js` | `Promise.js` |
+| `05-Browser-Platform` | — | — | `DOM.js`, `BOM.js`, `Event.js`, `Storage.js`, `AJAX.js`, `Http.js` |
+| `10-Modules-and-Tooling` | `Module.js` | — | — |
+| `12-Third-Party` | — | — | `Axios.js`, `jQuery.js`, `GoogleMap.js` |
+
+- The files in the first two columns were run with Node.js 24 and 26. Run one from the repository root: `node 02-Data-and-Collections/Array.js`.
+- "Stops" is expected: `TryCatch.js` ends with an error that it throws on purpose, and `Time.js` calls `alert`, which exists only in a browser.
+- The browser files need an HTML page with the elements they select. They were syntax-checked, not run as a whole.
+- `Axios.js` and `jQuery.js` need their library, `AJAX.js` needs jQuery for its last example, and `GoogleMap.js` needs the Google Maps API and a key.
+- `AJAX.js`, `Http.js` and `Axios.js` call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
 
 ## JavaScript Version
 
-The repository primarily uses modern JavaScript (ES6+): `const` / `let`, arrow functions, template literals, destructuring, spread/rest, optional chaining, nullish coalescing, and `async` / `await`. Some legacy patterns (`var`, `XMLHttpRequest`, prototype-style code) are intentionally kept for comparison and are noted as such in the code.
+The repository primarily uses modern JavaScript (ES6+): `const` / `let`, arrow functions, template literals, destructuring, spread/rest, optional chaining, nullish coalescing, and `async` / `await`. The supported Node.js versions are 24 and 26. Some legacy patterns (`var`, `XMLHttpRequest`, prototype-style code) are intentionally kept for comparison and are noted as such in the code.
 
 ## Disclaimer
 
-These examples are educational/reference material. Some snippets assume a specific runtime context (browser, Node.js, or a UI5/SAP application) and may need small adaptations depending on where you run them.
+These examples are educational/reference material. Some snippets assume a specific runtime context (browser or Node.js) and may need small adaptations depending on where you run them.
 
 ## Contributing
 

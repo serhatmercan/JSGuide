@@ -1,0 +1,21 @@
+# 01 — Language Core
+
+Values, conditions, loops, errors, and the concepts behind them.
+
+| File | Covers | Runs in | Version | Chapter |
+|---|---|---|---|---|
+| [Definition.js](Definition.js) | `const` / `let` / `var`, destructuring, `typeof` | Node.js | — | — |
+| [Condition.js](Condition.js) | nullish coalescing, ternary, `isNaN` and `Number.isNaN`, logical operators, double NOT | Node.js | — | — |
+| [SwitchCase.js](SwitchCase.js) | `switch` statement | Node.js | — | — |
+| [Loop.js](Loop.js) | `for`, `for...in`, `for...of`, `while`, `do...while`, `forEach`, `Object.hasOwn` | Node.js | ES2022 | — |
+| [TryCatch.js](TryCatch.js) | error handling with `try` / `catch` / `finally`, `throw` | Node.js, stops | — | — |
+| [Fundamentals.js](Fundamentals.js) | scope, hoisting, closures, `this`, prototype chain, equality, shallow vs deep copy, event loop, `WeakMap` / `WeakSet` | Node.js | — | — |
+
+- **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
+  as expected, `Browser` means it needs a page.
+- **Version:** the ECMAScript edition to watch, `—` if there is none.
+- **Chapter:** the text that explains the why, `—` if there is none.
+
+`TryCatch.js` ends with an error that it throws on purpose, so Node.js stops with exit code 1.
+
+Back to the [overview](../README.md#topics-covered).
