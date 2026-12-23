@@ -1,10 +1,11 @@
 # 04 — Async and Concurrency
 
-The event loop, promises, their combinators, errors, cancellation, concurrency limits and timers.
+The event loop, promises, their combinators, errors, cancellation, concurrency limits, async iteration and timers.
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
 | [AsyncErrors.js](AsyncErrors.js) | `try` / `catch` with `await`, `finally`, `cause`, loops, unhandled rejections | Node.js | — | [AsyncErrors.md](AsyncErrors.md) |
+| [AsyncIteration.js](AsyncIteration.js) | `for await...of`, async generators, cleanup, `Array.fromAsync`, `events.on`, timers | Node.js | ES2026 | [AsyncIteration.md](AsyncIteration.md) |
 | [Cancellation.js](Cancellation.js) | `AbortController`, `AbortSignal.timeout` / `any`, abortable functions, latest wins | Node.js, browser | — | [Cancellation.md](Cancellation.md) |
 | [ConcurrencyLimits.js](ConcurrencyLimits.js) | batches, worker pool, limiter (semaphore), mutex, errors in a pool, deadlock | Node.js | — | [ConcurrencyLimits.md](ConcurrencyLimits.md) |
 | [EventLoop.js](EventLoop.js) | order of tasks and microtasks, `await`, `queueMicrotask`, splitting long work | Node.js, browser | — | [EventLoop.md](EventLoop.md) |

@@ -106,5 +106,6 @@ stage 3 proposal and exist in neither Node.js 24 nor 26 (2026-12-23).
 - [Promise.js](Promise.js): the same methods with browser APIs
 - [Cancellation.md](Cancellation.md): stop the operation, not only the waiting
 - [ConcurrencyLimits.md](ConcurrencyLimits.md): run many operations, but only a few at a time
+- [AsyncIteration.md](AsyncIteration.md): values that arrive one after the other
 - [AsyncErrors.md](AsyncErrors.md): where a rejection is caught
 - [EventLoop.md](EventLoop.md): when the callbacks run

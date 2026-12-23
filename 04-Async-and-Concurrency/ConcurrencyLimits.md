@@ -104,4 +104,5 @@ A standard semaphore is a proposal at stage 1 ("Concurrency Control", 2026-12-23
 
 - [PromiseCombinators.md](PromiseCombinators.md): what `Promise.all` does and does not do
 - [Cancellation.md](Cancellation.md): the signal that stops the pool
+- [AsyncIteration.md](AsyncIteration.md): the async generator that a pool can read from
 - [AsyncErrors.md](AsyncErrors.md): handle the error of one item

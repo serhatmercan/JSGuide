@@ -44,6 +44,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 04-Async-and-Concurrency
 
 - `AsyncErrors.js`: `try` / `catch` with `await`, `finally`, `cause`, loops, unhandled rejections; chapter `AsyncErrors.md`
+- `AsyncIteration.js`: `for await...of`, async generators, cleanup, `Array.fromAsync`, `events.on`, timers [ES2026]; chapter `AsyncIteration.md`
 - `Cancellation.js`: `AbortController`, `AbortSignal.timeout` / `any`, abortable functions, latest wins; chapter `Cancellation.md`
 - `ConcurrencyLimits.js`: batches, worker pool, limiter (semaphore), mutex, errors in a pool, deadlock; chapter `ConcurrencyLimits.md`
 - `EventLoop.js`: order of tasks and microtasks, `await`, `queueMicrotask`, splitting long work; chapter `EventLoop.md`
