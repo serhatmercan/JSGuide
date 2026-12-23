@@ -14,8 +14,8 @@ if (typeof google === 'undefined') {
 navigator?.geolocation?.getCurrentPosition(
     async ({ coords }) => {
         const oCoordinate = {
-            lat: coords?.latitude + Math.random() * 50,
-            lng: coords?.longitude + Math.random() * 50
+            lat: coords?.latitude,
+            lng: coords?.longitude
         };
 
         try {
