@@ -58,6 +58,10 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   "Topics Covered", adds, moves or removes a topic file, or changes the
   script, regenerate it;
   `python tools/build_agents_map.py --check` must pass.
+- The generator also compares the numbers under "At a glance" in the root README
+  (example files, chapters, files per runtime). A wrong number stops the normal
+  build too, not only `--check`: after adding a file, correct the root README
+  first, then regenerate.
 - Move files with `git mv` in a commit without edits.
 - A file is a flat list of independent examples, each introduced by a
   Title Case label comment: `// Set Time Out w/ Timer`. Collection files
