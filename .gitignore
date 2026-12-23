@@ -1,0 +1,16 @@
+# Secrets / local environment
+.env*
+
+# Dependencies
+node_modules/
+
+# Python caches
+__pycache__/
+
+# Logs
+*.log
+
+# Editor folders and workspace files
+.idea/
+.vscode/
+*.code-workspace
