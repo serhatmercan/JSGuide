@@ -1,6 +1,6 @@
 # 04 — Async and Concurrency
 
-The event loop, promises, their combinators, errors, cancellation, concurrency limits, async iteration, web streams and timers.
+The event loop, promises, their combinators, errors, cancellation, concurrency limits, async iteration, web streams, shared memory and timers.
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
@@ -11,6 +11,7 @@ The event loop, promises, their combinators, errors, cancellation, concurrency l
 | [EventLoop.js](EventLoop.js) | order of tasks and microtasks, `await`, `queueMicrotask`, splitting long work | Node.js, browser | — | [EventLoop.md](EventLoop.md) |
 | [Promise.js](Promise.js) | `Promise`, `async` / `await`, `Promise.all` / `allSettled` / `race`; for Node.js see `PromiseCombinators.js` | Browser | — | — |
 | [PromiseCombinators.js](PromiseCombinators.js) | `Promise.all` / `allSettled` / `any` / `race`, `Promise.try`, `Promise.withResolvers` | Node.js | ES2025 | [PromiseCombinators.md](PromiseCombinators.md) |
+| [SharedMemory.js](SharedMemory.js) | copy, transfer or share with a worker, `SharedArrayBuffer`, `Atomics`, wait and notify, mutex | Node.js | ES2024 | [SharedMemory.md](SharedMemory.md) |
 | [Time.js](Time.js) | `setTimeout`, `setInterval` and how to clear them | Node.js, stops | — | — |
 | [WebStreams.js](WebStreams.js) | `ReadableStream`, `WritableStream`, `TransformStream`, backpressure, `pipeTo`, `tee`, text and gzip | Node.js, browser | — | [WebStreams.md](WebStreams.md) |
 

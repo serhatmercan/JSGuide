@@ -50,6 +50,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `EventLoop.js`: order of tasks and microtasks, `await`, `queueMicrotask`, splitting long work; chapter `EventLoop.md`
 - `Promise.js`: `Promise`, `async` / `await`, `Promise.all` / `allSettled` / `race`; for Node.js see `PromiseCombinators.js`
 - `PromiseCombinators.js`: `Promise.all` / `allSettled` / `any` / `race`, `Promise.try`, `Promise.withResolvers` [ES2025]; chapter `PromiseCombinators.md`
+- `SharedMemory.js`: copy, transfer or share with a worker, `SharedArrayBuffer`, `Atomics`, wait and notify, mutex [ES2024]; chapter `SharedMemory.md`
 - `Time.js`: `setTimeout`, `setInterval` and how to clear them
 - `WebStreams.js`: `ReadableStream`, `WritableStream`, `TransformStream`, backpressure, `pipeTo`, `tee`, text and gzip; chapter `WebStreams.md`
 

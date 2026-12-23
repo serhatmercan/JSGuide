@@ -73,7 +73,7 @@ in `finally`, or one error blocks a slot for good.
 - **Nested use of one limiter.** A task that waits for `run()` inside `run()` holds a slot while it waits for one. When
   all slots do that, nothing moves again, and there is no error.
 - **A limiter as protection across processes.** It lives in one JavaScript thread. Two tabs, workers or servers need
-  Web Locks, `Atomics` or a lock in the database.
+  Web Locks, `Atomics` ([SharedMemory.md](SharedMemory.md)) or a lock in the database.
 - **A thousand tasks in the queue of a limiter.** The tasks are limited, but their closures and data are all in
   memory. For large inputs let a pool read from an iterator.
 

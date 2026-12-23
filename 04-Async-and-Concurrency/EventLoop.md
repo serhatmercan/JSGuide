@@ -60,7 +60,8 @@ Node.js divides the tasks into phases (timers, I/O, `setImmediate` and others) a
 - Splitting keeps the thread responsive, but the work as a whole takes longer. Yield by elapsed time,
   not after every item. In the browser, a task over 50 ms counts as long.
 - Between two chunks other code runs and may change your data. Without a yield nothing can.
-- A worker costs a copy of the data in both directions. For small jobs that is more than the job.
+- A worker costs a copy of the data in both directions. For small jobs that is more than the job. Large data can
+  be transferred or shared instead, see [SharedMemory.md](SharedMemory.md).
 
 ## Common mistakes
 
