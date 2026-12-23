@@ -105,6 +105,8 @@ A stream with a reader, a writer or a pipe is *locked*: nobody else can use it.
   [readable streams](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams),
   [writable streams](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_writable_streams),
   [`ReadableStream`](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream),
+  [its constructor](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/ReadableStream),
+  [`from()`](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/from_static),
   [`pipeTo()`](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/pipeTo),
   [`tee()`](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream/tee),
   [`TransformStream`](https://developer.mozilla.org/en-US/docs/Web/API/TransformStream),
