@@ -60,8 +60,9 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   `python tools/build_agents_map.py --check` must pass.
 - The generator also compares the numbers under "At a glance" in the root README
   (example files, chapters, files per runtime). A wrong number stops the normal
-  build too, not only `--check`: after adding a file, correct the root README
-  first, then regenerate.
+  build too, not only `--check`. After adding a file: correct the root README
+  numbers first, regenerate, enter the size of `ai/AGENTS.md` that the build
+  prints, then run `--check`.
 - Move files with `git mv` in a commit without edits.
 - A file is a flat list of independent examples, each introduced by a
   Title Case label comment: `// Set Time Out w/ Timer`. Collection files
@@ -131,6 +132,8 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   for parameters that change over time (`read 2026-12-23`).
 - For profiling and memory topics the Chrome DevTools documentation
   (`developer.chrome.com/docs/devtools`) may also be a source: link it, never copy it.
+- For the Sqlite topic, SQLite's own documentation (`sqlite.org`) may also be a
+  source: link it, never copy it.
 - Mark advice without a primary source as team advice.
 
 ## Links
