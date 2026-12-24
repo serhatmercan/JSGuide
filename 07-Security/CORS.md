@@ -89,4 +89,5 @@ This is what Chrome 159 did with a page and a server on two ports of `127.0.0.1`
 ## Related files
 
 - [Http.js](../05-Browser-Platform/Http.js), [AJAX.js](../05-Browser-Platform/AJAX.js): requests from the page
-- Planned: FetchAdvanced (the `credentials` and `mode` options), HttpServer
+- [HttpServer.md](../06-Node/HttpServer.md): the server that sends the headers
+- Planned: FetchAdvanced (the `credentials` and `mode` options)

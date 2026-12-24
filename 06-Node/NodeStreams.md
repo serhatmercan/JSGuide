@@ -53,7 +53,7 @@ be cut in two. Keep the rest and join it with the next chunk, as `splitLines` do
 - **A larger `highWaterMark`** means fewer and larger steps, but more memory for every open stream. With 10,000
   connections that counts.
 - **A stream cannot be undone.** If the source fails in the middle, the target has a part. Write files to a temporary
-  name first, see [FileSystem.md](FileSystem.md). For an answer that has started, see the chapter on the HTTP server.
+  name first, see [FileSystem.md](FileSystem.md). For an answer that has started, see [HttpServer.md](HttpServer.md).
 
 ## Common mistakes
 
@@ -110,4 +110,4 @@ after reading, in both versions. With `pipeline()` the process never used more t
 - [AsyncIteration.md](../04-Async-and-Concurrency/AsyncIteration.md): `for await` and generators
 - [FileSystem.md](FileSystem.md): replace a file safely, read line by line
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): find out what stays in memory
-- Planned: HttpServer
+- [HttpServer.md](HttpServer.md): bodies, large answers and slow clients

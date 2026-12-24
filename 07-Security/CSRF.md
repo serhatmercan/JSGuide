@@ -93,4 +93,4 @@ default may still send a new cookie with a `POST` for about two minutes.
 
 - [CORS.md](CORS.md): who may read the response
 - [AJAX.js](../05-Browser-Platform/AJAX.js), [Http.js](../05-Browser-Platform/Http.js): requests from the page
-- Planned: HttpServer
+- [HttpServer.md](../06-Node/HttpServer.md): methods, status codes and errors of a server

@@ -119,4 +119,5 @@ exits with 128 plus the number of the signal. So test a shutdown on the system w
 - [AsyncErrors.md](../04-Async-and-Concurrency/AsyncErrors.md): errors in promises, before they become the last resort
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): the end of a process at its memory limit
 - [Injection.md](../07-Security/Injection.md): input that starts another program
-- Planned: HttpServer (closing connections), ChildProcess, CommandLine (`--env-file`, arguments), Diagnostics
+- [HttpServer.md](HttpServer.md): closing connections
+- Planned: ChildProcess, CommandLine (`--env-file`, arguments), Diagnostics

@@ -125,4 +125,5 @@ server.
 - [CORS.md](../07-Security/CORS.md): `Vary: Origin`
 - [TokenStorage.md](../07-Security/TokenStorage.md): where personal data and tokens belong
 - [Http.js](../05-Browser-Platform/Http.js): requests with `fetch`
-- Planned: ServiceWorker, HttpServer, ResourceLoading, Bundling (hashed names from a build)
+- [HttpServer.md](../06-Node/HttpServer.md): the server that sends the headers
+- Planned: ServiceWorker, ResourceLoading, Bundling (hashed names from a build)
