@@ -1,5 +1,7 @@
 # Measuring
 
+Examples: [Measuring.js](Measuring.js)
+
 ## What it is
 
 Measuring means taking times with a suitable clock, many times, and describing them with numbers that show the slow

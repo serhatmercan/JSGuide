@@ -12,7 +12,7 @@ Personal Notes, Practical Examples & JavaScript Reference
   compares their `// =>` comments with the real results. Files marked `Node.js, browser` and
   `07-Security/XSS.js` were also run once in Chrome 159. The other browser files are
   syntax-checked, not run as a whole.
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (8.3 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (9.0 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).

@@ -1,4 +1,6 @@
-# Memory leaks
+# Memory Leaks
+
+Examples: [MemoryLeaks.js](MemoryLeaks.js)
 
 ## What it is
 

@@ -1,4 +1,6 @@
-# Weak references
+# Weak References
+
+Examples: [WeakReferences.js](WeakReferences.js)
 
 ## What it is
 
