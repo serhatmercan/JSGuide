@@ -80,6 +80,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 08-Performance-and-Memory
 
 - `Measuring.js`: `performance.now`, async work, percentiles, cold run, marks and measures, `PerformanceObserver`; chapter `Measuring.md`
+- `MemoryLeaks.js`: what keeps an object alive: closures, listeners, timers, caches; LRU cache, buffers, heap limit; chapter `MemoryLeaks.md`
 
 ### 10-Modules-and-Tooling
 

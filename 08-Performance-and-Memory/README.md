@@ -5,6 +5,7 @@ How to measure first, and then where time and memory get lost, in the page and i
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
 | [Measuring.js](Measuring.js) | `performance.now`, async work, percentiles, cold run, marks and measures, `PerformanceObserver` | Node.js, browser | — | [Measuring.md](Measuring.md) |
+| [MemoryLeaks.js](MemoryLeaks.js) | what keeps an object alive: closures, listeners, timers, caches; LRU cache, buffers, heap limit | Node.js | — | [MemoryLeaks.md](MemoryLeaks.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, browser` means checked in both,
   `Browser` means it needs a page, `—` marks a topic with only a chapter.
