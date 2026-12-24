@@ -4,10 +4,13 @@ How to measure first, and then where time and memory get lost, in the page and i
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
+| [LongTasks.js](LongTasks.js) | work in portions with a time budget, `scheduler.yield` with a fallback, cancelling, observers for long tasks, frames and interactions | Browser | `scheduler`, Long Tasks, Event Timing | [LongTasks.md](LongTasks.md) |
 | [Measuring.js](Measuring.js) | `performance.now`, async work, percentiles, cold run, marks and measures, `PerformanceObserver` | Node.js, browser | — | [Measuring.md](Measuring.md) |
 | [MemoryLeaks.js](MemoryLeaks.js) | what keeps an object alive: closures, listeners, timers, caches; LRU cache, buffers, heap limit | Node.js | — | [MemoryLeaks.md](MemoryLeaks.md) |
 | [Profiling.md](Profiling.md) | which tool for which question: CPU profile, heap snapshots, garbage collection trace, DevTools | — | — | — |
 | [WeakReferences.js](WeakReferences.js) | `WeakMap` for extra data, `WeakSet`, `WeakRef` cache, `FinalizationRegistry`, clean-up that must happen | Node.js | ES2021 | [WeakReferences.md](WeakReferences.md) |
+
+`LongTasks.js` adds two buttons to the page; click them to see the time until the next picture in the console.
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, browser` means checked in both,
   `Browser` means it needs a page, `—` marks a topic with only a chapter.

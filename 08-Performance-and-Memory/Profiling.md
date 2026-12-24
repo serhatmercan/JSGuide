@@ -134,4 +134,5 @@ In the median, both profiles cost less than 10 percent here. The snapshot stoppe
 - [Measuring.md](Measuring.md): the number before the profile
 - [MemoryLeaks.md](MemoryLeaks.md): the usual holders and how to release them
 - [EventLoop.md](../04-Async-and-Concurrency/EventLoop.md): what a long function blocks
-- Planned: LongTasks, Benchmarking, EngineBasics
+- [LongTasks.md](LongTasks.md): what to do with a task that is too long
+- Planned: Benchmarking, EngineBasics

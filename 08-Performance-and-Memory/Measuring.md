@@ -114,4 +114,5 @@ problem.
 - [SharedMemory.md](../04-Async-and-Concurrency/SharedMemory.md): cross-origin isolation, which also gives a finer clock
 - [RegExpDoS.js](../07-Security/RegExpDoS.js): growth measured as a ratio instead of a fixed time
 - [Profiling.md](Profiling.md): which function takes the time
-- Planned: LongTasks, WebVitals, Benchmarking, NodeEventLoop (delay of the event loop)
+- [LongTasks.md](LongTasks.md): observers for long tasks and interactions
+- Planned: WebVitals, Benchmarking, NodeEventLoop (delay of the event loop)
