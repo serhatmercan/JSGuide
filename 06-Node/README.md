@@ -1,0 +1,17 @@
+# 06 — Node.js
+
+What a program on the server or in the terminal needs from Node.js: the process, its event loop, files and events.
+
+| File | Covers | Runs in | Version | Chapter |
+|---|---|---|---|---|
+| [Process.js](Process.js) | exit codes, `exitCode` against `exit()`, `beforeExit` and `exit`, `uncaughtException`, environment variables, graceful shutdown | Node.js | — | [Process.md](Process.md) |
+
+Examples that end a process, or depend on its options, start a second Node.js process.
+
+- **Runs in:** `Node.js` means checked with Node.js 24 and 26, `—` marks a topic with only a chapter.
+- **Version:** the Node.js version or the feature to watch, `—` if there is none.
+- **Chapter:** the text that explains the why, `—` if there is only the example file.
+
+All results come from Windows 11. Where Linux or macOS behave differently, the chapter says so; they were not tested.
+
+Back to the [overview](../README.md#topics-covered).

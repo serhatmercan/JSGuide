@@ -63,6 +63,10 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `AJAX.js`: `XMLHttpRequest` (legacy), `fetch`, `$.ajax` (needs jQuery)
 - `Http.js`: GET, POST and DELETE requests with `fetch`
 
+### 06-Node
+
+- `Process.js`: exit codes, `exitCode` against `exit()`, `beforeExit` and `exit`, `uncaughtException`, environment variables, graceful shutdown; chapter `Process.md`
+
 ### 07-Security
 
 - `ContentSecurityPolicy.js`: policy header, nonces, hashes, `strict-dynamic`, report-only rollout, violation reports [CSP `report-to`]; chapter `ContentSecurityPolicy.md`
