@@ -74,6 +74,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `RegExpDoS.js`: catastrophic backtracking, measuring growth, safe patterns, length limit, worker with a time limit [ES2025]; chapter `RegExpDoS.md`
 - `SupplyChain.md`: lockfile and `npm ci`, install scripts, audit, provenance, Subresource Integrity, choosing a dependency [npm 12]
 - `TokenStorage.md`: session cookie or web storage, `__Host-`, session ID or token, rotation, logout, passkeys
+- `WebCrypto.js`: digest, HMAC, AES-GCM and its IV, HKDF, PBKDF2, non-extractable keys, Ed25519 [Ed25519]; chapter `WebCrypto.md`
 - `XSS.js`: sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types [Trusted Types, Sanitizer API]; chapter `XSS.md`
 
 ### 10-Modules-and-Tooling
@@ -89,7 +90,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ## 3 Labels to respect
 
 - Browser files need a page, and some also a library; do not run them in Node.js: `04-Async-and-Concurrency/Promise.js`, `05-Browser-Platform/DOM.js`, `05-Browser-Platform/BOM.js`, `05-Browser-Platform/Event.js`, `05-Browser-Platform/Storage.js`, `05-Browser-Platform/AJAX.js`, `05-Browser-Platform/Http.js`, `07-Security/XSS.js`, `12-Third-Party/Axios.js`, `12-Third-Party/jQuery.js`, `12-Third-Party/GoogleMap.js`.
-- `Node.js, browser` files run in both: `04-Async-and-Concurrency/Cancellation.js`, `04-Async-and-Concurrency/EventLoop.js`, `04-Async-and-Concurrency/WebStreams.js`.
+- `Node.js, browser` files run in both: `04-Async-and-Concurrency/Cancellation.js`, `04-Async-and-Concurrency/EventLoop.js`, `04-Async-and-Concurrency/WebStreams.js`, `07-Security/WebCrypto.js`.
 - Files that stop in Node.js as expected, which is not a defect to fix: `01-Language-Core/TryCatch.js`, `04-Async-and-Concurrency/Time.js`. Their `// STOPS IN NODE.JS:` line names the error.
 - All other examples run to the end with Node.js 24 and 26, unless their first line names a newer version.
 - `VERSION-DEPENDENT`: the first line of a file, or a note in a chapter, names the edition, the Node.js version and the browser support. Check them against the target before you use the feature.
