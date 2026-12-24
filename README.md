@@ -5,7 +5,7 @@ Personal Notes, Practical Examples & JavaScript Reference
 **At a glance**
 
 - **52 example files**, about 5,200 lines of JavaScript, in 9 of 12 planned folders
-  ([Topics Covered](#topics-covered)). **Chapters:** 22.
+  ([Topics Covered](#topics-covered)). **Chapters:** 23.
 - **What runs where:** 39 files run to the end in Node.js, 2 stop there as expected, and 11 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
@@ -64,7 +64,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events, storage, `fetch` | 6 |
 | 06-Node | processes, files, streams, HTTP servers, worker threads | *planned* |
 | [07-Security](07-Security/README.md) | cross-site scripting, Content Security Policy, CORS, CSRF, token storage, prototype pollution, injection, slow regular expressions, passwords, supply chain, Web Crypto | 11 |
-| [08-Performance-and-Memory](08-Performance-and-Memory/README.md) | measuring, memory leaks, weak references, later long tasks and layout | 3 |
+| [08-Performance-and-Memory](08-Performance-and-Memory/README.md) | measuring, memory leaks, weak references, profiling, later long tasks and layout | 4 |
 | 09-Testing | the Node.js test runner, mocks, test design | *planned* |
 | [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, later CommonJS, packages and bundling | 1 |
 | 11-TypeScript-Interop | JSDoc types, type stripping, runtime validation | *planned* |

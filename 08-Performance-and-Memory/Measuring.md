@@ -13,7 +13,7 @@ over the entries that the program or the browser records.
 - To check a limit that you have promised, for example "95 percent of the searches under 300 ms".
 
 Do not use it to find out *where* the time goes inside a large program. A profiler shows that without changes to the
-code, see Profiling (planned).
+code, see [Profiling.md](Profiling.md).
 
 ## How it works
 
@@ -111,4 +111,5 @@ problem.
 - [EventLoop.md](../04-Async-and-Concurrency/EventLoop.md): why a timer is later than its delay
 - [SharedMemory.md](../04-Async-and-Concurrency/SharedMemory.md): cross-origin isolation, which also gives a finer clock
 - [RegExpDoS.js](../07-Security/RegExpDoS.js): growth measured as a ratio instead of a fixed time
-- Planned: Profiling (where the time goes), LongTasks, WebVitals, Benchmarking, NodeEventLoop (delay of the event loop)
+- [Profiling.md](Profiling.md): which function takes the time
+- Planned: LongTasks, WebVitals, Benchmarking, NodeEventLoop (delay of the event loop)

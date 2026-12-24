@@ -103,4 +103,5 @@ themselves in a second process with `--expose-gc`.
 - [Fundamentals.js](../01-Language-Core/Fundamentals.js): the calls of `WeakMap` and `WeakSet`
 - [MemoryLeaks.md](MemoryLeaks.md): what holds an object, and a cache with a limit
 - [AsyncErrors.js](../04-Async-and-Concurrency/AsyncErrors.js): `finally` with `await`
-- Planned: ResourceManagement (`using`), Symbols, Profiling
+- [Profiling.md](Profiling.md): who holds an object
+- Planned: ResourceManagement (`using`), Symbols

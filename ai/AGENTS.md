@@ -81,6 +81,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 
 - `Measuring.js`: `performance.now`, async work, percentiles, cold run, marks and measures, `PerformanceObserver`; chapter `Measuring.md`
 - `MemoryLeaks.js`: what keeps an object alive: closures, listeners, timers, caches; LRU cache, buffers, heap limit; chapter `MemoryLeaks.md`
+- `Profiling.md`: which tool for which question: CPU profile, heap snapshots, garbage collection trace, DevTools
 - `WeakReferences.js`: `WeakMap` for extra data, `WeakSet`, `WeakRef` cache, `FinalizationRegistry`, clean-up that must happen [ES2021]; chapter `WeakReferences.md`
 
 ### 10-Modules-and-Tooling
