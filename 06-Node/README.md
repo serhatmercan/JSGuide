@@ -5,6 +5,7 @@ What a program on the server or in the terminal needs from Node.js: the process,
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
 | [EventEmitter.js](EventEmitter.js) | order of listeners, `error` without a listener, async listeners and `captureRejections`, `once` as a promise, the warning about too many listeners, `EventTarget` | Node.js | — | — |
+| [FileSystem.js](FileSystem.js) | error codes, `wx` instead of checking first, lost changes, replacing a file safely, file handles, lines, `glob`, file URLs and paths | Node.js | — | [FileSystem.md](FileSystem.md) |
 | [NodeEventLoop.js](NodeEventLoop.js) | phases, `nextTick` against promises, `setImmediate`, a blocked loop and its delay, work in portions, utilization, the thread pool | Node.js | — | [NodeEventLoop.md](NodeEventLoop.md) |
 | [Process.js](Process.js) | exit codes, `exitCode` against `exit()`, `beforeExit` and `exit`, `uncaughtException`, environment variables, graceful shutdown | Node.js | — | [Process.md](Process.md) |
 

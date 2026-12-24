@@ -66,6 +66,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 06-Node
 
 - `EventEmitter.js`: order of listeners, `error` without a listener, async listeners and `captureRejections`, `once` as a promise, the warning about too many listeners, `EventTarget`
+- `FileSystem.js`: error codes, `wx` instead of checking first, lost changes, replacing a file safely, file handles, lines, `glob`, file URLs and paths; chapter `FileSystem.md`
 - `NodeEventLoop.js`: phases, `nextTick` against promises, `setImmediate`, a blocked loop and its delay, work in portions, utilization, the thread pool; chapter `NodeEventLoop.md`
 - `Process.js`: exit codes, `exitCode` against `exit()`, `beforeExit` and `exit`, `uncaughtException`, environment variables, graceful shutdown; chapter `Process.md`
 
