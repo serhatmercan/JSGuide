@@ -137,4 +137,5 @@ longer, so choose a larger one there.
 - [Measuring.js](Measuring.js): observers, percentiles
 - [Profiling.md](Profiling.md): recording and reading a profile
 - [LayoutThrashing.md](LayoutThrashing.md): when the time goes into the layout
-- Planned: WebVitals (INP next to the other values), WebWorkers
+- [WebVitals.md](WebVitals.md): INP next to the other values
+- Planned: WebWorkers

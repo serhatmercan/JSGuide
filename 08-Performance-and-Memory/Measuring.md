@@ -75,7 +75,7 @@ oHistogram.percentile(50);  // 20
 - **An observer for a type that the browser does not know.** It stays silent. Check `supportedEntryTypes` first.
 - **`type` and `entryTypes` mixed** in one observer. The second call throws. `buffered` works only with `type`.
 - **Your own computer as the measure.** Lab numbers compare two versions of the code; only data from real users shows
-  what they get. See WebVitals (planned).
+  what they get. See [WebVitals.md](WebVitals.md).
 
 ## Performance
 
@@ -115,4 +115,5 @@ problem.
 - [RegExpDoS.js](../07-Security/RegExpDoS.js): growth measured as a ratio instead of a fixed time
 - [Profiling.md](Profiling.md): which function takes the time
 - [LongTasks.md](LongTasks.md): observers for long tasks and interactions
-- Planned: WebVitals, Benchmarking, NodeEventLoop (delay of the event loop)
+- [WebVitals.md](WebVitals.md): values from real users
+- Planned: Benchmarking, NodeEventLoop (delay of the event loop)

@@ -135,4 +135,5 @@ expect speed from it.
 - [LongTasks.md](LongTasks.md): the time until the next picture, of which layout is a part
 - [Profiling.md](Profiling.md): recording a page and reading the result
 - [DOM.js](../05-Browser-Platform/DOM.js): selecting and changing elements
-- Planned: WebVitals (layout shifts), Observers, LongLists
+- [WebVitals.md](WebVitals.md): layout shifts that the user sees
+- Planned: Observers, LongLists

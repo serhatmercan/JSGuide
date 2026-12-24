@@ -85,6 +85,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `MemoryLeaks.js`: what keeps an object alive: closures, listeners, timers, caches; LRU cache, buffers, heap limit; chapter `MemoryLeaks.md`
 - `Profiling.md`: which tool for which question: CPU profile, heap snapshots, garbage collection trace, DevTools
 - `WeakReferences.js`: `WeakMap` for extra data, `WeakSet`, `WeakRef` cache, `FinalizationRegistry`, clean-up that must happen [ES2021]; chapter `WeakReferences.md`
+- `WebVitals.md`: LCP, INP and CLS, the 75th percentile, field and lab data, which change helps which value
 
 ### 10-Modules-and-Tooling
 
