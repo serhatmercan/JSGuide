@@ -21,8 +21,10 @@ no link and the text *planned*.
 
 The numbers under "At a glance" in the root README.md are checked in the same
 way: example files, chapters, and the files that run to the end in Node.js,
-stop there, or need a browser. The rounded number of lines and the size of
-ai/AGENTS.md are not checked.
+stop there, or need a browser. The size of ai/AGENTS.md is stated there in KB
+(1 KB = 1000 bytes, one decimal place). --check compares it with the generated
+file; the normal build prints the size to enter, because the file has to be
+written first. The rounded number of lines is not checked.
 
 Input errors: a listed file that does not exist, a file listed twice, a
 tracked topic file (.js, .cjs, .mjs, .ts, .md) that no folder README lists,
@@ -30,11 +32,12 @@ an unknown "Runs in" value, an area folder without a README, a table or
 title in another form, and a root table or "At a glance" numbers that do not
 match the folders.
 
---check fails if ai/AGENTS.md is not the file this script would write.
+--check fails if ai/AGENTS.md is not the file this script would write, or if
+the root README.md states another size for it.
 
 Usage (from any folder; Python 3.10 or later, git on the PATH):
     python tools/build_agents_map.py            write ai/AGENTS.md
-    python tools/build_agents_map.py --check    exit 1 if ai/AGENTS.md is not current
+    python tools/build_agents_map.py --check    exit 1 if ai/AGENTS.md or its stated size is not current
     python tools/build_agents_map.py --stdout   print the file instead of writing it
 
 Exit codes: 0 success; 1 --check found a difference, or an input error,
@@ -62,6 +65,7 @@ ROOT_COLUMNS = ["Folder", "Covers", "Files"]
 PLANNED = "*planned*"
 GLANCE_TITLE = "**At a glance**"
 NONE = "—"
+SIZE = re.compile(r"\[ai/AGENTS\.md\]\(ai/AGENTS\.md\)\s+\(([0-9]+\.[0-9]) KB\)")  # stated under "At a glance"
 TOPIC_SUFFIXES = (".js", ".cjs", ".mjs", ".ts", ".md")
 
 HEADER = (
@@ -260,6 +264,23 @@ def check_glance(areas: list[Area]) -> None:
         raise SystemExit(f'error: README.md, "At a glance": {"; ".join(wrong)}')
 
 
+def size_text(data: bytes) -> str:
+    """Return the size as the root README states it: 1 KB = 1000 bytes, one decimal place."""
+    return f"{len(data) / 1000:.1f}"
+
+
+def check_size(data: bytes) -> None:
+    """Compare the size of ai/AGENTS.md under "At a glance" in the root README with the generated file."""
+    text = README.read_text(encoding="utf-8").partition(f"{GLANCE_TITLE}\n")[2].partition("\n## ")[0]
+    found = SIZE.findall(text)
+    if len(found) != 1:
+        raise SystemExit(f'error: README.md, "At a glance": size of ai/AGENTS.md: expected one number, found {len(found)}')
+    if found[0] != size_text(data):
+        raise SystemExit(
+            f'error: README.md, "At a glance": size of ai/AGENTS.md: {found[0]} KB, the file has {size_text(data)} KB'
+        )
+
+
 def map_lines(area: Area) -> list[str]:
     """Return the heading and one line per topic of a folder."""
     lines = [f"\n### {area.folder}\n\n"]
@@ -286,7 +307,7 @@ def build() -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--check", action="store_true", help="exit 1 if ai/AGENTS.md is not current")
+    group.add_argument("--check", action="store_true", help="exit 1 if ai/AGENTS.md or its stated size is not current")
     group.add_argument("--stdout", action="store_true", help="print instead of writing ai/AGENTS.md")
     args = parser.parse_args()
 
@@ -296,13 +317,14 @@ def main() -> int:
         return 0
     if args.check:
         if OUTPUT.exists() and OUTPUT.read_bytes() == data:
+            check_size(data)
             print("ai/AGENTS.md is current; the folder tables and the numbers in README.md match the files.")
             return 0
         print("ai/AGENTS.md is not current; run python tools/build_agents_map.py", file=sys.stderr)
         return 1
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_bytes(data)
-    print(f"Wrote {OUTPUT.relative_to(ROOT).as_posix()} ({len(data)} bytes).")
+    print(f"Wrote {OUTPUT.relative_to(ROOT).as_posix()} ({len(data)} bytes). Size for README.md: {size_text(data)} KB.")
     return 0
 
 
