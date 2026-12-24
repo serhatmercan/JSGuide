@@ -1,3 +1,5 @@
+// VERSION-DEPENDENT: eventLoopUtilization imported by name, Node.js 24.12+
+
 import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs";
 import { eventLoopUtilization, monitorEventLoopDelay } from "node:perf_hooks";

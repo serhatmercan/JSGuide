@@ -45,7 +45,9 @@ An `async` function runs synchronously up to its first `await`. The rest continu
 if the awaited value is not a promise.
 
 Node.js divides the tasks into phases (timers, I/O, `setImmediate` and others) and has one more queue,
-`process.nextTick()`, which it empties before the microtasks. The rules above stay the same.
+`process.nextTick()`, which it empties before the microtasks. There is one exception: the top level of an ES
+module already runs inside a microtask, so there the promises come first. The rules above stay the same. See
+[NodeEventLoop.md](../06-Node/NodeEventLoop.md) for the phases.
 
 ## Trade-offs
 
@@ -126,4 +128,5 @@ took 0.0 ms each (rounded) and the others 4.4 to 4.9 ms, with callbacks and with
 
 - [Time.js](Time.js): set and clear timers
 - [Promise.js](Promise.js): promises and `async` / `await` in the browser
+- [NodeEventLoop.md](../06-Node/NodeEventLoop.md): the phases of Node.js, and a server whose loop is blocked
 - [LongTasks.md](../08-Performance-and-Memory/LongTasks.md): when to yield in a page, and how to find the slow task
