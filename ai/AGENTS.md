@@ -79,6 +79,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 
 ### 08-Performance-and-Memory
 
+- `Complexity.js`: growth with 4 times the data, hidden loops, `Set` and `Map` as an index, spread in `reduce`, `shift`, binary search; chapter `Complexity.md`
 - `HttpCaching.js`: `Cache-Control` per kind of response, hashed file names, `ETag` and 304, `Vary`, `no-cache` against `no-store` [`immutable`]; chapter `HttpCaching.md`
 - `LayoutThrashing.js`: forced layout, reading before writing, a queue per picture, `transform`, `contain`; chapter `LayoutThrashing.md`
 - `LongTasks.js`: work in portions with a time budget, `scheduler.yield` with a fallback, cancelling, observers for long tasks, frames and interactions [`scheduler`, Long Tasks, Event Timing]; chapter `LongTasks.md`

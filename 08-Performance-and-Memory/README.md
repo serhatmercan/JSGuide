@@ -4,6 +4,7 @@ How to measure first, and then where time and memory get lost, in the page and i
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
+| [Complexity.js](Complexity.js) | growth with 4 times the data, hidden loops, `Set` and `Map` as an index, spread in `reduce`, `shift`, binary search | Node.js | — | [Complexity.md](Complexity.md) |
 | [HttpCaching.js](HttpCaching.js) | `Cache-Control` per kind of response, hashed file names, `ETag` and 304, `Vary`, `no-cache` against `no-store` | Node.js | `immutable` | [HttpCaching.md](HttpCaching.md) |
 | [LayoutThrashing.js](LayoutThrashing.js) | forced layout, reading before writing, a queue per picture, `transform`, `contain` | Browser | — | [LayoutThrashing.md](LayoutThrashing.md) |
 | [LongTasks.js](LongTasks.js) | work in portions with a time budget, `scheduler.yield` with a fallback, cancelling, observers for long tasks, frames and interactions | Browser | `scheduler`, Long Tasks, Event Timing | [LongTasks.md](LongTasks.md) |
