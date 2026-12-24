@@ -122,9 +122,10 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   documentation or a test run, and Baseline from MDN or the web-features data.
   Never from memory; "verify" is better than a guess.
 - Write chapters in your own words and with your own examples from the primary
-  sources (ECMAScript specification, MDN, Node.js, web.dev, V8, TypeScript),
-  and link each page used under `## Sources`. Never copy text or code from
-  them; MDN text is licensed CC-BY-SA.
+  sources (ECMAScript specification, MDN, Node.js, web.dev, V8, TypeScript)
+  and the standards bodies (W3C, WHATWG, IETF RFCs and drafts, NIST special
+  publications), and link each page used under `## Sources`. Never copy text
+  or code from them; MDN text is licensed CC-BY-SA.
 - For security topics the OWASP Cheat Sheet Series may also be a source. Its text
   is licensed CC BY-SA like MDN's: link it, never copy it. Give the reading date
   for parameters that change over time (`read 2026-12-23`).
