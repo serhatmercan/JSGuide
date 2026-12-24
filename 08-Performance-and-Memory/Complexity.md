@@ -122,4 +122,5 @@ did. Further causes were not separated.
   [Set.js](../02-Data-and-Collections/Set.js): the methods themselves
 - [LongTasks.md](LongTasks.md): work that stays long although it grows only linearly
 - [RegExpDoS.md](../07-Security/RegExpDoS.md): growth that an attacker can use
-- Planned: Benchmarking, EngineBasics, NodeEventLoop
+- [NodeEventLoop.md](../06-Node/NodeEventLoop.md): a slow loop in a server, and the delay for all other requests
+- Planned: Benchmarking, EngineBasics

@@ -116,4 +116,5 @@ problem.
 - [Profiling.md](Profiling.md): which function takes the time
 - [LongTasks.md](LongTasks.md): observers for long tasks and interactions
 - [WebVitals.md](WebVitals.md): values from real users
-- Planned: Benchmarking, NodeEventLoop (delay of the event loop)
+- [NodeEventLoop.md](../06-Node/NodeEventLoop.md): delay and utilization of the event loop
+- Planned: Benchmarking
