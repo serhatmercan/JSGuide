@@ -134,4 +134,5 @@ The targets are Google's decision, not a web standard, and may change; INP repla
 - [LongTasks.js](LongTasks.js): INP from single entries, a real click against a scripted one
 - [LayoutThrashing.md](LayoutThrashing.md): layouts that your own code forces
 - [Measuring.js](Measuring.js): percentiles, observers and `supportedEntryTypes`
-- Planned: ResourceLoading (preload, priorities), HttpCaching, PageLifecycle (`sendBeacon`, back/forward cache)
+- [HttpCaching.md](HttpCaching.md): fewer and smaller requests, also for LCP
+- Planned: ResourceLoading (preload, priorities), PageLifecycle (`sendBeacon`, back/forward cache)
