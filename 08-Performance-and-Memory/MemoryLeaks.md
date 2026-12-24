@@ -111,5 +111,6 @@ The row knows its parent, and the parent knows all its children.
 - [Cancellation.js](../04-Async-and-Concurrency/Cancellation.js): `AbortController` and signals
 - [Event.js](../05-Browser-Platform/Event.js): adding and removing listeners
 - [Measuring.md](Measuring.md): marks and measures that are never cleared
-- Planned: Profiling (finding the holder), WeakReferences, ResourceManagement (`using`), EventEmitter (the warning about
+- [WeakReferences.md](WeakReferences.md): data for an object without holding it
+- Planned: Profiling (finding the holder), ResourceManagement (`using`), EventEmitter (the warning about
   too many listeners), NodeStreams (large files in portions)
