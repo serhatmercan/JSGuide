@@ -39,6 +39,9 @@ min-release-age=7
 `ignore-scripts` also skips the `pre` and `post` scripts of your own project. If one package really needs its script, allow
 only this one with `allowScripts` in `package.json`, and do not use `ignore-scripts` then: it wins over the list.
 
+A committed `.npmrc` never contains an auth token (`_authToken`). The token belongs in the `.npmrc` of your user account.
+In the pipeline, write only the name of an environment variable, `${NPM_TOKEN}`, and keep the value in its secret store.
+
 For a file from a CDN the page needs three things: the hash, `crossorigin`, and a CDN that sends a [CORS](CORS.md) header:
 
 ```html
@@ -93,10 +96,13 @@ This is what Chrome 159 did with a file on another port of `127.0.0.1` (own test
 > `allowScripts` names them. Node.js 24.24 and 26.15 contain npm 11.21, which still runs them and only prints a list.
 
 - npm 11: `strict-allow-scripts=true` makes scripts that nobody has checked an error (since 11.16). `min-release-age`
-  exists since 11.10, `min-release-age-exclude` since 11.17. Older versions do not have these settings.
+  exists since 11.10, `min-release-age-exclude` since 11.17. An older version ignores them. npm 11.6 only prints the
+  warning "Unknown project config" (own test), so the setting protects nobody there. Use the same npm version everywhere.
 - npm 12 also refuses dependencies from Git and from other URLs, unless you allow them.
-- SRI is widely available. The `Integrity-Policy` header, which demands a hash for every script, is in Chrome 138,
-  Firefox 149 and Safari 26 (read 2026-12-24).
+- SRI is widely available. The `Integrity-Policy` header, which blocks scripts without a hash, is not (read 2026-12-24):
+  Chrome 138 and Firefox 149 have it. Safari 26 has it only in part: it blocks module scripts even if the import map
+  contains their hash. Start with `Integrity-Policy-Report-Only`, which all three support for scripts. No browser blocks
+  stylesheets by default.
 
 ## Sources
 

@@ -36,7 +36,7 @@ The stored text contains everything that the check needs, so you can change the 
 | random salt for each user | equal passwords look different, prepared tables are useless | guessing one user's password |
 | pepper, a secret outside the database | a stolen table alone cannot be guessed at all | an attacker who can also read the server's secrets |
 | `timingSafeEqual` | the time does not show how much was right | differences in the code around it |
-| same work for an unknown user | the time does not show who has an account | a different message, or a registration form that tells it |
+| same work for an unknown user | the time does not show who has an account | old hashes with another cost, a different message, a registration form that tells it |
 | new hash at the login | old settings disappear step by step | old hashes of users who never come back |
 | limit for failed logins | guessing over the login page | guessing with a stolen table |
 
@@ -84,6 +84,7 @@ Measured on one computer, median of 7 runs (SHA-256: 501 runs). Two series; the 
 
 > ⚠️ **VERSION-DEPENDENT: `crypto.argon2()`.** Since Node.js 24.7. Older versions have only `scrypt` and PBKDF2.
 
+- The example file uses top-level `await` (ES2022). Node.js has it in every ES module since 14.8.
 - `crypto.scrypt()` exists since Node.js 10.5.
 - The settings grow with the hardware. Read the OWASP page again once a year *(team advice)*.
 

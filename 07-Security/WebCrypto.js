@@ -1,6 +1,7 @@
-// VERSION-DEPENDENT: Ed25519, Baseline newly available (2025-05-29)
+// VERSION-DEPENDENT: Ed25519, Baseline newly available (2025-05-29); top-level await, ES2022, Baseline newly available (2026-09-14)
 
 // Runs in: Node.js and Browser (crypto.subtle is missing on a page without HTTPS, except on the local computer)
+// <script src="./WebCrypto.js" type="module"></script>
 
 // Helper: Text and Bytes
 const toBytes = (sText) => new TextEncoder().encode(sText);

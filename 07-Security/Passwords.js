@@ -1,4 +1,4 @@
-// VERSION-DEPENDENT: crypto.argon2, Node.js 24.7+
+// VERSION-DEPENDENT: crypto.argon2, Node.js 24.7+; top-level await, ES2022, Baseline newly available (2026-09-14)
 
 import { argon2, createHash, randomBytes, scrypt, scryptSync, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
@@ -98,6 +98,8 @@ try {
 
 // Login: Same Work for an Unknown User, and a New Hash When the Parameters Have Changed
 // NOTE: Only the login has the password as text, so it is the only moment to renew the hash.
+// NOTE: The dummy hash uses the current cost, an outdated hash the old one. Until all hashes are renewed, the
+// time can still show which names exist.
 const mUsers = new Map([["ann", await hashPassword("example phrase one", { LogN: 14, R: 8, P: 1 })]]);
 const sDummyHash = await hashPassword(randomBytes(16).toString("hex"));
 

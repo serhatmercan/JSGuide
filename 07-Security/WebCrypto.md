@@ -68,6 +68,9 @@ row can then not be decrypted.
 > ⚠️ **VERSION-DEPENDENT: Ed25519.** Baseline newly available since 2025-05-29; in Chrome since version 137. In Node.js 24
 > and 26 it is stable.
 
+> ⚠️ **VERSION-DEPENDENT: top-level `await`.** ES2022, Baseline newly available since 2026-09-14 (Safari 27). It works only
+> in a module, so load the example file with `<script type="module">`.
+
 - `digest`, HMAC, AES-GCM, HKDF and PBKDF2 are widely available.
 - 600,000 rounds for PBKDF2 with SHA-256 is the value of OWASP (read 2026-12-24). It grows over time.
 
