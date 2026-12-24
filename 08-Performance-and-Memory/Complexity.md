@@ -76,7 +76,8 @@ time grows more slowly than the number of entries on average; the engines use ha
 
 ## Performance
 
-Measured on one computer, a single run per value, so read the growth and not the exact number:
+Measured on one computer, so read the growth and not the exact number. The two rows on spread are the median of nine
+separate processes, the others a single run:
 
 | Time on Windows 11 | Size | Node.js 24.24 | Node.js 26.15 |
 |---|---:|---:|---:|
@@ -84,8 +85,8 @@ Measured on one computer, a single run per value, so read the growth and not the
 | | 8,000 | 159 ms | 158 ms |
 | the same with a `Set` | 2,000 | 0.4 ms | 1.3 ms |
 | | 8,000 | 1.8 ms | 2.2 ms |
-| object built with spread in `reduce` | 250 | 2.4 ms | 2.4 ms |
-| | 1,000 | 95 ms | 92 ms |
+| object built with spread in `reduce` | 250 | 3.4 ms | 3.6 ms |
+| | 1,000 | 81 ms | 78 ms |
 | the same with `Object.fromEntries` | 1,000 | 2.9 ms | 3.0 ms |
 | array emptied with `shift()` | 10,000 | 2.0 ms | 1.5 ms |
 | | 20,000 | 455 ms | 465 ms |
@@ -94,8 +95,11 @@ Measured on one computer, a single run per value, so read the growth and not the
 `shift()` shows why one size is not enough: with 10,000 elements it looks harmless, with twice as many it takes about
 200 times as long or more. This limit belongs to the engine and may move with a new version.
 
-The spread in `reduce` grew about 40 times with four times the data, so more than quadratic. The reason was not
-examined.
+The spread in `reduce` copies 16 times as many entries for four times the data, as the example file counts. The time
+grew 22 to 24 times. One part of the difference is garbage collection: in a separate process with `--trace-gc` there was
+no collection with 250 entries, but 222 (Node.js 24) and 245 (Node.js 26) with 1,000, which took 11 ms together. V8's
+slower dictionary form of an object is not the reason: the object with 1,000 entries did not have it yet, one with 2,000
+did. Further causes were not separated.
 
 ## Version
 

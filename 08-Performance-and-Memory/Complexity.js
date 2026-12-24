@@ -108,6 +108,8 @@ indexWithEntries(["A1", "B2"]);  // => { A1: 0, B2: 1 }
 measure(() => indexWithSpread(aSomeIDs)) > 5 * measure(() => indexWithEntries(aSomeIDs));  // => true
 
 // Trap: shift on a Long Array Moves All Other Elements
+// NOTE: The jump in time comes from a limit inside the engine, in Node.js 24 between 16,000 and 17,000
+// elements. A new version may move it; the result below then needs a longer array.
 function emptyWithShift(aQueue) {
     let iSum = 0;
     while (aQueue.length > 0) {

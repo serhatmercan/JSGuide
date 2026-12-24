@@ -63,10 +63,10 @@ function sendContent(oRequest, oResponse, sContent, oHeaders = {}) {
 }
 async function showRevalidation() {
     let sPage = "old page";
-    return withServer((oRequest, oResponse) => sendContent(oRequest, oResponse, sPage), async (sUrl) => {
+    return withServer((oRequest, oResponse) => sendContent(oRequest, oResponse, sPage), async (sURL) => {
         const aResults = [];
         const load = async (sETag) => {
-            const oResponse = await fetch(sUrl, { headers: sETag ? { "If-None-Match": sETag } : {} });
+            const oResponse = await fetch(sURL, { headers: sETag ? { "If-None-Match": sETag } : {} });
             aResults.push(`${oResponse.status} with ${(await oResponse.text()).length} bytes`);
             return oResponse.headers.get("ETag");
         };
@@ -85,9 +85,9 @@ async function countRequests(oOptions) {
     await withServer((oRequest, oResponse) => {
         iRequests += 1;
         oResponse.setHeader("Cache-Control", "max-age=60").end("data");
-    }, async (sUrl) => {
-        await (await fetch(sUrl, oOptions)).text();
-        await (await fetch(sUrl, oOptions)).text();
+    }, async (sURL) => {
+        await (await fetch(sURL, oOptions)).text();
+        await (await fetch(sURL, oOptions)).text();
     });
     return iRequests;
 }
@@ -121,14 +121,14 @@ getState(0, "no-cache");                                // => ask the server
 // NOTE: It follows RFC 9111 only as far as the examples need it. It is not for real use.
 function createCache(getTime) {
     const mStored = new Map();
-    return async function load(sUrl, oHeaders = {}) {
-        const oStored = mStored.get(sUrl);
+    return async function load(sURL, oHeaders = {}) {
+        const oStored = mStored.get(sURL);
         const bUsable = oStored?.Vary.every((sName) => oStored.Request[sName] === oHeaders[sName]);
         if (bUsable && getState(getTime() - oStored.Time, oStored.Rule) === "use it") {
             return { From: "cache", Text: oStored.Text };
         }
         const oCondition = bUsable && oStored.ETag ? { "if-none-match": oStored.ETag } : {};
-        const oResponse = await fetch(sUrl, { headers: { ...oHeaders, ...oCondition } });
+        const oResponse = await fetch(sURL, { headers: { ...oHeaders, ...oCondition } });
         const sText = await oResponse.text();
         if (oResponse.status === 304) {
             oStored.Time = getTime();
@@ -137,7 +137,7 @@ function createCache(getTime) {
         const sRule = oResponse.headers.get("Cache-Control");
         if (!parseCacheControl(sRule)["no-store"]) {
             const aVary = (oResponse.headers.get("Vary") ?? "").toLowerCase().split(/\s*,\s*/).filter(Boolean);
-            mStored.set(sUrl, {
+            mStored.set(sURL, {
                 Rule: sRule, ETag: oResponse.headers.get("ETag"), Text: sText,
                 Time: getTime(), Request: oHeaders, Vary: aVary
             });
@@ -153,10 +153,10 @@ function loadThreeTimes(sCacheControl, sField) {
     const handleRequest = (oRequest, oResponse) => {
         sendContent(oRequest, oResponse, iTime < 20 ? "old" : "new", { "Cache-Control": sCacheControl });
     };
-    return withServer(handleRequest, async (sUrl) => {
+    return withServer(handleRequest, async (sURL) => {
         const aResults = [];
         for (iTime of [0, 30, 90]) {
-            aResults.push((await load(sUrl))[sField]);
+            aResults.push((await load(sURL))[sField]);
         }
         return aResults.join(", ");
     });
@@ -178,9 +178,9 @@ function loadTwoLanguages(oHeaders) {
         const sText = oRequest.headers["accept-language"] === "de" ? "Hallo" : "Hello";
         sendContent(oRequest, oResponse, sText, { "Cache-Control": "max-age=60", ...oHeaders });
     };
-    return withServer(handleRequest, async (sUrl) => {
-        const oFirst = await load(sUrl, { "accept-language": "de" });
-        const oSecond = await load(sUrl, { "accept-language": "en" });
+    return withServer(handleRequest, async (sURL) => {
+        const oFirst = await load(sURL, { "accept-language": "de" });
+        const oSecond = await load(sURL, { "accept-language": "en" });
         return `${oFirst.Text}, ${oSecond.Text}`;
     });
 }

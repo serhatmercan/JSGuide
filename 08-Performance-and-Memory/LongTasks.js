@@ -135,10 +135,10 @@ let oSearch = null;
 
 async function search(sText, aNames) {
     oSearch?.abort();
-    const { signal } = oSearch = new AbortController();
+    const { signal: oSignal } = oSearch = new AbortController();
     const aFound = [];
     await processItems(aNames, (sName) => {
-        signal.throwIfAborted();
+        oSignal.throwIfAborted();
         if (sName.includes(sText)) {
             aFound.push(sName);
         }

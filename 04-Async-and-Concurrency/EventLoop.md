@@ -126,3 +126,4 @@ took 0.0 ms each (rounded) and the others 4.4 to 4.9 ms, with callbacks and with
 
 - [Time.js](Time.js): set and clear timers
 - [Promise.js](Promise.js): promises and `async` / `await` in the browser
+- [LongTasks.md](../08-Performance-and-Memory/LongTasks.md): when to yield in a page, and how to find the slow task
