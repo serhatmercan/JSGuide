@@ -141,4 +141,5 @@ Windows the writer needs patience.
 - [NodeEventLoop.md](NodeEventLoop.md): the thread pool that all file operations share
 - [Process.md](Process.md): a process that ends while it writes
 - [Injection.md](../07-Security/Injection.md): paths with input from outside
-- Planned: NodeStreams (large files in portions), Sqlite (transactions), CommandLine
+- [NodeStreams.md](NodeStreams.md): large files in portions
+- Planned: Sqlite (transactions), CommandLine

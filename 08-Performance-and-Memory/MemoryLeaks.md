@@ -116,4 +116,5 @@ The row knows its parent, and the parent knows all its children.
 - [WeakReferences.md](WeakReferences.md): data for an object without holding it
 - [Profiling.md](Profiling.md): finding the holder with two snapshots
 - [EventEmitter.js](../06-Node/EventEmitter.js): the warning about too many listeners
-- Planned: ResourceManagement (`using`), NodeStreams (large files in portions)
+- [NodeStreams.md](../06-Node/NodeStreams.md): large files in portions
+- Planned: ResourceManagement (`using`)
