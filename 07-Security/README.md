@@ -11,6 +11,7 @@ Typical attacks on web pages and Node.js servers, and the defence for each. The 
 | [Passwords.js](Passwords.js) | `scrypt`, `argon2`, stored parameters, new hash at the login, constant-time comparison, reset tokens | Node.js | `crypto.argon2`, Node.js 24.7 | [Passwords.md](Passwords.md) |
 | [PrototypePollution.js](PrototypePollution.js) | `__proto__` and `constructor` in merges and paths, safe lookups, `--disable-proto`, freezing | Node.js | — | [PrototypePollution.md](PrototypePollution.md) |
 | [RegExpDoS.js](RegExpDoS.js) | catastrophic backtracking, measuring growth, safe patterns, length limit, worker with a time limit | Node.js | ES2025 | [RegExpDoS.md](RegExpDoS.md) |
+| [SupplyChain.md](SupplyChain.md) | lockfile and `npm ci`, install scripts, audit, provenance, Subresource Integrity, choosing a dependency | — | npm 12 | — |
 | [TokenStorage.md](TokenStorage.md) | session cookie or web storage, `__Host-`, session ID or token, rotation, logout, passkeys | — | — | — |
 | [XSS.js](XSS.js) | sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types | Browser | Trusted Types, Sanitizer API | [XSS.md](XSS.md) |
 
