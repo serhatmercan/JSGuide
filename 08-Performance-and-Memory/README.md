@@ -4,6 +4,7 @@ How to measure first, and then where time and memory get lost, in the page and i
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
+| [LayoutThrashing.js](LayoutThrashing.js) | forced layout, reading before writing, a queue per picture, `transform`, `contain` | Browser | — | [LayoutThrashing.md](LayoutThrashing.md) |
 | [LongTasks.js](LongTasks.js) | work in portions with a time budget, `scheduler.yield` with a fallback, cancelling, observers for long tasks, frames and interactions | Browser | `scheduler`, Long Tasks, Event Timing | [LongTasks.md](LongTasks.md) |
 | [Measuring.js](Measuring.js) | `performance.now`, async work, percentiles, cold run, marks and measures, `PerformanceObserver` | Node.js, browser | — | [Measuring.md](Measuring.md) |
 | [MemoryLeaks.js](MemoryLeaks.js) | what keeps an object alive: closures, listeners, timers, caches; LRU cache, buffers, heap limit | Node.js | — | [MemoryLeaks.md](MemoryLeaks.md) |

@@ -79,6 +79,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 
 ### 08-Performance-and-Memory
 
+- `LayoutThrashing.js`: forced layout, reading before writing, a queue per picture, `transform`, `contain`; chapter `LayoutThrashing.md`
 - `LongTasks.js`: work in portions with a time budget, `scheduler.yield` with a fallback, cancelling, observers for long tasks, frames and interactions [`scheduler`, Long Tasks, Event Timing]; chapter `LongTasks.md`
 - `Measuring.js`: `performance.now`, async work, percentiles, cold run, marks and measures, `PerformanceObserver`; chapter `Measuring.md`
 - `MemoryLeaks.js`: what keeps an object alive: closures, listeners, timers, caches; LRU cache, buffers, heap limit; chapter `MemoryLeaks.md`
@@ -97,7 +98,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 
 ## 3 Labels to respect
 
-- Browser files need a page, and some also a library; do not run them in Node.js: `04-Async-and-Concurrency/Promise.js`, `05-Browser-Platform/DOM.js`, `05-Browser-Platform/BOM.js`, `05-Browser-Platform/Event.js`, `05-Browser-Platform/Storage.js`, `05-Browser-Platform/AJAX.js`, `05-Browser-Platform/Http.js`, `07-Security/XSS.js`, `08-Performance-and-Memory/LongTasks.js`, `12-Third-Party/Axios.js`, `12-Third-Party/jQuery.js`, `12-Third-Party/GoogleMap.js`.
+- Browser files need a page, and some also a library; do not run them in Node.js: `04-Async-and-Concurrency/Promise.js`, `05-Browser-Platform/DOM.js`, `05-Browser-Platform/BOM.js`, `05-Browser-Platform/Event.js`, `05-Browser-Platform/Storage.js`, `05-Browser-Platform/AJAX.js`, `05-Browser-Platform/Http.js`, `07-Security/XSS.js`, `08-Performance-and-Memory/LayoutThrashing.js`, `08-Performance-and-Memory/LongTasks.js`, `12-Third-Party/Axios.js`, `12-Third-Party/jQuery.js`, `12-Third-Party/GoogleMap.js`.
 - `Node.js, browser` files run in both: `04-Async-and-Concurrency/Cancellation.js`, `04-Async-and-Concurrency/EventLoop.js`, `04-Async-and-Concurrency/WebStreams.js`, `07-Security/WebCrypto.js`, `08-Performance-and-Memory/Measuring.js`.
 - Files that stop in Node.js as expected, which is not a defect to fix: `01-Language-Core/TryCatch.js`, `04-Async-and-Concurrency/Time.js`. Their `// STOPS IN NODE.JS:` line names the error.
 - All other examples run to the end with Node.js 24 and 26, unless their first line names a newer version.
