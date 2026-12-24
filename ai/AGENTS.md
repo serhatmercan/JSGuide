@@ -69,6 +69,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `CORS.js`: origins, allowlist, preflight, credentials, wrong fixes, `Vary: Origin`, limits of CORS; chapter `CORS.md`
 - `CSRF.js`: Fetch Metadata and origin check, signed token, JSON only, session cookie attributes; chapter `CSRF.md`
 - `Injection.js`: shell commands, program options, file paths, SQL placeholders, query objects, `eval`, `node:vm` [`node:sqlite`, Node.js 24.9]; chapter `Injection.md`
+- `Passwords.js`: `scrypt`, `argon2`, stored parameters, new hash at the login, constant-time comparison, reset tokens [`crypto.argon2`, Node.js 24.7]; chapter `Passwords.md`
 - `PrototypePollution.js`: `__proto__` and `constructor` in merges and paths, safe lookups, `--disable-proto`, freezing; chapter `PrototypePollution.md`
 - `RegExpDoS.js`: catastrophic backtracking, measuring growth, safe patterns, length limit, worker with a time limit [ES2025]; chapter `RegExpDoS.md`
 - `TokenStorage.md`: session cookie or web storage, `__Host-`, session ID or token, rotation, logout, passkeys
