@@ -112,4 +112,5 @@ of them limits your own work. For that, use `AbortSignal.timeout()` on the calls
 - [HttpCaching.md](../08-Performance-and-Memory/HttpCaching.md): `ETag` and `Cache-Control`
 - [ContentSecurityPolicy.md](../07-Security/ContentSecurityPolicy.md): the most important header of a page
 - [ConcurrencyLimits.md](../04-Async-and-Concurrency/ConcurrencyLimits.md): not more work at once than the server can do
-- Planned: HttpClient, AsyncContext (a request ID in every log line)
+- [AsyncContext.md](AsyncContext.md): a request ID in every log line
+- Planned: HttpClient
