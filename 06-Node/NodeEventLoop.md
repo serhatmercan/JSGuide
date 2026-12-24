@@ -131,4 +131,4 @@ More threads than processors did not make the calculations faster. They only kep
 - [RegExpDoS.md](../07-Security/RegExpDoS.md): a pattern that blocks the loop
 - [Measuring.md](../08-Performance-and-Memory/Measuring.md): percentiles instead of the mean
 - [HttpServer.md](HttpServer.md): a limit for the body
-- Planned: WorkerThreads
+- [WorkerThreads.md](WorkerThreads.md): a long calculation next to the main thread
