@@ -129,6 +129,8 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
 - For security topics the OWASP Cheat Sheet Series may also be a source. Its text
   is licensed CC BY-SA like MDN's: link it, never copy it. Give the reading date
   for parameters that change over time (`read 2026-12-23`).
+- For profiling and memory topics the Chrome DevTools documentation
+  (`developer.chrome.com/docs/devtools`) may also be a source: link it, never copy it.
 - Mark advice without a primary source as team advice.
 
 ## Links
