@@ -46,8 +46,9 @@ A match ends the search, so valid texts are fast. Only a text that *almost* matc
   what they cost.
 - **Another engine:** RE2 *(third-party)* has no backtracking and grows with the length. It has no backreferences and no
   lookaround, and it is a native package that you must build and update.
-- **Worker for each check:** starting a thread costs far more than a normal match (10 to 25 ms in an own test). Use it only for patterns that you
-  cannot check, such as a search with patterns from users, and then with a fixed number of workers.
+- **Worker for each check:** starting a thread costs far more than a normal match (10 to 25 ms in an own test).
+  Use it only for patterns that you cannot check, such as a search with patterns from users, and then with a fixed
+  number of workers.
 - **Tools that check patterns:** they find many cases, but not all, and they report some harmless ones.
 
 ## Common mistakes
