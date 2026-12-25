@@ -10,7 +10,8 @@ A response header that tells the browser what a page may load and run. It is a s
 ## When to use it
 
 - On every HTML response, also on error pages and the login page. A page without the header is not protected.
-- `frame-ancestors` against pages that put yours in a frame and mislead the user (*clickjacking*).
+- `frame-ancestors` against pages that put yours in a frame and mislead the user (*clickjacking*), see
+  [Framing.md](Framing.md).
 - `require-trusted-types-for 'script'` to enforce Trusted Types, see [XSS.md](XSS.md).
 
 ## How it works

@@ -85,6 +85,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `ContentSecurityPolicy.js`: policy header, nonces, hashes, `strict-dynamic`, report-only rollout, violation reports [CSP `report-to`]; chapter `ContentSecurityPolicy.md`
 - `CORS.js`: origins, allowlist, preflight, credentials, wrong fixes, `Vary: Origin`, limits of CORS; chapter `CORS.md`
 - `CSRF.js`: Fetch Metadata and origin check, signed token, JSON only, session cookie attributes; chapter `CSRF.md`
+- `Framing.md`: clickjacking, `frame-ancestors`, `sandbox`, checks for `postMessage`, `window.opener` and the opener policy
 - `Injection.js`: shell commands, program options, file paths, SQL placeholders, query objects, `eval`, `node:vm` [`node:sqlite`, Node.js 24.9]; chapter `Injection.md`
 - `NodePermissions.js`: `--permission` and allowed paths, `process.permission`, audit mode, dropping a permission, links, workers and other limits [audit mode and `drop`, Node.js 24.20; `drop` experimental]; chapter `NodePermissions.md`
 - `Passwords.js`: `scrypt`, `argon2`, stored parameters, new hash at the login, constant-time comparison, reset tokens [`crypto.argon2`, Node.js 24.7; top-level await]; chapter `Passwords.md`

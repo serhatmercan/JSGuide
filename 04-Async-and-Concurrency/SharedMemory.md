@@ -132,3 +132,4 @@ Shared structs with synchronization primitives are a proposal at stage 2 (2026-1
 - [ConcurrencyLimits.md](ConcurrencyLimits.md): races between two `await` in one thread, and pools
 - [EventLoop.md](EventLoop.md): what a blocked thread means, and how to split long work
 - [Cancellation.md](Cancellation.md): stop work that nobody needs any more
+- [Framing.md](../07-Security/Framing.md): what the opener policy does to windows of other origins
