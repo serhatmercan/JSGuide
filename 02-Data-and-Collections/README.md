@@ -18,6 +18,7 @@ Arrays, objects, `Map` and `Set`, strings, numbers, dates and regular expression
 | [Sorting.js](Sorting.js) | default order, comparators, several fields, stability, missing values, text with `Intl.Collator`, numbers in text, cost | Node.js | ES2023 | — |
 | [Cloning.js](Cloning.js) | assignment, spread, JSON, `structuredClone` and what each one loses, nested updates, when no copy is needed | Node.js | — | [Cloning.md](Cloning.md) |
 | [JSON.js](JSON.js) | replacer and reviver, `toJSON`, dates, `BigInt`, large numbers, invalid input, `__proto__` as a key | Node.js | ES2026 | — |
+| [Numbers.js](Numbers.js) | `0.1 + 0.2`, tolerance, safe integers, `BigInt`, money, rounding, parsing, `NaN` and `-0` | Node.js | — | [Numbers.md](Numbers.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.

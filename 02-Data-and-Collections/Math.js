@@ -47,7 +47,7 @@ const sFixedValue4 = iValue.toFixed(4);        // => 9.6560
 const sFixedValue6 = iValue.toFixed(6);        // => 9.656000
 const sFixedValueSum = (0.2 + 0.4).toFixed(1); // => 0.6
 
-// NOTE: 1.005 is stored as a value slightly below 1.005, so it is rounded down. See Numbers (planned).
+// NOTE: 1.005 is stored as a value slightly below 1.005, so it is rounded down. See ./Numbers.js.
 const sFixedValueDown = (1.005).toFixed(2);    // => 1.00
 
 // TO STRING: Convert Number To Binary

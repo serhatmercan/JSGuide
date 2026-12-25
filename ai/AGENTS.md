@@ -37,6 +37,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Sorting.js`: default order, comparators, several fields, stability, missing values, text with `Intl.Collator`, numbers in text, cost [ES2023]
 - `Cloning.js`: assignment, spread, JSON, `structuredClone` and what each one loses, nested updates, when no copy is needed; chapter `Cloning.md`
 - `JSON.js`: replacer and reviver, `toJSON`, dates, `BigInt`, large numbers, invalid input, `__proto__` as a key [ES2026]
+- `Numbers.js`: `0.1 + 0.2`, tolerance, safe integers, `BigInt`, money, rounding, parsing, `NaN` and `-0`; chapter `Numbers.md`
 
 ### 03-Functions-and-Patterns
 
