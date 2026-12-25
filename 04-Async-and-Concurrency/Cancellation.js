@@ -49,16 +49,22 @@ waitWithLimit(abortAfter(5), 300);  // => AbortError
 waitWithLimit(abortAfter(300), 5);  // => TimeoutError
 
 // Loop: Check the Signal Between Two Steps
-async function importRows(aRows, oSignal) {
+async function importRows(aRows, saveRow, oSignal) {
     for (const sRow of aRows) {
         oSignal.throwIfAborted();
-        console.log(sRow);
-        await wait(20);
+        await saveRow(sRow);
     }
 }
 
+// NOTE: The cancel comes from the second row, not from a timer, so the result does not depend on the speed.
 function importAndCancel() {
-    importRows(["row 1", "row 2", "row 3"], abortAfter(30)).catch(oError => console.log(oError.name));
+    const oOwnController = new AbortController();
+    const saveRow = async (sRow) => {
+        await wait(1);
+        console.log(sRow);
+        if (sRow === "row 2") oOwnController.abort();
+    };
+    importRows(["row 1", "row 2", "row 3"], saveRow, oOwnController.signal).catch(oError => console.log(oError.name));
 }
 importAndCancel();  // => row 1, row 2, AbortError
 
