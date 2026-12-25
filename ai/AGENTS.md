@@ -69,6 +69,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Buffers.js`: encodings, wrong input without an error, a character cut in half, shared memory of `subarray` and `slice`, the pool, `alloc` against `allocUnsafe`, numbers and byte order [`allocUnsafe`, Node.js 24.11.1]
 - `ChildProcess.js`: `execFile`, `exec` and the shell, `spawn` with streams, exit code and signal, output nobody reads, `env`, a time limit, `AbortSignal`, `fork` with messages, `spawnSync`
 - `CommandLine.js`: `parseArgs` and its errors, stdin in a pipe, `readline`, stdout and stderr, exit code, `--env-file` and `loadEnvFile` [`--env-file` stable since 24.10]
+- `Diagnostics.js`: `diagnostics_channel` and `TracingChannel`, built-in HTTP channels, the diagnostic report and the secrets in it, `debuglog`, warnings with a stack [`TracingChannel` and HTTP channels experimental]; chapter `Diagnostics.md`
 - `EventEmitter.js`: order of listeners, `error` without a listener, async listeners and `captureRejections`, `once` as a promise, the warning about too many listeners, `EventTarget`
 - `FileSystem.js`: error codes, `wx` instead of checking first, lost changes, replacing a file safely, file handles, lines, `glob`, file URLs and paths; chapter `FileSystem.md`
 - `HttpClient.js`: connections that `http.Agent` reuses, limits per host, an answer nobody reads, `ECONNRESET` on a reused connection and when to repeat, time limits, differences from `fetch`

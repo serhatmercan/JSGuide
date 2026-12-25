@@ -123,4 +123,4 @@ exits with 128 plus the number of the signal. So test a shutdown on the system w
 - [HttpServer.md](HttpServer.md): closing connections
 - [ChildProcess.js](ChildProcess.js): the other side, a process that starts and ends another one
 - [CommandLine.js](CommandLine.js): arguments, `--env-file`, stdin and stdout
-- Planned: Diagnostics
+- [Diagnostics.md](Diagnostics.md): warnings, and a report when the process fails

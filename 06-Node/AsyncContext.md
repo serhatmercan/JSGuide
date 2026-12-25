@@ -99,4 +99,4 @@ ECMAScript.
 - [EventEmitter.js](EventEmitter.js): order of listeners and errors
 - [WorkerThreads.md](WorkerThreads.md): a pool that could keep the context of each task
 - [ConcurrencyLimits.md](../04-Async-and-Concurrency/ConcurrencyLimits.md): queues
-- Planned: Diagnostics (channels and traces)
+- [Diagnostics.md](Diagnostics.md): channels and traces
