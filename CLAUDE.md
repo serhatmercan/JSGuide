@@ -118,6 +118,9 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
 - A file that needs a feature newer than Node.js 24 or not yet widely
   available starts with this comment as its first line:
   `// VERSION-DEPENDENT: ES2027, Node.js 26+, Baseline newly available (2026-12-14)`.
+  "Newer than Node.js 24" means: the file does not work in Node.js 24.0.0. The
+  label then names the first minor version that works, for example
+  `Node.js 24.12+`.
   In a chapter: `> ⚠️ **VERSION-DEPENDENT: <feature>.** <text>`.
 - Take editions from the TC39 finished proposals, Node.js versions from its
   documentation or a test run, and Baseline from MDN or the web-features data.

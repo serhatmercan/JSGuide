@@ -1,3 +1,5 @@
+// VERSION-DEPENDENT: abort signal that frees the listeners it removes, Node.js 24.22+
+
 import { spawnSync } from "node:child_process";
 
 // Helper: Memory Is Measured in a Second Process That Can Start the Garbage Collection

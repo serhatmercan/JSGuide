@@ -89,7 +89,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `RegExpDoS.js`: catastrophic backtracking, measuring growth, safe patterns, length limit, worker with a time limit [ES2025]; chapter `RegExpDoS.md`
 - `SupplyChain.md`: lockfile and `npm ci`, install scripts, audit, provenance, Subresource Integrity, choosing a dependency [npm 12]
 - `TokenStorage.md`: session cookie or web storage, `__Host-`, session ID or token, rotation, logout, passkeys
-- `WebCrypto.js`: digest, HMAC, AES-GCM and its IV, HKDF, PBKDF2, non-extractable keys, Ed25519 [Ed25519, top-level await]; chapter `WebCrypto.md`
+- `WebCrypto.js`: digest, HMAC, AES-GCM and its IV, HKDF, PBKDF2, non-extractable keys, Ed25519 [Ed25519, top-level await; `InvalidAccessError`, Node.js 24.18]; chapter `WebCrypto.md`
 - `XSS.js`: sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types [Trusted Types, Sanitizer API]; chapter `XSS.md`
 
 ### 08-Performance-and-Memory
@@ -99,7 +99,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `LayoutThrashing.js`: forced layout, reading before writing, a queue per picture, `transform`, `contain`; chapter `LayoutThrashing.md`
 - `LongTasks.js`: work in portions with a time budget, `scheduler.yield` with a fallback, cancelling, observers for long tasks, frames and interactions [`scheduler`, Long Tasks, Event Timing]; chapter `LongTasks.md`
 - `Measuring.js`: `performance.now`, async work, percentiles, cold run, marks and measures, `PerformanceObserver`; chapter `Measuring.md`
-- `MemoryLeaks.js`: what keeps an object alive: closures, listeners, timers, caches; LRU cache, buffers, heap limit; chapter `MemoryLeaks.md`
+- `MemoryLeaks.js`: what keeps an object alive: closures, listeners, timers, caches; LRU cache, buffers, heap limit [listeners with a signal, Node.js 24.22]; chapter `MemoryLeaks.md`
 - `Profiling.md`: which tool for which question: CPU profile, heap snapshots, garbage collection trace, DevTools
 - `WeakReferences.js`: `WeakMap` for extra data, `WeakSet`, `WeakRef` cache, `FinalizationRegistry`, clean-up that must happen [ES2021]; chapter `WeakReferences.md`
 - `WebVitals.md`: LCP, INP and CLS, the 75th percentile, field and lab data, which change helps which value

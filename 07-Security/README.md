@@ -13,7 +13,7 @@ Typical attacks on web pages and Node.js servers, and the defence for each. The 
 | [RegExpDoS.js](RegExpDoS.js) | catastrophic backtracking, measuring growth, safe patterns, length limit, worker with a time limit | Node.js | ES2025 | [RegExpDoS.md](RegExpDoS.md) |
 | [SupplyChain.md](SupplyChain.md) | lockfile and `npm ci`, install scripts, audit, provenance, Subresource Integrity, choosing a dependency | — | npm 12 | — |
 | [TokenStorage.md](TokenStorage.md) | session cookie or web storage, `__Host-`, session ID or token, rotation, logout, passkeys | — | — | — |
-| [WebCrypto.js](WebCrypto.js) | digest, HMAC, AES-GCM and its IV, HKDF, PBKDF2, non-extractable keys, Ed25519 | Node.js, browser | Ed25519, top-level await | [WebCrypto.md](WebCrypto.md) |
+| [WebCrypto.js](WebCrypto.js) | digest, HMAC, AES-GCM and its IV, HKDF, PBKDF2, non-extractable keys, Ed25519 | Node.js, browser | Ed25519, top-level await; `InvalidAccessError`, Node.js 24.18 | [WebCrypto.md](WebCrypto.md) |
 | [XSS.js](XSS.js) | sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types | Browser | Trusted Types, Sanitizer API | [XSS.md](XSS.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Browser` means it needs a page.
