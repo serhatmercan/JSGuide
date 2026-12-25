@@ -4,15 +4,15 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **79 example files**, about 10,800 lines of JavaScript, in 10 of 12 planned folders
+- **80 example files**, about 10,900 lines of JavaScript, in 10 of 12 planned folders
   ([Topics Covered](#topics-covered)). **Chapters:** 47.
-- **What runs where:** 62 files run to the end in Node.js, 2 stop there as expected, and 15 need
+- **What runs where:** 63 files run to the end in Node.js, 2 stop there as expected, and 15 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
   compares their `// =>` comments with the real results. Files marked `Node.js, browser`,
   `07-Security/XSS.js` and the browser files of `08-Performance-and-Memory` were also run once
   in Chrome 159. The other browser files are syntax-checked, not run as a whole.
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (14.9 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (15.0 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -59,7 +59,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 |---|---|---:|
 | [01-Language-Core](01-Language-Core/README.md) | values, conditions, loops, errors, scope, closures, `this` | 6 |
 | [02-Data-and-Collections](02-Data-and-Collections/README.md) | arrays, objects, `Map`, `Set`, strings, numbers, dates, regular expressions | 9 |
-| [03-Functions-and-Patterns](03-Functions-and-Patterns/README.md) | functions, `this`, prototypes, classes, private members, memoization, debounce and throttle, iterators, small patterns | 9 |
+| [03-Functions-and-Patterns](03-Functions-and-Patterns/README.md) | functions, `this`, prototypes, classes, private members, memoization, debounce and throttle, symbols, iterators, small patterns | 10 |
 | [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | event loop, promises and combinators, `async` / `await`, errors, cancellation, concurrency limits, async iteration, web streams, shared memory, timers | 10 |
 | [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events, storage, `fetch` | 6 |
 | [06-Node](06-Node/README.md) | processes, events, the event loop, files, streams, buffers, HTTP servers, HTTP clients, worker threads, child processes, SQLite, command line, request context, diagnostics | 14 |
