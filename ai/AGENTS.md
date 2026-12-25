@@ -73,6 +73,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `NodeEventLoop.js`: phases, `nextTick` against promises, `setImmediate`, a blocked loop and its delay, work in portions, utilization, the thread pool [`eventLoopUtilization`]; chapter `NodeEventLoop.md`
 - `NodeStreams.js`: reading in portions, `pipeline`, `write()` that returns `false` and `drain`, errors with `pipe`, own transforms, characters and lines across chunks, a size limit, web streams; chapter `NodeStreams.md`
 - `Process.js`: exit codes, `exitCode` against `exit()`, `beforeExit` and `exit`, `uncaughtException`, environment variables, graceful shutdown [top-level await]; chapter `Process.md`
+- `Sqlite.js`: prepared statements, constraints and `STRICT`, transactions and `await`, types, `Date` and `BigInt`, calls that block the thread [`node:sqlite` release candidate]
 - `WorkerThreads.js`: result, error and exit of a worker, copy and transfer, the buffer pool, a small worker pool, limits for time and memory, `cluster`; chapter `WorkerThreads.md`
 
 ### 07-Security

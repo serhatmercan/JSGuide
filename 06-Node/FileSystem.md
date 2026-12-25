@@ -142,4 +142,5 @@ Windows the writer needs patience.
 - [Process.md](Process.md): a process that ends while it writes
 - [Injection.md](../07-Security/Injection.md): paths with input from outside
 - [NodeStreams.md](NodeStreams.md): large files in portions
-- Planned: Sqlite (transactions), CommandLine
+- [Sqlite.js](Sqlite.js): transactions, when several changes must happen together
+- Planned: CommandLine
