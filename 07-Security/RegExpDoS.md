@@ -101,5 +101,6 @@ Measured on one computer, shortest of 5 runs. Two series; the table shows their 
 ## Related files
 
 - [RegExp.js](../02-Data-and-Collections/RegExp.js): common patterns
+- [RegExpAdvanced.md](../02-Data-and-Collections/RegExpAdvanced.md): groups, flags, `RegExp.escape()` in detail
 - [EventLoop.md](../04-Async-and-Concurrency/EventLoop.md): why long work blocks everything
 - [ConcurrencyLimits.js](../04-Async-and-Concurrency/ConcurrencyLimits.js): a fixed number of workers

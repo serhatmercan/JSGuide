@@ -39,6 +39,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `JSON.js`: replacer and reviver, `toJSON`, dates, `BigInt`, large numbers, invalid input, `__proto__` as a key [ES2026]
 - `Numbers.js`: `0.1 + 0.2`, tolerance, safe integers, `BigInt`, money, rounding, parsing, `NaN` and `-0`; chapter `Numbers.md`
 - `Unicode.js`: code units, code points, graphemes, safe cutting, `normalize`, lone surrogates, case that changes the length [ES2024]; chapter `Unicode.md`
+- `RegExpAdvanced.js`: named groups, lookaround, `matchAll`, sticky, `d` and `v` flag, `RegExp.escape`, modifiers, safe replacement text [ES2025]; chapter `RegExpAdvanced.md`
 
 ### 03-Functions-and-Patterns
 

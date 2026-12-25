@@ -20,6 +20,7 @@ Arrays, objects, `Map` and `Set`, strings, numbers, dates and regular expression
 | [JSON.js](JSON.js) | replacer and reviver, `toJSON`, dates, `BigInt`, large numbers, invalid input, `__proto__` as a key | Node.js | ES2026 | — |
 | [Numbers.js](Numbers.js) | `0.1 + 0.2`, tolerance, safe integers, `BigInt`, money, rounding, parsing, `NaN` and `-0` | Node.js | — | [Numbers.md](Numbers.md) |
 | [Unicode.js](Unicode.js) | code units, code points, graphemes, safe cutting, `normalize`, lone surrogates, case that changes the length | Node.js | ES2024 | [Unicode.md](Unicode.md) |
+| [RegExpAdvanced.js](RegExpAdvanced.js) | named groups, lookaround, `matchAll`, sticky, `d` and `v` flag, `RegExp.escape`, modifiers, safe replacement text | Node.js | ES2025 | [RegExpAdvanced.md](RegExpAdvanced.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.

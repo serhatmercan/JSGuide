@@ -99,6 +99,6 @@ always gives `i`.
 ## Related files
 
 - [String.js](String.js): the methods of strings
-- Planned: RegExpAdvanced (`\p{…}`, whole emoji, the `v` flag)
+- [RegExpAdvanced.js](RegExpAdvanced.js): `\p{…}`, whole emoji, the `v` flag
 - [Sorting.js](Sorting.js): the order of a language with `Intl.Collator`
 - [Buffers.js](../06-Node/Buffers.js): bytes, encodings, a character cut in half
