@@ -66,6 +66,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 06-Node
 
 - `AsyncContext.js`: `AsyncLocalStorage`: a request ID without passing it on, the context in listeners and queues, `bind` and `snapshot`, `AsyncResource`, `enterWith` against `run` [`enterWith` experimental; `Promise.try`, ES2025]; chapter `AsyncContext.md`
+- `Buffers.js`: encodings, wrong input without an error, a character cut in half, shared memory of `subarray` and `slice`, the pool, `alloc` against `allocUnsafe`, numbers and byte order
 - `ChildProcess.js`: `execFile`, `exec` and the shell, `spawn` with streams, exit code and signal, output nobody reads, `env`, a time limit, `AbortSignal`, `fork` with messages, `spawnSync`
 - `EventEmitter.js`: order of listeners, `error` without a listener, async listeners and `captureRejections`, `once` as a promise, the warning about too many listeners, `EventTarget`
 - `FileSystem.js`: error codes, `wx` instead of checking first, lost changes, replacing a file safely, file handles, lines, `glob`, file URLs and paths; chapter `FileSystem.md`

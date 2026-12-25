@@ -4,15 +4,15 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **66 example files**, about 8,100 lines of JavaScript, in 10 of 12 planned folders
+- **67 example files**, about 8,200 lines of JavaScript, in 10 of 12 planned folders
   ([Topics Covered](#topics-covered)). **Chapters:** 35.
-- **What runs where:** 51 files run to the end in Node.js, 2 stop there as expected, and 13 need
+- **What runs where:** 52 files run to the end in Node.js, 2 stop there as expected, and 13 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
   compares their `// =>` comments with the real results. Files marked `Node.js, browser`,
   `07-Security/XSS.js` and the browser files of `08-Performance-and-Memory` were also run once
   in Chrome 159. The other browser files are syntax-checked, not run as a whole.
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (11.9 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (12.1 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -62,7 +62,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [03-Functions-and-Patterns](03-Functions-and-Patterns/README.md) | functions, classes, iterators, small patterns | 5 |
 | [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | event loop, promises and combinators, `async` / `await`, errors, cancellation, concurrency limits, async iteration, web streams, shared memory, timers | 10 |
 | [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events, storage, `fetch` | 6 |
-| [06-Node](06-Node/README.md) | processes, events, the event loop, files, streams, HTTP servers, worker threads, child processes, SQLite, request context | 10 |
+| [06-Node](06-Node/README.md) | processes, events, the event loop, files, streams, buffers, HTTP servers, worker threads, child processes, SQLite, request context | 11 |
 | [07-Security](07-Security/README.md) | cross-site scripting, Content Security Policy, CORS, CSRF, token storage, prototype pollution, injection, slow regular expressions, passwords, supply chain, Web Crypto | 11 |
 | [08-Performance-and-Memory](08-Performance-and-Memory/README.md) | measuring, profiling, memory leaks, weak references, long tasks, layout, Web Vitals, HTTP caching, complexity | 9 |
 | 09-Testing | the Node.js test runner, mocks, test design | *planned* |
