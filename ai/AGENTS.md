@@ -99,6 +99,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 
 ### 08-Performance-and-Memory
 
+- `Benchmarking.js`: warm-up, work that the engine removes, order of the candidates, one process per candidate, variance, coarse clock, a good helper, `timerify`; chapter `Benchmarking.md`
 - `Complexity.js`: growth with 4 times the data, hidden loops, `Set` and `Map` as an index, spread in `reduce`, `shift`, binary search; chapter `Complexity.md`
 - `HttpCaching.js`: `Cache-Control` per kind of response, hashed file names, `ETag` and 304, `Vary`, `no-cache` against `no-store` [`immutable`]; chapter `HttpCaching.md`
 - `LayoutThrashing.js`: forced layout, reading before writing, a queue per picture, `transform`, `contain`; chapter `LayoutThrashing.md`

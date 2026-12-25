@@ -4,6 +4,7 @@ How to measure first, and then where time and memory get lost, in the page and i
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
+| [Benchmarking.js](Benchmarking.js) | warm-up, work that the engine removes, order of the candidates, one process per candidate, variance, coarse clock, a good helper, `timerify` | Node.js | — | [Benchmarking.md](Benchmarking.md) |
 | [Complexity.js](Complexity.js) | growth with 4 times the data, hidden loops, `Set` and `Map` as an index, spread in `reduce`, `shift`, binary search | Node.js | — | [Complexity.md](Complexity.md) |
 | [HttpCaching.js](HttpCaching.js) | `Cache-Control` per kind of response, hashed file names, `ETag` and 304, `Vary`, `no-cache` against `no-store` | Node.js | `immutable` | [HttpCaching.md](HttpCaching.md) |
 | [LayoutThrashing.js](LayoutThrashing.js) | forced layout, reading before writing, a queue per picture, `transform`, `contain` | Browser | — | [LayoutThrashing.md](LayoutThrashing.md) |
