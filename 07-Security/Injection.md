@@ -97,4 +97,5 @@ Look for this problem in every place where a string with outside data goes to:
 ## Related files
 
 - [XSS.md](XSS.md): the same problem in HTML
-- Planned: ChildProcess (all ways to start a program), Sqlite (transactions, types), RuntimeValidation
+- [ChildProcess.js](../06-Node/ChildProcess.js): all ways to start a program
+- Planned: Sqlite (transactions, types), RuntimeValidation

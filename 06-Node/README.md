@@ -5,6 +5,7 @@ What a program on the server or in the terminal needs from Node.js: the process,
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
 | [AsyncContext.js](AsyncContext.js) | `AsyncLocalStorage`: a request ID without passing it on, the context in listeners and queues, `bind` and `snapshot`, `AsyncResource`, `enterWith` against `run` | Node.js | `enterWith` experimental; `Promise.try`, ES2025 | [AsyncContext.md](AsyncContext.md) |
+| [ChildProcess.js](ChildProcess.js) | `execFile`, `exec` and the shell, `spawn` with streams, exit code and signal, output nobody reads, `env`, a time limit, `AbortSignal`, `fork` with messages, `spawnSync` | Node.js | — | — |
 | [EventEmitter.js](EventEmitter.js) | order of listeners, `error` without a listener, async listeners and `captureRejections`, `once` as a promise, the warning about too many listeners, `EventTarget` | Node.js | — | — |
 | [FileSystem.js](FileSystem.js) | error codes, `wx` instead of checking first, lost changes, replacing a file safely, file handles, lines, `glob`, file URLs and paths | Node.js | — | [FileSystem.md](FileSystem.md) |
 | [HttpServer.js](HttpServer.js) | routes, one place for errors, a body with a size limit, the timeouts, errors after the headers, slow clients and clients that leave, stopping without lost requests | Node.js | `URL.parse`, `ReadableStream.from`, `duplex` | [HttpServer.md](HttpServer.md) |

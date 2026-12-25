@@ -121,4 +121,5 @@ exits with 128 plus the number of the signal. So test a shutdown on the system w
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): the end of a process at its memory limit
 - [Injection.md](../07-Security/Injection.md): input that starts another program
 - [HttpServer.md](HttpServer.md): closing connections
-- Planned: ChildProcess, CommandLine (`--env-file`, arguments), Diagnostics
+- [ChildProcess.js](ChildProcess.js): the other side, a process that starts and ends another one
+- Planned: CommandLine (`--env-file`, arguments), Diagnostics
