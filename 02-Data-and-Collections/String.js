@@ -23,7 +23,7 @@ sText.indexOf("Doe"); // => 5
 sText.lastIndexOf("Doe"); // => 25
 
 // Locale Compare: Order of a Language => Negative, 0 or Positive
-// NOTE: Only the sign is guaranteed, not -1 or 1. Operators such as < compare character codes. See Sorting (planned).
+// NOTE: Only the sign is guaranteed, not -1 or 1. Operators such as < compare character codes. See ./Sorting.js.
 "abc".localeCompare("abd") < 0;	// => true
 "a".localeCompare("B") < 0;		// => true
 "a" < "B";						// => false

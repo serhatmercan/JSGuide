@@ -111,7 +111,7 @@ const aNames = ["John", "Anna", "Oliver"];
 aNames.sort(); // => ["Anna", "John", "Oliver"]
 
 // Array: Sort - Alphabetically - Descending
-// NOTE: reverse() does not sort, it only turns the order around, so sort first. See Sorting (planned).
+// NOTE: reverse() does not sort, it only turns the order around, so sort first. See ./Sorting.js.
 aNames.sort().reverse();   // => ["Oliver", "John", "Anna"]
 ["b", "a", "c"].reverse(); // => ["c", "a", "b"]
 
