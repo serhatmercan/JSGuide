@@ -1,6 +1,6 @@
 // Date
 // NOTE: YYYY-MM-DD is read as UTC, w/ a time but w/out a zone the text is read as local time.
-let oBirthDay = new Date("2001-01-15"); 		// => e.g. Mon Jan 15 2001 02:00:00 GMT+0200 (GMT+03:00)
+let oBirthDay = new Date("2001-01-15"); 		// => e.g. Mon Jan 15 2001 02:00:00 GMT+0200
 oBirthDay.toISOString();						// => 2001-01-15T00:00:00.000Z
 
 oBirthDay = new Date(2001, 0, 15);				//  Year, Month - 1, Day, Hour
