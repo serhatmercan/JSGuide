@@ -46,6 +46,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `HigherOrderFunctions.js`: `pipe`, currying, once, memoization with key and limit, promises in a cache, debounce and throttle with a clock; chapter `HigherOrderFunctions.md`
 - `Iterators.js`: iterable and iterator protocol, `return()`, iterator helpers, `Iterator.from`, lazy and early end, single use, cost [ES2025]
 - `Generators.js`: `yield`, `yield*`, values in both directions, `return()` and `throw()`, `finally`, endless sequences; the chapter also explains `Iterators.js`; chapter `Generators.md`
+- `ProxyReflect.js`: traps, the receiver, validation, observing changes, invariants, private members and `Map` behind a proxy, cost; chapter `ProxyReflect.md`
 
 ### 04-Async-and-Concurrency
 

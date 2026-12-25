@@ -15,6 +15,7 @@ Functions, classes, and small object-oriented and metaprogramming examples.
 | [HigherOrderFunctions.js](HigherOrderFunctions.js) | `pipe`, currying, once, memoization with key and limit, promises in a cache, debounce and throttle with a clock | Node.js | — | [HigherOrderFunctions.md](HigherOrderFunctions.md) |
 | [Iterators.js](Iterators.js) | iterable and iterator protocol, `return()`, iterator helpers, `Iterator.from`, lazy and early end, single use, cost | Node.js | ES2025 | — |
 | [Generators.js](Generators.js) | `yield`, `yield*`, values in both directions, `return()` and `throw()`, `finally`, endless sequences; the chapter also explains `Iterators.js` | Node.js | — | [Generators.md](Generators.md) |
+| [ProxyReflect.js](ProxyReflect.js) | traps, the receiver, validation, observing changes, invariants, private members and `Map` behind a proxy, cost | Node.js | — | [ProxyReflect.md](ProxyReflect.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
