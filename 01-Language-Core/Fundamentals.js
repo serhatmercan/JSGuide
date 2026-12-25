@@ -3,16 +3,19 @@
 // =====================
 // Scope
 // =====================
-const sGlobalName = "John"; // Global scope - accessible everywhere in this file
+// NOTE: Only a classic script of a page has global scope at its top. There, other scripts see the name too.
+const sFileName = "John"; // Module scope - accessible everywhere in this file, not in other files
 
 function showScope() {
     const sLocalName = "Doe"; // Function scope - only accessible inside showScope
-    console.log(sGlobalName, sLocalName);
+    console.log(sFileName, sLocalName);
 }
+
+showScope(); // => John Doe
 
 if (true) {
     let sBlockName = "Block"; // Block scope - only accessible inside this { } block
-    console.log(sBlockName);
+    console.log(sBlockName); // => Block
 }
 
 // =====================
@@ -43,14 +46,16 @@ function createCounter() {
     };
 }
 
-const fnCounter = createCounter();
-fnCounter(); // => 1
-fnCounter(); // => 2
+const count = createCounter();
+count(); // => 1
+count(); // => 2
 
 // =====================
 // this
 // =====================
 // More: ./ThisBinding.js in 03-Functions-and-Patterns
+// NOTE: This file is CommonJS, so the outer `this` is module.exports, an object w/out Name. In a module the
+// outer `this` is undefined, and sayHelloArrow() ends in a TypeError.
 const oPerson = {
     Name: "John",
     sayHello() {
@@ -98,28 +103,36 @@ const oOriginal = { ID: 1, Address: { City: "İstanbul" } };
 
 const oShallowCopy = { ...oOriginal };
 oShallowCopy.Address.City = "Ankara"; // Also changes oOriginal.Address.City - nested objects are shared
+oOriginal.Address.City;               // => Ankara
 
 const oDeepCopy = JSON.parse(JSON.stringify(oOriginal)); // Deep copy - safe for JSON-serializable data only
+oDeepCopy.Address.City = "Izmir";
+oOriginal.Address.City; // => Ankara (not changed)
 
 // =====================
 // Event Loop (Microtasks vs Macrotasks)
 // =====================
 // More: ./EventLoop.js in 04-Async-and-Concurrency
-console.log("1: Synchronous");
+// NOTE: Microtasks (Promises) always run before the next macrotask (setTimeout).
+const aOrder = [];
 
-setTimeout(() => console.log("4: Macrotask (setTimeout)"), 0);
+aOrder.push("1: Synchronous");
 
-Promise.resolve().then(() => console.log("3: Microtask (Promise)"));
+setTimeout(() => {
+    aOrder.push("4: Macrotask");
+    console.log(aOrder.join(", ")); // => 1: Synchronous, 2: Synchronous, 3: Microtask, 4: Macrotask
+}, 0);
 
-console.log("2: Synchronous");
+Promise.resolve().then(() => aOrder.push("3: Microtask"));
 
-// Output order => 1, 2, 3, 4 : microtasks (Promises) always run before the next macrotask (setTimeout)
+aOrder.push("2: Synchronous");
 
 // =====================
 // WeakMap & WeakSet
 // =====================
 // More: ./WeakReferences.js in 08-Performance-and-Memory
-// Keys must be objects, and are garbage-collected when no other reference to the key exists
+// Keys are objects or symbols (ES2023, but not from Symbol.for()), and an entry can be garbage-collected when no
+// other reference to its key exists
 const oWeakMap = new WeakMap();
 const oKeyObject = {};
 
