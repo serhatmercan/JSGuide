@@ -74,22 +74,32 @@ the answer would not be the real value.
 - **A key treated as text.** It can be a symbol, and a template literal then throws. Use `String(xKey)`.
 - **A default for every unknown key.** `await oProxy` and `Promise.resolve()` ask for `then`, `JSON.stringify()` asks
   for `toJSON`. If the trap answers with a function, the program waits forever or writes nonsense.
-- **`console.log()` or `oReceiver[sKey]` in the trap.** Reading from the proxy calls the trap again, without end.
+- **`oReceiver[sKey]` or `${oReceiver}` in the `get` trap.** Both read from the proxy and call the trap again, until a
+  `RangeError` stops it. `JSON.stringify(oReceiver)` does the same. `console.log(oReceiver)` does not: Node.js 24 and 26
+  show the target without calling the trap (tested).
 - **`structuredClone()` and `postMessage()`.** They refuse a proxy. Keep the target for this.
 - **A proxy in a hot loop.** See the numbers below.
 
 ## Performance
 
-20,000 operations on one property, median of 50 rounds after 30 rounds of warm-up, each case in its own process, three
+20,000 operations on 1,000 objects in turn. The values change in each round and are added up afterwards, so that the
+engine cannot leave the work out. Median of 50 rounds after 30 rounds of warm-up, each case in its own process, four
 starts on one computer:
 
 | Nanoseconds per operation, Windows 11 | Node.js 24.24 | Node.js 26.15 |
 |---|---:|---:|
-| read, plain object | 1 to 2 | 1 to 2 |
-| read, proxy without traps | 12 to 14 | 12 to 20 |
-| read, `get` trap with `Reflect.get()` | 27 to 31 | 28 to 32 |
-| write, plain object | 0.7 to 0.8 | 0.4 |
-| write, `set` trap with `Reflect.set()` | 210 to 253 | 186 to 196 |
+| read, plain object | 2 | 2 to 3 |
+| read, proxy without traps | 14 to 16 | 13 to 14 |
+| read, `get` trap with `Reflect.get()` | 30 to 33 | 30 to 32 |
+| write, plain object | 2 to 4 | 2 to 3 |
+| write, proxy without traps | 205 to 252 | 195 to 208 |
+| write, `set` trap, `Reflect.set()` with the receiver | 224 to 284 | 208 to 217 |
+| write, `set` trap, `Reflect.set()` without the receiver | 66 to 99 | 62 to 71 |
+
+A write is so slow because the receiver is the proxy itself. The language then asks the proxy for the attributes of the
+property and defines the value through it, so one write passes the proxy three times. Traps for
+`getOwnPropertyDescriptor` and `defineProperty` show both extra steps. Without the receiver they are gone, but then a
+child object writes into its parent. Correct is better than fast here *(team advice)*.
 
 For a form with 50 fields this is nothing. For a table with a million cells it is.
 
@@ -99,7 +109,7 @@ For a form with 50 fields this is nothing. For a table with a million cells it i
 
 ## Sources
 
-- ECMAScript: [proxy internal methods](https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots) (introduction, `[[Get]]`, `[[Set]]`, `[[Delete]]`, `[[OwnPropertyKeys]]`), [`Reflect.get`](https://tc39.es/ecma262/#sec-reflect.get), [`Reflect.set`](https://tc39.es/ecma262/#sec-reflect.set), [`Proxy.revocable`](https://tc39.es/ecma262/#sec-proxy.revocable)
+- ECMAScript: [proxy internal methods](https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots) (introduction, `[[Get]]`, `[[Set]]`, `[[Delete]]`, `[[OwnPropertyKeys]]`), [OrdinarySetWithOwnDescriptor](https://tc39.es/ecma262/#sec-ordinarysetwithowndescriptor), [`Reflect.get`](https://tc39.es/ecma262/#sec-reflect.get), [`Reflect.set`](https://tc39.es/ecma262/#sec-reflect.set), [`Proxy.revocable`](https://tc39.es/ecma262/#sec-proxy.revocable)
 - MDN: [`Proxy`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy), [`Reflect`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Reflect), [`Reflect.get()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Reflect/get), [Meta programming](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Meta_programming)
 - V8: [Optimizing ES2015 proxies in V8](https://v8.dev/blog/optimizing-proxies)
 

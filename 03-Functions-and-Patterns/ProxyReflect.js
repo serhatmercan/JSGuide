@@ -104,6 +104,7 @@ Reflect.set(oSilent, "A", 1);                                      // => false
 
 // Observe: Report Each Change, Also in Nested Objects
 // NOTE: The WeakMap gives the same proxy for the same object, otherwise oState.User === oState.User is false.
+// NOTE: delete and Object.defineProperty() are not reported. That needs the traps deleteProperty and defineProperty.
 function observe(oRoot, notify) {
     const oProxies = new WeakMap();
     const wrap = (oObject, sPath) => {
@@ -111,7 +112,8 @@ function observe(oRoot, notify) {
             oProxies.set(oObject, new Proxy(oObject, {
                 get(oTarget, xKey, oReceiver) {
                     const xValue = Reflect.get(oTarget, xKey, oReceiver);
-                    const bNested = Array.isArray(xValue) || Object.getPrototypeOf(Object(xValue)) === Object.prototype;
+                    const bNested = xValue !== null && typeof xValue === "object"
+                        && (Array.isArray(xValue) || Object.getPrototypeOf(xValue) === Object.prototype);
                     return bNested && Object.hasOwn(oTarget, xKey) ? wrap(xValue, `${sPath}${String(xKey)}.`) : xValue;
                 },
                 set(oTarget, xKey, xValue, oReceiver) {
@@ -137,12 +139,14 @@ oState.Count = 1;             // no change, no report
 oState.User.Name = "Anna";
 aChanges;                     // => ["Count: 0 -> 1", "User.Name: John -> Anna"]
 oState.User === oState.User;  // => true
+oState.User = null;
+oState.User;                  // => null (no object, so no proxy)
 
 // Trap: The Proxy Is Another Object, and Changes on the Original Are Not Seen
 oState === oRaw;               // => false
 new Set([oRaw]).has(oState);   // => false
 oRaw.Count = 99;
-aChanges.length;               // => 2
+aChanges.length;               // => 3 (Count, User.Name and User, but not 99)
 
 // Invariants: A Proxy Cannot Lie about Fixed Properties
 // NOTE: See PropertyDescriptors (planned, 02) for the attributes behind freeze.
