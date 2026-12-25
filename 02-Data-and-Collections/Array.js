@@ -20,7 +20,8 @@ aData.slice(0, 2); // => ["FB", "Anna"]
 // Array: Convert To String
 aData.toString(); // => FB,Anna,Oliver,John,Doe
 
-// Array: Copy Array w/out Reference
+// Array: Shallow Copy
+// NOTE: The array is new, but objects inside it are shared, see Cloning (planned).
 const aCopyData = [...aData]; // => ["FB", "Anna", "Oliver", "John", "Doe"]
 
 // Array: Every
@@ -67,7 +68,10 @@ aNumbers.map((iNumber) => iNumber * 2); // => [2, 10, 198, 6, 8, 14]
 aData.map((oItem, iIndex) => iIndex + 1 + ". " + oItem); // => ["1. FB", "2. Anna", "3. Oliver", "4. John", "5. Doe"]
 
 // Array: Max Value
+// NOTE: The spread passes each value as an argument, so a very long array (tested w/ 1,000,000) ends in a RangeError.
+// Use reduce() or a loop there.
 Math.max(...aNumbers); // => 99
+Math.max(...[]);       // => -Infinity (an empty array has no max value)
 
 // Array: Min Value
 Math.min(...aNumbers); // => 1
@@ -102,10 +106,14 @@ aNumbers.some(iNumber => iNumber > 0);   // => true
 aNumbers.some(iNumber => iNumber > 100); // => false
 
 // Array: Sort - Alphabetically - Ascending
-aData.sort();
+const aNames = ["John", "Anna", "Oliver"];
+
+aNames.sort(); // => ["Anna", "John", "Oliver"]
 
 // Array: Sort - Alphabetically - Descending
-aData.reverse();
+// NOTE: reverse() does not sort, it only turns the order around, so sort first. See Sorting (planned).
+aNames.sort().reverse();   // => ["Oliver", "John", "Anna"]
+["b", "a", "c"].reverse(); // => ["c", "a", "b"]
 
 // Array: Sort - Numerically - Ascending
 aNumbers.sort((a, b) => a - b); // => [1, 3, 4, 5, 7, 99]
@@ -114,14 +122,16 @@ aNumbers.sort((a, b) => a - b); // => [1, 3, 4, 5, 7, 99]
 aNumbers.sort((a, b) => b - a); // => [99, 7, 5, 4, 3, 1]
 
 // Array: Split & Map & Upper Case & Slice & Join
-const convertCamelize = (aData) => {
-  return aData
+// NOTE: charAt(0) gives "" for an empty word, sWord[0] gives undefined, and toUpperCase() then fails.
+const convertCamelize = (sText) => {
+  return sText
     .split("-")
-    .map((sWord, iIndex) => iIndex == 0 ? sWord : sWord[0].toUpperCase() + sWord.slice(1))
+    .map((sWord, iIndex) => iIndex == 0 ? sWord : sWord.charAt(0).toUpperCase() + sWord.slice(1))
     .join("");
 };
 
 convertCamelize("list-style-image"); // => "listStyleImage"
+convertCamelize("list--style");      // => "listStyle" (w/ sWord[0] a TypeError)
 
 // Array: Assignment - Sort w/ For Loop
 const aSortData = [3, 8, 1, 4, 9, 0];
@@ -133,3 +143,5 @@ for (let i = 0; i < aSortData.length; i++) {
     }
   }
 }
+
+aSortData; // => [0, 1, 3, 4, 8, 9]
