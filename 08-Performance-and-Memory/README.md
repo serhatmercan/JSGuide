@@ -6,6 +6,7 @@ How to measure first, and then where time and memory get lost, in the page and i
 |---|---|---|---|---|
 | [Benchmarking.js](Benchmarking.js) | warm-up, work that the engine removes, order of the candidates, one process per candidate, variance, coarse clock, a good helper, `timerify` | Node.js | — | [Benchmarking.md](Benchmarking.md) |
 | [Complexity.js](Complexity.js) | growth with 4 times the data, hidden loops, `Set` and `Map` as an index, spread in `reduce`, `shift`, binary search | Node.js | — | [Complexity.md](Complexity.md) |
+| [EngineBasics.md](EngineBasics.md) | hidden classes, `delete` and dictionary mode, kinds of arrays, many shapes at one place, optimizing and falling back | — | V8 details, Node.js 24 and 26 | — |
 | [HttpCaching.js](HttpCaching.js) | `Cache-Control` per kind of response, hashed file names, `ETag` and 304, `Vary`, `no-cache` against `no-store` | Node.js | `immutable` | [HttpCaching.md](HttpCaching.md) |
 | [LayoutThrashing.js](LayoutThrashing.js) | forced layout, reading before writing, a queue per picture, `transform`, `contain` | Browser | — | [LayoutThrashing.md](LayoutThrashing.md) |
 | [LongLists.js](LongLists.js) | rows in portions, `content-visibility` on groups, virtual rows, and what they break: search, focus, screen readers | Browser | `content-visibility` | [LongLists.md](LongLists.md) |

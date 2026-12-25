@@ -136,4 +136,4 @@ In the median, both profiles cost less than 10 percent here. The snapshot stoppe
 - [EventLoop.md](../04-Async-and-Concurrency/EventLoop.md): what a long function blocks
 - [LongTasks.md](LongTasks.md): what to do with a task that is too long
 - [Benchmarking.md](Benchmarking.md): two ways compared under fair conditions
-- Planned: EngineBasics
+- [EngineBasics.md](EngineBasics.md): what V8 watches while code runs, and why it gets slower or faster
