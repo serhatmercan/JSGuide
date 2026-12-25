@@ -12,6 +12,7 @@ aData.map(oData => ({
 
 // Array Object: Check Duplicate Objects In Array w/ Two Fields
 // NOTE: Do not join the fields w/ "-": "a-b" + "c" and "a" + "b-c" would give the same key.
+// In JSON, undefined, NaN and null inside an array are all null, so they count as the same value here.
 const checkDuplicate = (aData) => {
   const xData = new Set();
   return aData.some(({ FieldI, FieldII }) => {
