@@ -8,6 +8,7 @@ Typical attacks on web pages and Node.js servers, and the defence for each. The 
 | [CORS.js](CORS.js) | origins, allowlist, preflight, credentials, wrong fixes, `Vary: Origin`, limits of CORS | Node.js | — | [CORS.md](CORS.md) |
 | [CSRF.js](CSRF.js) | Fetch Metadata and origin check, signed token, JSON only, session cookie attributes | Node.js | — | [CSRF.md](CSRF.md) |
 | [Injection.js](Injection.js) | shell commands, program options, file paths, SQL placeholders, query objects, `eval`, `node:vm` | Node.js | `node:sqlite`, Node.js 24.9 | [Injection.md](Injection.md) |
+| [NodePermissions.js](NodePermissions.js) | `--permission` and allowed paths, `process.permission`, audit mode, dropping a permission, links, workers and other limits | Node.js | audit mode and `drop`, Node.js 24.20; `drop` experimental | [NodePermissions.md](NodePermissions.md) |
 | [Passwords.js](Passwords.js) | `scrypt`, `argon2`, stored parameters, new hash at the login, constant-time comparison, reset tokens | Node.js | `crypto.argon2`, Node.js 24.7; top-level await | [Passwords.md](Passwords.md) |
 | [PrototypePollution.js](PrototypePollution.js) | `__proto__` and `constructor` in merges and paths, safe lookups, `--disable-proto`, freezing | Node.js | — | [PrototypePollution.md](PrototypePollution.md) |
 | [RegExpDoS.js](RegExpDoS.js) | catastrophic backtracking, measuring growth, safe patterns, length limit, worker with a time limit | Node.js | ES2025 | [RegExpDoS.md](RegExpDoS.md) |

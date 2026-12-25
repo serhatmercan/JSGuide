@@ -48,7 +48,7 @@ Look for this problem in every place where a string with outside data goes to:
   the database. Then there is no path to check.
 - **Query builder or ORM *(third-party)*:** it binds values for you. Its functions for raw SQL have the same problem
   as before.
-- **A second layer:** a database user with few rights and the `--permission` option of Node.js limit the damage. They
+- **A second layer:** a database user with few rights and [`--permission`](NodePermissions.md) limit the damage. They
   do not remove the mistake.
 
 ## Common mistakes
