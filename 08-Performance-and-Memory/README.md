@@ -11,6 +11,7 @@ How to measure first, and then where time and memory get lost, in the page and i
 | [Measuring.js](Measuring.js) | `performance.now`, async work, percentiles, cold run, marks and measures, `PerformanceObserver` | Node.js, browser | — | [Measuring.md](Measuring.md) |
 | [MemoryLeaks.js](MemoryLeaks.js) | what keeps an object alive: closures, listeners, timers, caches; LRU cache, buffers, heap limit | Node.js | listeners with a signal, Node.js 24.22 | [MemoryLeaks.md](MemoryLeaks.md) |
 | [Profiling.md](Profiling.md) | which tool for which question: CPU profile, heap snapshots, garbage collection trace, DevTools | — | — | — |
+| [ResourceLoading.js](ResourceLoading.js) | order of scripts, `import()` on demand and on intent, `preload`, `fetchPriority`, lazy pictures, speculation rules | Browser | `fetchPriority`; speculation rules and `prefetch`, limited | [ResourceLoading.md](ResourceLoading.md) |
 | [WeakReferences.js](WeakReferences.js) | `WeakMap` for extra data, `WeakSet`, `WeakRef` cache, `FinalizationRegistry`, clean-up that must happen | Node.js | ES2021 | [WeakReferences.md](WeakReferences.md) |
 | [WebVitals.md](WebVitals.md) | LCP, INP and CLS, the 75th percentile, field and lab data, which change helps which value | — | — | — |
 

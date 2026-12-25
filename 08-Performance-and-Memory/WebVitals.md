@@ -135,4 +135,5 @@ The targets are Google's decision, not a web standard, and may change; INP repla
 - [LayoutThrashing.md](LayoutThrashing.md): layouts that your own code forces
 - [Measuring.js](Measuring.js): percentiles, observers and `supportedEntryTypes`
 - [HttpCaching.md](HttpCaching.md): fewer and smaller requests, also for LCP
-- Planned: ResourceLoading (preload, priorities), PageLifecycle (`sendBeacon`, back/forward cache)
+- [ResourceLoading.md](ResourceLoading.md): preload, priorities and lazy loading, with the order of the requests
+- Planned: PageLifecycle (`sendBeacon`, back/forward cache)
