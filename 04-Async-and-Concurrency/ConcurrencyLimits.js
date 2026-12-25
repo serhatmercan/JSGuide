@@ -33,13 +33,29 @@ async function runInBatches(aItems, iSize, work) {
     return aResults;
 }
 
-const logTask = async ({ Name: sName, Delay: iDelay }) => {
-    console.log(`start ${sName}`);
-    await wait(iDelay);
-    console.log(`end ${sName}`);
-};
-const aTasks = [{ Name: "A", Delay: 60 }, { Name: "B", Delay: 5 }, { Name: "C", Delay: 5 }];
-const showBatches = () => { runInBatches(aTasks, 2, logTask); };
+// NOTE: These tasks end when the example calls finish(), not after a time. So the order is always the same.
+function createTasks() {
+    const oOpen = {};
+    return {
+        work: async (sName) => {
+            console.log(`start ${sName}`);
+            await new Promise(resolve => { oOpen[sName] = resolve; });
+            console.log(`end ${sName}`);
+        },
+        finish: async (sName) => {
+            oOpen[sName]();
+            await wait(0);  // lets the next task start first
+        }
+    };
+}
+
+async function showBatches() {
+    const { work, finish } = createTasks();
+    runInBatches(["A", "B", "C"], 2, work);
+    await finish("B");
+    await finish("A");  // A is the slow one: C can start only now
+    await finish("C");
+}
 showBatches();  // => start A, start B, end B, end A, start C, end C
 
 // Pool: Workers Take the Next Item From One Shared Iterator
@@ -54,7 +70,14 @@ async function runInPool(aItems, iLimit, work) {
     await Promise.all(Array.from({ length: Math.min(iLimit, aItems.length) }, runWorker));
     return aResults;
 }
-const showPool = () => { runInPool(aTasks, 2, logTask); };
+
+async function showPool() {
+    const { work, finish } = createTasks();
+    runInPool(["A", "B", "C"], 2, work);
+    await finish("B");
+    await finish("C");  // C has started already, A is still running
+    await finish("A");
+}
 showPool();  // => start A, start B, end B, start C, end C, end A
 
 // Pool: The Limit Holds, Results Keep the Order of the Input
