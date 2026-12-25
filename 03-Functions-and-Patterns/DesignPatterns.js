@@ -129,6 +129,9 @@ const oSteps = {
     cancelled: {}
 };
 function getNextState(sState, sStep) {
+    if (!Object.hasOwn(oSteps, sState)) {
+        throw new RangeError(`Unknown state ${sState}`);
+    }
     const oAllowed = oSteps[sState];
     if (!Object.hasOwn(oAllowed, sStep)) {
         throw new Error(`${sStep} is not allowed in ${sState}`);
@@ -138,6 +141,7 @@ function getNextState(sState, sStep) {
 getNextState("draft", "submit");               // => sent
 ["submit", "pay"].reduce(getNextState, "draft");  // => paid
 getError(() => getNextState("paid", "cancel"));  // => Error: cancel is not allowed in paid
+getError(() => getNextState("constructor", "name"));  // => RangeError: Unknown state constructor
 
 // Trap: Several Flags Allow States That Do Not Exist
 const oFlags = { Loading: true, Failed: true };  // both at once?

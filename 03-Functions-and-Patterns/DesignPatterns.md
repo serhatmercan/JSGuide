@@ -5,10 +5,11 @@ Examples: [DesignPatterns.js](DesignPatterns.js)
 ## What it is
 
 A design pattern is a known answer to a problem that comes back. Its name is worth more than its code: "this is an
-observer" explains a design in one sentence. Many classic patterns come from languages in which a function could not be
-passed around. In JavaScript it can, so several of them shrink to a function.
+observer" explains a design in one sentence. Many classic patterns also work around limits of a language. In 1996 Peter
+Norvig compared 23 of them: in Lisp and Dylan, 16 became simpler or disappeared, at least for some uses. For strategy
+and command the reason was that functions are values there. In JavaScript they are values too.
 
-Except for the links under Sources, this chapter is *team advice*.
+Except for this comparison and the statements about Node.js, this chapter is *team advice*.
 
 ## When to use it
 
@@ -75,7 +76,8 @@ second real case. Changing a function into a class later is a small step.
   [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md). Return a function that removes the listener.
 - **Events for something that needs an answer.** If the sender waits for the result, call the function.
 - **An error in a listener.** In your own loop and in `EventEmitter`, the listeners after it do not run. `EventTarget`
-  calls them all the same.
+  in Node.js still calls them. The error then becomes an uncaught exception on `process.nextTick()`, which ends the
+  process by default.
 - **State in flags.** `Loading`, `Failed` and `Done` at the same time. Use one field.
 - **Injection of everything.** Pure functions such as a tax calculation need no injection. Inject what is slow, random,
   or outside: time, network, files.
@@ -91,7 +93,8 @@ second real case. Changing a function into a class later is a small step.
 
 ## Sources
 
-- Node.js: [Events](https://nodejs.org/docs/latest-v24.x/api/events.html) (arguments and `this`, asynchronous or synchronous, once)
+- Node.js: [Events](https://nodejs.org/docs/latest-v24.x/api/events.html) (arguments and `this`, asynchronous or synchronous, once), [`EventTarget` error handling](https://nodejs.org/docs/latest-v24.x/api/events.html#eventtarget-error-handling)
+- Peter Norvig: [Design Patterns in Dynamic Languages](https://norvig.com/design-patterns/) (slides, 1996)
 - MDN: [Closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures), [Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
 
 ## Related files
