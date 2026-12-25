@@ -1,4 +1,4 @@
-# EngineBasics
+# Engine Basics
 
 ## What it is
 
@@ -90,8 +90,9 @@ A single deoptimization is normal. It is a problem only if it repeats in hot cod
   place.
 - **`delete` to clean up** objects in a hot path. Set the field to `undefined` or copy the rest. In code that runs
   rarely, `delete` is fine.
-- **`null` as a start value for a number.** It works, but V8 can no longer keep the field as a number. Use a number if
-  one makes sense.
+- **`null` or `undefined` as a start value for a number.** In the test, V8 then stored the field as "any value". The
+  same field started with a number was stored as a small whole number, and as a double after `0.5`. The program gives
+  the same results in both cases.
 - **Loops that read behind the end** (`i <= aList.length`). V8 must then search the prototype chain, and the extra
   `undefined` usually makes the result wrong too.
 - **Fear of holes.** The V8 team itself calls the difference too small to notice in most real code. The table below
@@ -121,7 +122,8 @@ millions of values, not in a click handler.
 
 ## Version
 
-- Tested in Node.js 24.0, 24.24 and 26.15 (V8 13.6 and 14.6) in a second process with `--allow-natives-syntax`.
+- Tested in Node.js 24.0, 24.24 and 26.15 (V8 13.6 and 14.6) in a second process with `--allow-natives-syntax`; the
+  start values of fields with `--trace-generalization` in 24.24 and 26.15.
 - A difference between them: `undefined` in an array of numbers makes it "any value" in Node.js 24, but keeps it double
   and holey in 26.
 - The V8 articles give small whole numbers 31 bits. In Node.js on 64-bit Windows, `2 ** 30` was still stored as one, `2
