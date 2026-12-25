@@ -33,6 +33,7 @@ function hoistedFunction() {
 // =====================
 // Closures
 // =====================
+// More: ./HigherOrderFunctions.js in 03-Functions-and-Patterns
 function createCounter() {
     let iCount = 0; // Captured by the returned function below
 

@@ -12,6 +12,7 @@ Functions, classes, and small object-oriented and metaprogramming examples.
 | [ThisBinding.js](ThisBinding.js) | the four rules, their order, lost `this`, `bind`, arrow functions as class fields, listeners, top level | Node.js | — | [ThisBinding.md](ThisBinding.md) |
 | [Prototypes.js](Prototypes.js) | lookup, shadowing, `Object.create`, what `class` adds, `super`, limits of `instanceof`, cost of `setPrototypeOf` | Node.js | — | [Prototypes.md](Prototypes.md) |
 | [ClassFeatures.js](ClassFeatures.js) | private members, brand check, static blocks, order of construction, `extends` for errors and arrays, mixins, composition | Node.js | ES2022 | [ClassFeatures.md](ClassFeatures.md) |
+| [HigherOrderFunctions.js](HigherOrderFunctions.js) | `pipe`, currying, once, memoization with key and limit, promises in a cache, debounce and throttle with a clock | Node.js | — | [HigherOrderFunctions.md](HigherOrderFunctions.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
