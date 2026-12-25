@@ -2,21 +2,21 @@
 
 // Library Land
 // Create a Symbol
-const UID = Symbol('uid');
+const UID = Symbol("uid");
 
 const oUser = {
-    [UID]: 'PI',
-    Name: 'John',
+    [UID]: "PI",
+    Name: "John",
     Age: 30
 };
 
 // Change the Symbol Value
-oUser[UID] = 'PII';
+oUser[UID] = "PII";
 oUser[UID]; // => PII
-Object.keys(oUser).join(', '); // => Name, Age (a symbol is not listed)
+Object.keys(oUser).join(", "); // => Name, Age (a symbol is not listed)
 
 // Show Symbol
-console.log(oUser); // => { Name: 'John', Age: 30, Symbol(uid): 'PII' }
+console.log(oUser); // => { Name: "John", Age: 30, Symbol(uid): "PII" }
 
 // Unique: The Same Description Does Not Make the Same Symbol
 Symbol("id") === Symbol("id");  // => false
@@ -90,7 +90,9 @@ const oRange = { *[Symbol.iterator]() { yield 1; yield 2; } };
 
 // Symbol.asyncIterator: for await, see ./AsyncIteration.js in 04
 const oPages = { async *[Symbol.asyncIterator]() { yield "page 1"; yield "page 2"; } };
-Array.fromAsync(oPages);  // => ["page 1", "page 2"]
+const oResult = Array.fromAsync(oPages);
+oResult instanceof Promise;                      // => true
+oResult.then((aPages) => console.log(aPages));  // => ["page 1", "page 2"]
 
 // Symbol.toPrimitive: One Method for All Conversions
 const oPrice = {
