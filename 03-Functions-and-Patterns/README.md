@@ -18,6 +18,7 @@ Functions, classes, and small object-oriented and metaprogramming examples.
 | [ProxyReflect.js](ProxyReflect.js) | traps, the receiver, validation, observing changes, invariants, private members and `Map` behind a proxy, cost | Node.js | — | [ProxyReflect.md](ProxyReflect.md) |
 | [DesignPatterns.js](DesignPatterns.js) | factory, strategy, observer, state, dependency injection, command with undo, each with the plain function | Node.js | — | [DesignPatterns.md](DesignPatterns.md) |
 | [Recursion.js](Recursion.js) | base case, depth limit, no tail calls, own stack, trampoline, memoization, trees, cycles, deep copy, cost | Node.js | — | — |
+| [FunctionDesign.js](FunctionDesign.js) | options object, defaults with `undefined` and `null`, required options, return values and errors, pure functions, `length` | Node.js | — | [FunctionDesign.md](FunctionDesign.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.

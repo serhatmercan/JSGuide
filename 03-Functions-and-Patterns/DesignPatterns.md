@@ -103,4 +103,5 @@ second real case. Changing a function into a class later is a small step.
 - [ClassFeatures.md](ClassFeatures.md): composition, inheritance and mixins
 - [EventEmitter.js](../06-Node/EventEmitter.js): the observer of Node.js
 - [ProxyReflect.md](ProxyReflect.md): observing without the help of the object
-- Planned: Mocking in `09` (test doubles for injected helpers), FunctionDesign
+- [FunctionDesign.md](FunctionDesign.md): parameters, results and side effects
+- Planned: Mocking in `09` (test doubles for injected helpers)
