@@ -5,7 +5,7 @@ Arrays, objects, `Map` and `Set`, strings, numbers, dates and regular expression
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
 | [Array.js](Array.js) | add, remove, search, iterate, sort, copy and merge | Node.js | — | — |
-| [ArrayObject.js](ArrayObject.js) | arrays of objects: grouping, duplicates, mapping, sorting | Node.js | — | — |
+| [ArrayObject.js](ArrayObject.js) | arrays of objects: grouping, duplicates, mapping, sorting | Node.js | ES2024 | — |
 | [Object.js](Object.js) | destructuring, spread, optional chaining, `Object` static methods | Node.js | ES2022 | — |
 | [Map.js](Map.js) | `Map` collection | Node.js | — | — |
 | [Set.js](Set.js) | `Set` collection, removing duplicates | Node.js | — | — |

@@ -24,7 +24,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 02-Data-and-Collections
 
 - `Array.js`: add, remove, search, iterate, sort, copy and merge
-- `ArrayObject.js`: arrays of objects: grouping, duplicates, mapping, sorting
+- `ArrayObject.js`: arrays of objects: grouping, duplicates, mapping, sorting [ES2024]
 - `Object.js`: destructuring, spread, optional chaining, `Object` static methods [ES2022]
 - `Map.js`: `Map` collection
 - `Set.js`: `Set` collection, removing duplicates
