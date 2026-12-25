@@ -48,6 +48,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Generators.js`: `yield`, `yield*`, values in both directions, `return()` and `throw()`, `finally`, endless sequences; the chapter also explains `Iterators.js`; chapter `Generators.md`
 - `ProxyReflect.js`: traps, the receiver, validation, observing changes, invariants, private members and `Map` behind a proxy, cost; chapter `ProxyReflect.md`
 - `DesignPatterns.js`: factory, strategy, observer, state, dependency injection, command with undo, each with the plain function; chapter `DesignPatterns.md`
+- `Recursion.js`: base case, depth limit, no tail calls, own stack, trampoline, memoization, trees, cycles, deep copy, cost
 
 ### 04-Async-and-Concurrency
 
