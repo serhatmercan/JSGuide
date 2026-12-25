@@ -109,7 +109,8 @@ oConfig.Options.Debug = true;
 oConfig.Options.Debug;  // => true
 
 // Deep Freeze: Children First, w/ a Way out of Cycles
-// NOTE: Only for your own plain data. An object of a library may need to change itself.
+// NOTE: Only for your own plain data. An object of a library may need to change itself. A typed array w/ elements
+// ends in a TypeError, as w/ Object.freeze itself.
 function freezeDeep(oObject, oSeen = new WeakSet()) {
     if (typeof oObject !== "object" || oObject === null || oSeen.has(oObject)) {
         return oObject;
