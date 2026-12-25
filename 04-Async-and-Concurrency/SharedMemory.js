@@ -1,4 +1,5 @@
 // VERSION-DEPENDENT: Atomics.waitAsync, ES2024, Baseline newly available (2025-11-11)
+
 import { once } from "node:events";
 import { Worker } from "node:worker_threads";
 

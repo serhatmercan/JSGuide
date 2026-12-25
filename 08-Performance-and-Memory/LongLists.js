@@ -1,4 +1,5 @@
 // VERSION-DEPENDENT: content-visibility: auto, Baseline newly available (2025-09-15)
+
 // Page: Styles and 10,000 Orders
 const oStyle = document.createElement("style");
 oStyle.textContent = `

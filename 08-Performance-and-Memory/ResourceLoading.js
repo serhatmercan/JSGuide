@@ -1,4 +1,5 @@
 // VERSION-DEPENDENT: fetchPriority, Baseline newly available (2024-10-29); speculation rules and rel="prefetch", limited availability
+
 // Feature Checks: What Does This Browser Know?
 const oLinkTypes = document.createElement("link").relList;
 oLinkTypes.supports("preload");                      // => true
