@@ -39,7 +39,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Arrow.js`: arrow function syntax and usage
 - `Class.js`: `class`, constructors, getters and setters, static methods, inheritance, `instanceof`
 - `OOP.js`: a small practical example (product list)
-- `Symbols.js`: `Symbol` as a property key, hidden from `Object.keys`
+- `Symbols.js`: symbols as keys, description, registry, why they are not private, JSON and copies, well-known symbols, `WeakMap` keys [ES2023]
 - `ThisBinding.js`: the four rules, their order, lost `this`, `bind`, arrow functions as class fields, listeners, top level; chapter `ThisBinding.md`
 - `Prototypes.js`: lookup, shadowing, `Object.create`, what `class` adds, `super`, limits of `instanceof`, cost of `setPrototypeOf`; chapter `Prototypes.md`
 - `ClassFeatures.js`: private members, brand check, static blocks, order of construction, `extends` for errors and arrays, mixins, composition [ES2022]; chapter `ClassFeatures.md`

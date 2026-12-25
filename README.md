@@ -4,7 +4,7 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **83 example files**, about 11,600 lines of JavaScript, in 10 of 12 planned folders
+- **83 example files**, about 11,700 lines of JavaScript, in 10 of 12 planned folders
   ([Topics Covered](#topics-covered)). **Chapters:** 50.
 - **What runs where:** 66 files run to the end in Node.js, 2 stop there as expected, and 15 need
   a browser ([Running Examples](#running-examples)).
@@ -12,7 +12,7 @@ Personal Notes, Practical Examples & JavaScript Reference
   compares their `// =>` comments with the real results. Files marked `Node.js, browser`,
   `07-Security/XSS.js` and the browser files of `08-Performance-and-Memory` were also run once
   in Chrome 159. The other browser files are syntax-checked, not run as a whole.
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (15.5 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (15.6 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).

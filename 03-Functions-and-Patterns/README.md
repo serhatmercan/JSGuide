@@ -8,7 +8,7 @@ Functions, classes, and small object-oriented and metaprogramming examples.
 | [Arrow.js](Arrow.js) | arrow function syntax and usage | Node.js | — | — |
 | [Class.js](Class.js) | `class`, constructors, getters and setters, static methods, inheritance, `instanceof` | Node.js | — | — |
 | [OOP.js](OOP.js) | a small practical example (product list) | Node.js | — | — |
-| [Symbols.js](Symbols.js) | `Symbol` as a property key, hidden from `Object.keys` | Node.js | — | — |
+| [Symbols.js](Symbols.js) | symbols as keys, description, registry, why they are not private, JSON and copies, well-known symbols, `WeakMap` keys | Node.js | ES2023 | — |
 | [ThisBinding.js](ThisBinding.js) | the four rules, their order, lost `this`, `bind`, arrow functions as class fields, listeners, top level | Node.js | — | [ThisBinding.md](ThisBinding.md) |
 | [Prototypes.js](Prototypes.js) | lookup, shadowing, `Object.create`, what `class` adds, `super`, limits of `instanceof`, cost of `setPrototypeOf` | Node.js | — | [Prototypes.md](Prototypes.md) |
 | [ClassFeatures.js](ClassFeatures.js) | private members, brand check, static blocks, order of construction, `extends` for errors and arrays, mixins, composition | Node.js | ES2022 | [ClassFeatures.md](ClassFeatures.md) |

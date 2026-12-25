@@ -106,4 +106,5 @@ themselves in a second process with `--expose-gc`.
 - [MemoryLeaks.md](MemoryLeaks.md): what holds an object, and a cache with a limit
 - [AsyncErrors.js](../04-Async-and-Concurrency/AsyncErrors.js): `finally` with `await`
 - [Profiling.md](Profiling.md): who holds an object
-- Planned: ResourceManagement (`using`), Symbols
+- [Symbols.js](../03-Functions-and-Patterns/Symbols.js): which symbols can be a key
+- Planned: ResourceManagement (`using`)
