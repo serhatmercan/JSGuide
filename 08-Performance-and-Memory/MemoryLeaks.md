@@ -91,6 +91,9 @@ The row knows its parent, and the parent knows all its children.
 - `performance.measureUserAgentSpecificMemory()` measures the memory of a page. It exists only in browsers based on
   Chromium and needs cross-origin isolation (read 2026-12-24).
 
+> ⚠️ **VERSION-DEPENDENT: listeners with a signal in Node.js.** Before Node.js 24.22 a listener that an abort signal has
+> removed is no longer called, but it stays in memory. The example file needs 24.22 for this line.
+
 > ⚠️ **VERSION-DEPENDENT: `using`.** ES2027, Baseline newly available since 2026-12-14, in Node.js 24 and 26. It calls the
 > clean-up of an object at the end of the block, so nobody can forget it. See ResourceManagement (planned).
 
