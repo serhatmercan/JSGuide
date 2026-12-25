@@ -74,6 +74,7 @@ decodeChunks(aChunks);  // => für
 
 // Trap: subarray and slice Share Memory
 // NOTE: slice() of a Buffer is deprecated, because slice() of every other typed array makes a copy.
+//       See ../02-Data-and-Collections/TypedArrays.js.
 const oOriginal = Buffer.from("Anna");
 oOriginal.subarray(0, 1)[0] = 0x45;  // the letter E
 
