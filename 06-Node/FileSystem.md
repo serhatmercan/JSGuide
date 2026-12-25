@@ -143,4 +143,4 @@ Windows the writer needs patience.
 - [Injection.md](../07-Security/Injection.md): paths with input from outside
 - [NodeStreams.md](NodeStreams.md): large files in portions
 - [Sqlite.js](Sqlite.js): transactions, when several changes must happen together
-- Planned: CommandLine
+- [CommandLine.js](CommandLine.js): data from stdin instead of a file

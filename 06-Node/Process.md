@@ -122,4 +122,5 @@ exits with 128 plus the number of the signal. So test a shutdown on the system w
 - [Injection.md](../07-Security/Injection.md): input that starts another program
 - [HttpServer.md](HttpServer.md): closing connections
 - [ChildProcess.js](ChildProcess.js): the other side, a process that starts and ends another one
-- Planned: CommandLine (`--env-file`, arguments), Diagnostics
+- [CommandLine.js](CommandLine.js): arguments, `--env-file`, stdin and stdout
+- Planned: Diagnostics
