@@ -40,17 +40,20 @@ const iRoundValueII = Math.round(2.3); // => 2
 // SQRT: Square Root 
 const iSqrtValue = Math.sqrt(64); // => 8
 
-// TO FIXED: Convert Integer To String
+// TO FIXED: Convert Number To String w/ Fixed Decimals
 const sFixedValue0 = iValue.toFixed(0);        // => 10
 const sFixedValue2 = iValue.toFixed(2);        // => 9.66
 const sFixedValue4 = iValue.toFixed(4);        // => 9.6560
 const sFixedValue6 = iValue.toFixed(6);        // => 9.656000
 const sFixedValueSum = (0.2 + 0.4).toFixed(1); // => 0.6
 
+// NOTE: 1.005 is stored as a value slightly below 1.005, so it is rounded down. See Numbers (planned).
+const sFixedValueDown = (1.005).toFixed(2);    // => 1.00
+
 // TO STRING: Convert Number To Binary
 const sBinaryString = (7).toString(2); // => 111
 
-// TRUNC: Decimal Number
+// TRUNC: Remove Decimals
 const iTruncValue = Math.trunc(9.123); // => 9
 
 // Math Function
