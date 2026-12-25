@@ -7,8 +7,8 @@ Arrays, objects, `Map` and `Set`, strings, numbers, dates and regular expression
 | [Array.js](Array.js) | add, remove, search, iterate, sort, copy and merge | Node.js | — | — |
 | [ArrayObject.js](ArrayObject.js) | arrays of objects: grouping, duplicates, mapping, sorting | Node.js | ES2024 | — |
 | [Object.js](Object.js) | destructuring, spread, optional chaining, `Object` static methods | Node.js | ES2022 | — |
-| [Map.js](Map.js) | `Map` collection | Node.js | — | — |
-| [Set.js](Set.js) | `Set` collection, removing duplicates | Node.js | — | — |
+| [Map.js](Map.js) | `Map`: keys and their equality, order, changes in a loop, counting, grouping, merging, JSON | Node.js | — | [Map.md](Map.md) |
+| [Set.js](Set.js) | `Set`: removing duplicates, equality, `union`, `intersection`, `difference` and other set methods, JSON | Node.js | ES2025 | — |
 | [String.js](String.js) | search, replace, split, slice, case conversion, padding | Node.js | — | — |
 | [Math.js](Math.js) | `Math` methods, parsing, rounding, random numbers | Node.js | — | — |
 | [Date.js](Date.js) | `Date` object, UTC and local time, formatting | Node.js | — | — |
@@ -28,6 +28,8 @@ Arrays, objects, `Map` and `Set`, strings, numbers, dates and regular expression
   as expected, `Node.js, browser` means checked in both, `Browser` means it needs a page.
 - **Version:** the ECMAScript edition to watch, `—` if there is none.
 - **Chapter:** the text that explains the why, `—` if there is none.
+
+[Map.md](Map.md) also explains `Set.js`.
 
 Some results in `Date.js` depend on the current date and the time zone. Random numbers in `Math.js` differ on each run.
 
