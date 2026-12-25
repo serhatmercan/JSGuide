@@ -92,7 +92,8 @@ Division drops the fraction. `Math` methods and plain `JSON.stringify()` do not 
 ## Version
 
 - `BigInt` belongs to ES2020 and is widely available since 2020-09-16.
-- `roundingMode` and exact decimal text in `Intl.NumberFormat` work in Node.js 24 and 26 and in the current browsers.
+- `roundingMode` and exact decimal text in `Intl.NumberFormat` are widely available since 2026-02-01 (newly since
+  2023-08-01). Both work in Node.js 24 and 26.
 
 > ⚠️ **VERSION-DEPENDENT: `Math.sumPrecise()`.** ES2026, Baseline newly available (2026-04-10). It adds a list without
 > the errors between the steps: `[1e20, 0.1, -1e20]` gives `0.1` instead of `0`. The sum of `0.1` and `0.2` stays
