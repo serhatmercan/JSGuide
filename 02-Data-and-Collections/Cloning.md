@@ -96,7 +96,7 @@ copy one entry *(team advice)*.
 One state with 10,000 items, each with a nested object, and one item to change. Three starts each with Node.js 24.24 and
 26.15 on one computer, 20 rounds of warm-up, 40 measured rounds, changing order, median. The time of a path copy is 1:
 
-| Way | Ratio, all six starts |
+| Way on Windows 11 | Ratio, all six starts, Node.js 24.24 and 26.15 |
 |---|---|
 | path copy (top, list, one item) | 1 |
 | copy of every level with spread, written for this shape | 60 to 85 |
