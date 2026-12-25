@@ -97,6 +97,7 @@ process got all 40. With `cluster.schedulingPolicy = cluster.SCHED_RR`, each got
 ## Version
 
 - `worker_threads` is stable. A worker can be used with `await using` since Node.js 24.2, which calls `terminate()`.
+  Use 24.5.0 or later: before, the worker went on without an error if a closure used the variable.
 
 > ⚠️ **VERSION-DEPENDENT: `worker_threads.locks` and `postMessageToThread()`.** Experimental in Node.js 24 and 26 (read
 > 2026-12-24).

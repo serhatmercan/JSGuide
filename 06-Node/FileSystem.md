@@ -119,7 +119,8 @@ Windows the writer needs patience.
 ## Version
 
 - `glob()` exists since Node.js 22. `Array.fromAsync` is ES2026.
-- `mkdtempDisposable()` exists since Node.js 24.4. It removes its folder by itself when it is used with `await using`.
+- `mkdtempDisposable()` exists since Node.js 24.4. It removes its folder by itself when it is used with `await using`,
+  from 24.5.0 on also if a closure uses the variable.
 
 > ⚠️ **VERSION-DEPENDENT: `mkstemp()`.** Since Node.js 26.14, experimental (read 2026-12-24). It creates and opens a
 > temporary file in one step. Node.js 24 does not have it.

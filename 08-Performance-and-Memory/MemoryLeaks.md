@@ -94,8 +94,9 @@ The row knows its parent, and the parent knows all its children.
 > ⚠️ **VERSION-DEPENDENT: listeners with a signal in Node.js.** Before Node.js 24.22 a listener that an abort signal has
 > removed is no longer called, but it stays in memory. The example file needs 24.22 for this line.
 
-> ⚠️ **VERSION-DEPENDENT: `using`.** ES2027, Baseline newly available since 2026-12-14, in Node.js 24 and 26. It calls the
-> clean-up of an object at the end of the block, so nobody can forget it. See ResourceManagement (planned).
+> ⚠️ **VERSION-DEPENDENT: `using`.** ES2027, Baseline newly available since 2026-12-14. It calls the clean-up of an
+> object at the end of the block, so nobody can forget it. It works correctly from Node.js 24.5.0 on. In 24.0 to 24.4 a
+> closure that uses the variable keeps the resource open, without an error. See ResourceManagement (planned).
 
 ## Sources
 
@@ -104,7 +105,8 @@ The row knows its parent, and the parent knows all its children.
   [Tracing garbage collection](https://nodejs.org/learn/diagnostics/memory/using-gc-traces),
   [command-line options](https://nodejs.org/api/cli.html) (`--expose-gc`, `--max-old-space-size`),
   [`process.memoryUsage()`](https://nodejs.org/api/process.html#processmemoryusage),
-  [`timeout.unref()`](https://nodejs.org/api/timers.html#timeoutunref)
+  [`timeout.unref()`](https://nodejs.org/api/timers.html#timeoutunref),
+  [release notes of 24.5.0](https://nodejs.org/en/blog/release/v24.5.0) (the V8 fix for `using`, `3d750c2aa9ef`)
 - V8: [Trash talk: the Orinoco garbage collector](https://v8.dev/blog/trash-talk),
   [Weak references and finalizers](https://v8.dev/features/weak-references) (closures that share variables)
 - Chrome DevTools: [Fix memory problems](https://developer.chrome.com/docs/devtools/memory-problems),
