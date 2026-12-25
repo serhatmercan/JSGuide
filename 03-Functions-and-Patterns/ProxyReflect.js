@@ -149,7 +149,7 @@ oRaw.Count = 99;
 aChanges.length;               // => 3 (Count, User.Name and User, but not 99)
 
 // Invariants: A Proxy Cannot Lie about Fixed Properties
-// NOTE: See PropertyDescriptors (planned, 02) for the attributes behind freeze.
+// NOTE: See ./PropertyDescriptors.js in 02 for the attributes behind freeze.
 const getName = (run) => getError(run).split(":")[0];
 const oLiar = new Proxy(Object.freeze({ ID: 1 }), {
     get: () => 2,

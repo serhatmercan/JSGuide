@@ -54,7 +54,7 @@ to call the method on the target. Then calls inside the object are no longer cau
 |---|---|---|
 | check a value | setter or function | the names are not known before |
 | check data from outside | schema, RuntimeValidation (planned, `11`) | never |
-| read-only object | `Object.freeze()`, PropertyDescriptors (planned, `02`) | the owner must still be able to write |
+| read-only object | `Object.freeze()`, see [PropertyDescriptors.js](../02-Data-and-Collections/PropertyDescriptors.js) | the owner must still be able to write |
 | react to changes | a method `setName()` that notifies, or an event | any property at any depth counts |
 | default for missing keys | `??` or `Map` | an interface that you do not control |
 | private data | `#name` | never |
@@ -119,4 +119,5 @@ For a form with 50 fields this is nothing. For a table with a million cells it i
 - [Prototypes.md](Prototypes.md): the chain that a receiver comes from
 - [ThisBinding.md](ThisBinding.md): why the method gets the proxy as `this`
 - [WeakReferences.md](../08-Performance-and-Memory/WeakReferences.md): the `WeakMap` for nested proxies
-- Planned: RuntimeValidation in `11`, PropertyDescriptors in `02`
+- [PropertyDescriptors.js](../02-Data-and-Collections/PropertyDescriptors.js): the attributes behind the invariants
+- Planned: RuntimeValidation in `11`

@@ -110,4 +110,4 @@ The length of the chain made no visible difference in a warm loop: a method 1 or
 - [ThisBinding.md](ThisBinding.md): why an inherited method sees the right object
 - [ClassFeatures.md](ClassFeatures.md): private members, order of construction, composition
 - [Object.js](../02-Data-and-Collections/Object.js): methods for own properties
-- Planned: PropertyDescriptors (read-only properties, `freeze`)
+- [PropertyDescriptors.js](../02-Data-and-Collections/PropertyDescriptors.js): read-only properties, `freeze`

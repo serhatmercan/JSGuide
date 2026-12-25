@@ -96,4 +96,5 @@ Each defence covers one part of the problem:
 
 - [Object.js](../02-Data-and-Collections/Object.js), [Map.js](../02-Data-and-Collections/Map.js): the basics
 - [Fundamentals.js](../01-Language-Core/Fundamentals.js): prototypes and copies of objects
-- Planned: PropertyDescriptors (assign and define), RuntimeValidation (known keys with a schema)
+- [PropertyDescriptors.js](../02-Data-and-Collections/PropertyDescriptors.js): assign and define
+- Planned: RuntimeValidation (known keys with a schema)
