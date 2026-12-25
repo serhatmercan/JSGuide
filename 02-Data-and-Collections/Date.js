@@ -1,4 +1,5 @@
 // Date
+// NOTE: Temporal is the newer way, without month 0 and with named time zones, see ./Temporal.js (Node.js 26+).
 // NOTE: YYYY-MM-DD is read as UTC, w/ a time but w/out a zone the text is read as local time.
 let oBirthDay = new Date("2001-01-15"); 		// => e.g. Mon Jan 15 2001 02:00:00 GMT+0200
 oBirthDay.toISOString();						// => 2001-01-15T00:00:00.000Z

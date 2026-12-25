@@ -22,6 +22,7 @@ Arrays, objects, `Map` and `Set`, strings, numbers, dates and regular expression
 | [Unicode.js](Unicode.js) | code units, code points, graphemes, safe cutting, `normalize`, lone surrogates, case that changes the length | Node.js | ES2024 | [Unicode.md](Unicode.md) |
 | [RegExpAdvanced.js](RegExpAdvanced.js) | named groups, lookaround, `matchAll`, sticky, `d` and `v` flag, `RegExp.escape`, modifiers, safe replacement text | Node.js | ES2025 | [RegExpAdvanced.md](RegExpAdvanced.md) |
 | [Intl.js](Intl.js) | numbers, currency, units, dates with a time zone, relative time, plurals, lists, names of codes, durations, missing languages, reuse of a formatter | Node.js, browser | — | — |
+| [Temporal.js](Temporal.js) | plain and zoned types, `Instant`, `Duration`, clock changes, ambiguous local times, comparing, conversion from and to `Date` | Node.js, browser | ES2027 | [Temporal.md](Temporal.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Node.js, browser` means checked in both, `Browser` means it needs a page.
