@@ -202,6 +202,8 @@ withServer(async (request, response) => {
 });  // => true
 
 // Client Leaves: Stop the Work
+// NOTE: The server learns about it a little later. So wait for its report, not for a fixed time.
+// The time limit is only a safeguard, for a server that never notices it.
 async function* readRows(oReport) {
     try {
         for (let i = 0; ; i += 1) {
@@ -214,14 +216,16 @@ async function* readRows(oReport) {
 }
 async function leaveEarly() {
     const oReport = {};
+    const { promise: oClosed, resolve: reportClosed } = Promise.withResolvers();
     return withServer(async (request, response) => {
         oReport.Error = await pipeline(Readable.from(readRows(oReport)), response).catch((oError) => oError.code);
+        reportClosed();
     }, async (sURL) => {
         const oController = new AbortController();
         const oResponse = await fetch(sURL, { signal: oController.signal });
         await oResponse.body.getReader().read();
         oController.abort();
-        await wait(100);
+        await Promise.race([oClosed, wait(5000, undefined, { ref: false })]);
         return oReport;
     });
 }
