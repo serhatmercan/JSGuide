@@ -5,7 +5,8 @@ const oExport = {
     { Property: "BeginDate", Label: "Begin Date" }
   ]
 };
-const oBeginDate = oExport?.Columns?.find(oColumn => oColumn.Property === "BeginDate"); // => { Property: "BeginDate", Label: "Begin Date" }
+const oBeginDate = oExport?.Columns?.find(oColumn => oColumn.Property === "BeginDate");
+// => { Property: "BeginDate", Label: "Begin Date" }
 
 // Copy Object
 const oData = {
@@ -57,10 +58,19 @@ for (const key in oData) {
 const oPersonX = {};
 
 // Method: Accessing The Prototype
-Object.getPrototypeOf(oPersonX); // => [Object: null prototype] {} (this is Object.prototype, its methods are not enumerable)
+// NOTE: This is Object.prototype. It looks empty because its methods are not enumerable.
+Object.getPrototypeOf(oPersonX); // => [Object: null prototype] {}
 
 // Method: Check Object Contains Property
+// NOTE: hasOwnProperty() is inherited, so an object from Object.create(null) does not have it, and the call fails.
+// Object.hasOwn() works for every object.
 oData.hasOwnProperty("ID"); // => true
+Object.hasOwn(oData, "ID"); // => true
+
+const oWithoutPrototype = Object.create(null);
+
+oWithoutPrototype.hasOwnProperty;       // => undefined
+Object.hasOwn(oWithoutPrototype, "ID"); // => false
 
 // Method: Uppercase To All Strings
 Object.keys(oData)?.forEach(xItem => {
