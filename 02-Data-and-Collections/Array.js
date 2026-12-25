@@ -21,7 +21,7 @@ aData.slice(0, 2); // => ["FB", "Anna"]
 aData.toString(); // => FB,Anna,Oliver,John,Doe
 
 // Array: Shallow Copy
-// NOTE: The array is new, but objects inside it are shared, see Cloning (planned).
+// NOTE: The array is new, but objects inside it are shared, see ./Cloning.js.
 const aCopyData = [...aData]; // => ["FB", "Anna", "Oliver", "John", "Doe"]
 
 // Array: Every

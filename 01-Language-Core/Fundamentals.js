@@ -93,6 +93,7 @@ Object.is(NaN, NaN); // => true
 // =====================
 // Shallow Copy vs Deep Copy
 // =====================
+// More: ./Cloning.js in 02-Data-and-Collections
 const oOriginal = { ID: 1, Address: { City: "İstanbul" } };
 
 const oShallowCopy = { ...oOriginal };

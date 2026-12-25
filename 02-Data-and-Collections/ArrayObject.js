@@ -55,7 +55,7 @@ const aUniqueData = aFullData.reduce((aResult, oCurrent) => {
 
 // Array Object: Deep Copy w/ JSON
 // NOTE: Only for plain data. A Date becomes text, undefined gets lost, NaN becomes null, and a Map becomes {}.
-// See Cloning (planned).
+// See ./Cloning.js.
 const aCopiedData = JSON.parse(JSON.stringify(aData));
 
 JSON.parse(JSON.stringify({ Text: undefined, Value: NaN, Date: new Date(0), Data: new Map([[1, 2]]) }));

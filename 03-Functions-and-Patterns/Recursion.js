@@ -221,7 +221,7 @@ Object.getPrototypeOf(oInputCopy) === Object.prototype;      // => true
 oInputCopy.Role;                                             // => undefined
 Object.keys(copyDeep({ [Symbol("ID")]: 1, Name: "John" }));  // => ["Name"]
 
-// structuredClone: Does the Same and Knows Date, Map and Set
+// structuredClone: Does the Same and Knows Date, Map and Set, see ./Cloning.js in 02
 const oClone = structuredClone({ Team: oTeam, Date: new Date(0), Tags: new Set(["a"]) });
 oClone.Team.Members[0].Team === oClone.Team;  // => true
 oClone.Date.getTime();                        // => 0
