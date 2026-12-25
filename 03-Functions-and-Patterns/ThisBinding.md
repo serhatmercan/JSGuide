@@ -99,7 +99,7 @@ For one dialog this is nothing. For 100,000 rows it is 36 MB.
 - Everything is widely available: class fields since 2025-03-12, private members since 2024 (web-features data, read
   2026-12-25).
 - The code compiled from class fields by older versions of build tools may differ in details. See "a field is defined,
-  not assigned" in ClassFeatures (planned).
+  not assigned" in [ClassFeatures.md](ClassFeatures.md).
 
 ## Sources
 
@@ -112,4 +112,4 @@ For one dialog this is nothing. For 100,000 rows it is 36 MB.
 - [Fundamentals.js](../01-Language-Core/Fundamentals.js): `this` in ten lines
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): listeners that nobody removed
 - [Prototypes.md](Prototypes.md): where an inherited method is found
-- Planned: ClassFeatures
+- [ClassFeatures.md](ClassFeatures.md): private members, fields and the order of construction

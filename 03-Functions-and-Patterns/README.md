@@ -11,6 +11,7 @@ Functions, classes, and small object-oriented and metaprogramming examples.
 | [Symbols.js](Symbols.js) | `Symbol`, iterators, the iterable protocol | Node.js | — | — |
 | [ThisBinding.js](ThisBinding.js) | the four rules, their order, lost `this`, `bind`, arrow functions as class fields, listeners, top level | Node.js | — | [ThisBinding.md](ThisBinding.md) |
 | [Prototypes.js](Prototypes.js) | lookup, shadowing, `Object.create`, what `class` adds, `super`, limits of `instanceof`, cost of `setPrototypeOf` | Node.js | — | [Prototypes.md](Prototypes.md) |
+| [ClassFeatures.js](ClassFeatures.js) | private members, brand check, static blocks, order of construction, `extends` for errors and arrays, mixins, composition | Node.js | ES2022 | [ClassFeatures.md](ClassFeatures.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.

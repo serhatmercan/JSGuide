@@ -55,7 +55,7 @@ its search above the object in which the method was written, not above `this`.
 
 **Checks for a type.** `instanceof` is fine for your own classes within one program. For arrays use `Array.isArray()`:
 an array from a frame or a `vm` context has another `Array.prototype`. For proof that your class built the object, use a
-private member, see ClassFeatures (planned).
+private member, see [ClassFeatures.js](ClassFeatures.js).
 
 ## Common mistakes
 
@@ -108,5 +108,6 @@ The length of the chain made no visible difference in a warm loop: a method 1 or
 
 - [Class.js](Class.js): the syntax of classes
 - [ThisBinding.md](ThisBinding.md): why an inherited method sees the right object
+- [ClassFeatures.md](ClassFeatures.md): private members, order of construction, composition
 - [Object.js](../02-Data-and-Collections/Object.js): methods for own properties
-- Planned: ClassFeatures, PropertyDescriptors (read-only properties, `freeze`)
+- Planned: PropertyDescriptors (read-only properties, `freeze`)
