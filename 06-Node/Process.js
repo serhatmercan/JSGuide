@@ -1,3 +1,5 @@
+// VERSION-DEPENDENT: top-level await, ES2022, Baseline newly available (2026-09-14)
+
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 

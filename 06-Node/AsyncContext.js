@@ -1,4 +1,4 @@
-// VERSION-DEPENDENT: AsyncLocalStorage.enterWith(), experimental (stability 1) in Node.js 24 and 26
+// VERSION-DEPENDENT: AsyncLocalStorage.enterWith(), experimental (stability 1) in Node.js 24 and 26; Promise.try, ES2025, Baseline newly available (2025-01-07)
 
 import { AsyncLocalStorage, AsyncResource } from "node:async_hooks";
 import { EventEmitter, once } from "node:events";

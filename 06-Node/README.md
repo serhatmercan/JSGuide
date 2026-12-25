@@ -4,13 +4,13 @@ What a program on the server or in the terminal needs from Node.js: the process,
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
-| [AsyncContext.js](AsyncContext.js) | `AsyncLocalStorage`: a request ID without passing it on, the context in listeners and queues, `bind` and `snapshot`, `AsyncResource`, `enterWith` against `run` | Node.js | `enterWith` experimental | [AsyncContext.md](AsyncContext.md) |
+| [AsyncContext.js](AsyncContext.js) | `AsyncLocalStorage`: a request ID without passing it on, the context in listeners and queues, `bind` and `snapshot`, `AsyncResource`, `enterWith` against `run` | Node.js | `enterWith` experimental; `Promise.try`, ES2025 | [AsyncContext.md](AsyncContext.md) |
 | [EventEmitter.js](EventEmitter.js) | order of listeners, `error` without a listener, async listeners and `captureRejections`, `once` as a promise, the warning about too many listeners, `EventTarget` | Node.js | — | — |
 | [FileSystem.js](FileSystem.js) | error codes, `wx` instead of checking first, lost changes, replacing a file safely, file handles, lines, `glob`, file URLs and paths | Node.js | — | [FileSystem.md](FileSystem.md) |
-| [HttpServer.js](HttpServer.js) | routes, one place for errors, a body with a size limit, the timeouts, errors after the headers, slow clients and clients that leave, stopping without lost requests | Node.js | — | [HttpServer.md](HttpServer.md) |
+| [HttpServer.js](HttpServer.js) | routes, one place for errors, a body with a size limit, the timeouts, errors after the headers, slow clients and clients that leave, stopping without lost requests | Node.js | `URL.parse`, `ReadableStream.from`, `duplex` | [HttpServer.md](HttpServer.md) |
 | [NodeEventLoop.js](NodeEventLoop.js) | phases, `nextTick` against promises, `setImmediate`, a blocked loop and its delay, work in portions, utilization, the thread pool | Node.js | `eventLoopUtilization` | [NodeEventLoop.md](NodeEventLoop.md) |
 | [NodeStreams.js](NodeStreams.js) | reading in portions, `pipeline`, `write()` that returns `false` and `drain`, errors with `pipe`, own transforms, characters and lines across chunks, a size limit, web streams | Node.js | — | [NodeStreams.md](NodeStreams.md) |
-| [Process.js](Process.js) | exit codes, `exitCode` against `exit()`, `beforeExit` and `exit`, `uncaughtException`, environment variables, graceful shutdown | Node.js | — | [Process.md](Process.md) |
+| [Process.js](Process.js) | exit codes, `exitCode` against `exit()`, `beforeExit` and `exit`, `uncaughtException`, environment variables, graceful shutdown | Node.js | top-level await | [Process.md](Process.md) |
 | [WorkerThreads.js](WorkerThreads.js) | result, error and exit of a worker, copy and transfer, the buffer pool, a small worker pool, limits for time and memory, `cluster` | Node.js | — | [WorkerThreads.md](WorkerThreads.md) |
 
 Examples that end a process, or depend on its options, start a second Node.js process.

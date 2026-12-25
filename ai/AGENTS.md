@@ -65,13 +65,13 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 
 ### 06-Node
 
-- `AsyncContext.js`: `AsyncLocalStorage`: a request ID without passing it on, the context in listeners and queues, `bind` and `snapshot`, `AsyncResource`, `enterWith` against `run` [`enterWith` experimental]; chapter `AsyncContext.md`
+- `AsyncContext.js`: `AsyncLocalStorage`: a request ID without passing it on, the context in listeners and queues, `bind` and `snapshot`, `AsyncResource`, `enterWith` against `run` [`enterWith` experimental; `Promise.try`, ES2025]; chapter `AsyncContext.md`
 - `EventEmitter.js`: order of listeners, `error` without a listener, async listeners and `captureRejections`, `once` as a promise, the warning about too many listeners, `EventTarget`
 - `FileSystem.js`: error codes, `wx` instead of checking first, lost changes, replacing a file safely, file handles, lines, `glob`, file URLs and paths; chapter `FileSystem.md`
-- `HttpServer.js`: routes, one place for errors, a body with a size limit, the timeouts, errors after the headers, slow clients and clients that leave, stopping without lost requests; chapter `HttpServer.md`
+- `HttpServer.js`: routes, one place for errors, a body with a size limit, the timeouts, errors after the headers, slow clients and clients that leave, stopping without lost requests [`URL.parse`, `ReadableStream.from`, `duplex`]; chapter `HttpServer.md`
 - `NodeEventLoop.js`: phases, `nextTick` against promises, `setImmediate`, a blocked loop and its delay, work in portions, utilization, the thread pool [`eventLoopUtilization`]; chapter `NodeEventLoop.md`
 - `NodeStreams.js`: reading in portions, `pipeline`, `write()` that returns `false` and `drain`, errors with `pipe`, own transforms, characters and lines across chunks, a size limit, web streams; chapter `NodeStreams.md`
-- `Process.js`: exit codes, `exitCode` against `exit()`, `beforeExit` and `exit`, `uncaughtException`, environment variables, graceful shutdown; chapter `Process.md`
+- `Process.js`: exit codes, `exitCode` against `exit()`, `beforeExit` and `exit`, `uncaughtException`, environment variables, graceful shutdown [top-level await]; chapter `Process.md`
 - `WorkerThreads.js`: result, error and exit of a worker, copy and transfer, the buffer pool, a small worker pool, limits for time and memory, `cluster`; chapter `WorkerThreads.md`
 
 ### 07-Security

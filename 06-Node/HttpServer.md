@@ -90,6 +90,10 @@ of them limits your own work. For that, use `AbortSignal.timeout()` on the calls
 > ⚠️ **VERSION-DEPENDENT: `request.signal`.** Since Node.js 24.16. It is aborted when the client leaves, so you can pass
 > it on to `fetch` or a query. Until 24.20 it was aborted after a normal end, too.
 
+> ⚠️ **VERSION-DEPENDENT: `URL.parse()`, `ReadableStream.from()` and a stream as a request body.** All three are in
+> Node.js 24 and 26. In browsers, `URL.parse()` is Baseline newly available since 2024-09-16 and the stream body with
+> `duplex` since 2026-12-14. `ReadableStream.from()` is not Baseline, Chrome does not have it (read 2026-12-25).
+
 ## Sources
 
 - Node.js, sections read: [`http.Server`](https://nodejs.org/api/http.html#class-httpserver),

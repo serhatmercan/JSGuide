@@ -1,3 +1,5 @@
+// VERSION-DEPENDENT: URL.parse, Baseline newly available (2024-09-16); stream as a request body (duplex), Baseline newly available (2026-12-14); ReadableStream.from, not yet Baseline
+
 import { once } from "node:events";
 import http from "node:http";
 import net from "node:net";

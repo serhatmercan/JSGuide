@@ -80,6 +80,7 @@ The difference between the first two rows is smaller than the noise. Only one st
 
 - `AsyncLocalStorage` is stable since Node.js 16.4, `bind()` and `snapshot()` since 22.15 and 23.11.
 - The options `defaultValue` and `name` exist since Node.js 24.
+- `Promise.try` in the queue example is ES2025, Baseline newly available since 2025-01-07, in Node.js 24 and 26.
 
 > ⚠️ **VERSION-DEPENDENT: `enterWith()`, `exit()`, `disable()` and `withScope()`.** Experimental (stability 1, read
 > 2026-12-24). `withScope()` works with `using` and exists since Node.js 24.20 and 25.9.

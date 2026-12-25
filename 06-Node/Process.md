@@ -94,7 +94,8 @@ exits with 128 plus the number of the signal. So test a shutdown on the system w
 
 ## Version
 
-- All examples use stable features that exist in Node.js 24 and 26.
+- All examples use stable features that exist in Node.js 24 and 26. Top-level `await` is ES2022 and needs an ES module;
+  in browsers it is Baseline newly available since 2026-09-14.
 - Assigning something other than a text, number or boolean to `process.env` is deprecated and may become an error.
 
 > ⚠️ **VERSION-DEPENDENT: `--process-timeout`.** Since Node.js 26.11, stability 1.1 (read 2026-12-24). It ends a process
