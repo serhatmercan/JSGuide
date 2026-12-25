@@ -25,19 +25,21 @@ sText.match(/\s/g); // => [" ", " ", " ", " ", " ", " "]
 // Word Match => \b
 sText.match(/\bJO/); // => ["JO", index: 18, input: "John doe john Doe JOHN DOE 1234567890", groups: undefined]
 
-// Contains Word => .+
+// One or More of the Character Before => +
 sText.match(/oh+/g); // => ["oh", "oh"]
 
-// Contains Word Zero or More => .*	
+// Zero or More of the Character Before => *
 sText.match(/oh*/g); // => ["oh", "o", "oh", "o"]
 
-// Contains Word Zero or One => .?
+// Zero or One of the Character Before => ?
 sText.match(/10?/g); // => ["1"]
 
 // Check String Contains Number
 /\d/.test(sText); // => true
 
-// Get Left / Right Context (there is no built-in leftContext/rightContext on strings - use slice with the match index)
+// Get Left / Right Context
+// NOTE: RegExp.leftContext and RegExp.rightContext are legacy: every match in the program changes them.
+// Use slice with the match index.
 const oMatch = sText.match(/Doe/);
 const sLeftContext = oMatch ? sText.slice(0, oMatch.index) : "";   // => "John doe john "
 const sRightContext = oMatch ? sText.slice(oMatch.index + oMatch[0].length) : ""; // => " JOHN DOE 1234567890"
@@ -50,10 +52,13 @@ sText.replace(/(John|Oliver)/gi, "Anna"); // => "Anna doe Anna Doe Anna DOE 1234
 sText.split(/ /gi); // => ["John", "doe", "john", "Doe", "JOHN", "DOE", "1234567890"] 
 
 // Check Alphabetic & Space Only - EN
-/^[a-zA-Z() ]+$/.test(sText); // => false
+/^[a-zA-Z ]+$/.test(sText);      // => false
+/^[a-zA-Z ]+$/.test("John Doe"); // => true
+/^[a-zA-Z ]+$/.test("(John)");   // => false
 
-// Check Alphabetic & Space Only - TR
-/^[\p{L}\s]+$/u.test(sText); // => false
+// Check Alphabetic & Space Only - Any Language
+/^[\p{L}\s]+$/u.test(sText);         // => false
+/^[\p{L}\s]+$/u.test("Çağrı Ωmega"); // => true
 
 // Check Beginning Value
 /^John/i.test(sText); // => true 
@@ -66,7 +71,7 @@ sText.split(/ /gi); // => ["John", "doe", "john", "Doe", "JOHN", "DOE", "1234567
 /Doe$/i.test(sText);        // => false
 /1234567890$/i.test(sText); // => true
 
-// Except Value
+// Except Characters (each one alone, not the word)
 sText.match(/[^John ]/gi); // => ["d", "e", "D", "e", "D", "E", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
 
 // Except Value Range
