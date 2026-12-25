@@ -6,7 +6,8 @@ Which files run comes from the "Runs in" column of the folder READMEs:
   "// STOPS IN NODE.JS: <Name>: <message>" names;
 - Browser: not run.
 A file whose first line is "// VERSION-DEPENDENT: ... Node.js NN+ ..." is
-skipped, and reported as skipped, in an older Node.js version.
+skipped, and reported as skipped, in an older Node.js version. The label may
+name a minor or patch version too: "Node.js 24.5+", "Node.js 24.11.1+".
 
 Forms of a result comment (the text after "// => "):
 - <value>                    the value of the statement or of the declared
@@ -55,7 +56,7 @@ HOOK = pathlib.Path(__file__).resolve().parent / "run_examples_hook.mjs"
 SECONDS = 30
 WORKERS = 4
 STOP_LINE = re.compile(r"^// STOPS IN NODE\.JS: (.+)$", re.MULTILINE)
-VERSION_LINE = re.compile(r"^// VERSION-DEPENDENT:.*?Node\.js ([0-9]+)\+")
+VERSION_LINE = re.compile(r"^// VERSION-DEPENDENT:.*?Node\.js ([0-9]+(?:\.[0-9]+){0,2})\+")
 
 
 def node_binaries() -> list[tuple[str, str]]:
@@ -72,12 +73,18 @@ def node_binaries() -> list[tuple[str, str]]:
     return binaries
 
 
+def is_older(version: str, needed: str) -> bool:
+    """Compare a version such as "v24.4.1" with the version of a label, such as "24.5"."""
+    current, wanted = ([int(part) for part in re.findall("[0-9]+", text)[:3]] for text in (version, needed))
+    return current < wanted
+
+
 def run(node: str, version: str, topic: Topic) -> tuple[bool, str, list[str]]:
     """Run one file; return (passed, summary, details)."""
     file = ROOT / topic.path
     source = file.read_text(encoding="utf-8")
     needed = VERSION_LINE.match(source)
-    if needed and int(version.lstrip("v").split(".")[0]) < int(needed.group(1)):
+    if needed and is_older(version, needed.group(1)):
         return True, f"skipped, needs Node.js {needed.group(1)}+", []
     stop = STOP_LINE.search(source)
     if (topic.runs_in == STOPS) != bool(stop):
