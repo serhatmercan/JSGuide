@@ -79,7 +79,8 @@ sText.match(/[^a-zA-Z ]/g); // => ["1", "2", "3", "4", "5", "6", "7", "8", "9", 
 
 // Function: Convert String Concatenate & Upper Case
 // NOTE: forEach() always returns undefined - use map() to build a new array, and define the function before calling it
-const convertString = (sString) => sString.replace(/([A-Z])/g, '_$1').trim().toUpperCase();
+// NOTE: (?<!^) means "not at the start", so the first letter gets no underscore (lookbehind, ES2018).
+const convertString = (sString) => sString.replace(/(?<!^)([A-Z])/g, '_$1').trim().toUpperCase();
 
 const aData = ["AbcIndicator"];
-const aConvertedData = aData.map(sData => convertString(sData)); // => ["_ABC_INDICATOR"]
+const aConvertedData = aData.map(sData => convertString(sData)); // => ["ABC_INDICATOR"]
