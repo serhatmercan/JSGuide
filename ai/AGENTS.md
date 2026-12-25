@@ -39,7 +39,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Arrow.js`: arrow function syntax and usage
 - `Class.js`: `class`, constructors, getters and setters, static methods, inheritance, `instanceof`
 - `OOP.js`: a small practical example (product list)
-- `MetaProgramming.js`: `Symbol`, iterators, the iterable protocol
+- `Symbols.js`: `Symbol`, iterators, the iterable protocol
 
 ### 04-Async-and-Concurrency
 

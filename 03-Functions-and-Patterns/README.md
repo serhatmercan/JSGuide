@@ -8,7 +8,7 @@ Functions, classes, and small object-oriented and metaprogramming examples.
 | [Arrow.js](Arrow.js) | arrow function syntax and usage | Node.js | — | — |
 | [Class.js](Class.js) | `class`, constructors, getters and setters, static methods, inheritance, `instanceof` | Node.js | — | — |
 | [OOP.js](OOP.js) | a small practical example (product list) | Node.js | — | — |
-| [MetaProgramming.js](MetaProgramming.js) | `Symbol`, iterators, the iterable protocol | Node.js | — | — |
+| [Symbols.js](Symbols.js) | `Symbol`, iterators, the iterable protocol | Node.js | — | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
