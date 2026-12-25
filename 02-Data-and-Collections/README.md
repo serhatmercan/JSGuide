@@ -14,6 +14,7 @@ Arrays, objects, `Map` and `Set`, strings, numbers, dates and regular expression
 | [Date.js](Date.js) | `Date` object, UTC and local time, formatting | Node.js | — | — |
 | [RegExp.js](RegExp.js) | regular expressions, common patterns | Node.js | — | — |
 | [PropertyDescriptors.js](PropertyDescriptors.js) | `defineProperty`, assign against define, `freeze` and `seal`, strict errors, order of keys, `Object.create(null)`, copies with getters | Node.js | — | — |
+| [ArrayNonMutating.js](ArrayNonMutating.js) | `toSorted`, `toReversed`, `toSpliced`, `with`, `at`, `findLast`, `flat`, `Object.groupBy`, `Map.groupBy`, holes | Node.js | ES2024 | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.

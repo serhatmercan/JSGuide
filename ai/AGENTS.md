@@ -33,6 +33,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Date.js`: `Date` object, UTC and local time, formatting
 - `RegExp.js`: regular expressions, common patterns
 - `PropertyDescriptors.js`: `defineProperty`, assign against define, `freeze` and `seal`, strict errors, order of keys, `Object.create(null)`, copies with getters
+- `ArrayNonMutating.js`: `toSorted`, `toReversed`, `toSpliced`, `with`, `at`, `findLast`, `flat`, `Object.groupBy`, `Map.groupBy`, holes [ES2024]
 
 ### 03-Functions-and-Patterns
 
