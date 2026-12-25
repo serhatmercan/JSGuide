@@ -10,11 +10,11 @@ aNumbers.toSorted((fA, fB) => fB - fA);  // => [100, 30, 5]
 
 // Trap: A Boolean Is Not an Answer
 // NOTE: true becomes 1, false becomes 0. So "smaller" and "equal" look the same. The result then depends on the engine.
-[3, 1, 2].toSorted((fA, fB) => fA > fB);  // => [3, 1, 2]
+[3, 1, 2].toSorted((fA, fB) => fA > fB);  // => [3, 1, 2] (V8)
 
 // Trap: a - b Works Only for Numbers
 ["b", "a"].toSorted((sA, sB) => sA - sB);  // => ["b", "a"] (NaN counts as equal)
-[3, NaN, 1, 2].toSorted((fA, fB) => fA - fB);  // => [3, NaN, 1, 2] (one NaN, and the order is worth nothing)
+[3, NaN, 1, 2].toSorted((fA, fB) => fA - fB);  // => [3, NaN, 1, 2] (V8; one NaN, and the order is worth nothing)
 [3, NaN, 1, 2].filter(Number.isFinite).toSorted((fA, fB) => fA - fB);  // => [1, 2, 3]
 
 // BigInt: The Difference Is a BigInt, and That Is No Valid Answer
