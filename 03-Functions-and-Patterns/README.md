@@ -4,7 +4,7 @@ Functions, classes, and small object-oriented and metaprogramming examples.
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
-| [Function.js](Function.js) | rest and default parameters, recursion, `call` / `apply` / `bind`, IIFE | Node.js | — | — |
+| [Function.js](Function.js) | `arguments`, rest and default parameters, recursion, `call` / `apply` / `bind`, IIFE | Node.js | — | — |
 | [Arrow.js](Arrow.js) | arrow function syntax and usage | Node.js | — | — |
 | [Class.js](Class.js) | `class`, constructors, getters and setters, static methods, inheritance, `instanceof` | Node.js | — | — |
 | [OOP.js](OOP.js) | a small practical example (product list) | Node.js | — | — |

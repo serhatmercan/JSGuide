@@ -6,6 +6,7 @@ class Product {
     }
 }
 
+// NOTE: not used below - it shows an object that holds another object (composition)
 class ProductItem {
     constructor(oProduct) {
         this.oProduct = oProduct;
@@ -42,6 +43,11 @@ const oProductList = new ProductList();
 const oFoundProduct = oProductList.getProductByID("2");
 const oNewProduct = new Product("3", "Laptop", 150);
 
-oProductList.getProducts();
+oFoundProduct.Title; // => TV
+
+oProductList.getProducts().length; // => 2
 oProductList.addProduct(oNewProduct.ID, oNewProduct.Title, oNewProduct.Price);
+oProductList.getProducts().length; // => 3
 oProductList.removeProductByID("1");
+oProductList.getProducts().map(oProduct => oProduct.Title).join(", "); // => TV, Laptop
+oProductList.getProductByID("1"); // => undefined

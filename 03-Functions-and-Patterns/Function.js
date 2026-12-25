@@ -1,4 +1,12 @@
 // The Arguments Object
+// NOTE: only a regular function has it, and it is not a real array - new code uses rest parameters
+function countArguments() {
+  return arguments.length;
+}
+
+countArguments(5, 10, 15); // => 3
+
+// Rest Parameters: All Arguments As An Array
 const calculateTotal = (...args) => args.reduce((iSum, iValue) => iSum + iValue, 0);
 
 calculateTotal(5, 10, 15, 20); // => 50
@@ -40,9 +48,11 @@ const sumUp = (iValueI, iValueII, ...aNumbers) => aNumbers.reduce((iSum, iValue)
 sumUp(1, 2, 3, 4, 5, 6); // => 21
 
 // Recursion
-const powerOf = (x, n) => n === 1 ? x : x * powerOf(x, n - 1);
+// NOTE: the end is n === 0 - with n === 1 as the end, powerOf(2, 0) never stopped (RangeError)
+const powerOf = (x, n) => n === 0 ? 1 : x * powerOf(x, n - 1);
 
 console.log(powerOf(2, 3)); // => 8
+console.log(powerOf(2, 0)); // => 1
 
 // Automatic Function
 ((x, y) => console.log(x * y))(5, 10); // => 50

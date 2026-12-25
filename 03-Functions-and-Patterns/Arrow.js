@@ -15,6 +15,6 @@ const aData = [{ Name: "John" }, { Name: "Anna" }];
 
 aData.forEach(({ Name }) => console.log(Name)); // => John Anna
 
-// Return Array Object
+// Return Object
 const getObject = () => ({ ID: "", Name: "" });
 getObject(); // => { ID: "", Name: "" }

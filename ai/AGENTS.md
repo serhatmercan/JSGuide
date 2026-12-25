@@ -35,7 +35,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 
 ### 03-Functions-and-Patterns
 
-- `Function.js`: rest and default parameters, recursion, `call` / `apply` / `bind`, IIFE
+- `Function.js`: `arguments`, rest and default parameters, recursion, `call` / `apply` / `bind`, IIFE
 - `Arrow.js`: arrow function syntax and usage
 - `Class.js`: `class`, constructors, getters and setters, static methods, inheritance, `instanceof`
 - `OOP.js`: a small practical example (product list)

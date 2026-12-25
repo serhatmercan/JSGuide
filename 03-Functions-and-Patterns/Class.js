@@ -1,4 +1,5 @@
 // Class
+// NOTE: CarName is public, so everyone can go around get name and set name - ./ClassFeatures.js shows private members
 class Car {
 	constructor(sCarName) {
 		this.CarName = sCarName;
@@ -24,11 +25,11 @@ class Car {
 class Model extends Car {
 	constructor(sCarName, sCarModel) {
 		super(sCarName);
-		this.Carmodel = sCarModel;
+		this.CarModel = sCarModel;
 	}
 
 	show() {
-		return `${this.present()}, it is a ${this.Carmodel}`;
+		return `${this.present()}, it is a ${this.CarModel}`;
 	}
 }
 
