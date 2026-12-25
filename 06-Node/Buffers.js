@@ -1,3 +1,5 @@
+// VERSION-DEPENDENT: allocUnsafe() that returns old bytes, Node.js 24.11.1+ (24.0 to 24.11.0 cleared them by mistake)
+
 import { Buffer, isUtf8 } from "node:buffer";
 import { spawnSync } from "node:child_process";
 

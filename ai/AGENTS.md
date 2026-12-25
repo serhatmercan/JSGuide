@@ -66,7 +66,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 06-Node
 
 - `AsyncContext.js`: `AsyncLocalStorage`: a request ID without passing it on, the context in listeners and queues, `bind` and `snapshot`, `AsyncResource`, `enterWith` against `run` [`enterWith` experimental; `Promise.try`, ES2025]; chapter `AsyncContext.md`
-- `Buffers.js`: encodings, wrong input without an error, a character cut in half, shared memory of `subarray` and `slice`, the pool, `alloc` against `allocUnsafe`, numbers and byte order
+- `Buffers.js`: encodings, wrong input without an error, a character cut in half, shared memory of `subarray` and `slice`, the pool, `alloc` against `allocUnsafe`, numbers and byte order [`allocUnsafe`, Node.js 24.11.1]
 - `ChildProcess.js`: `execFile`, `exec` and the shell, `spawn` with streams, exit code and signal, output nobody reads, `env`, a time limit, `AbortSignal`, `fork` with messages, `spawnSync`
 - `CommandLine.js`: `parseArgs` and its errors, stdin in a pipe, `readline`, stdout and stderr, exit code, `--env-file` and `loadEnvFile` [`--env-file` stable since 24.10]
 - `EventEmitter.js`: order of listeners, `error` without a listener, async listeners and `captureRejections`, `once` as a promise, the warning about too many listeners, `EventTarget`
@@ -75,7 +75,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `NodeEventLoop.js`: phases, `nextTick` against promises, `setImmediate`, a blocked loop and its delay, work in portions, utilization, the thread pool [`eventLoopUtilization`]; chapter `NodeEventLoop.md`
 - `NodeStreams.js`: reading in portions, `pipeline`, `write()` that returns `false` and `drain`, errors with `pipe`, own transforms, characters and lines across chunks, a size limit, web streams; chapter `NodeStreams.md`
 - `Process.js`: exit codes, `exitCode` against `exit()`, `beforeExit` and `exit`, `uncaughtException`, environment variables, graceful shutdown [top-level await]; chapter `Process.md`
-- `Sqlite.js`: prepared statements, constraints and `STRICT`, transactions and `await`, types, `Date` and `BigInt`, calls that block the thread [`node:sqlite` release candidate]
+- `Sqlite.js`: prepared statements, constraints and `STRICT`, transactions and `await`, types, `Date` and `BigInt`, calls that block the thread [`node:sqlite` release candidate; boolean parameters, Node.js 24.21]
 - `WorkerThreads.js`: result, error and exit of a worker, copy and transfer, the buffer pool, a small worker pool, limits for time and memory, `cluster`; chapter `WorkerThreads.md`
 
 ### 07-Security

@@ -1,4 +1,4 @@
-// VERSION-DEPENDENT: node:sqlite, release candidate (stability 1.2)
+// VERSION-DEPENDENT: node:sqlite, release candidate (stability 1.2); boolean parameters, Node.js 24.21+
 
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as wait } from "node:timers/promises";
