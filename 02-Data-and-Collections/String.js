@@ -24,9 +24,9 @@ sText.lastIndexOf("Doe"); // => 25
 
 // Locale Compare: Order of a Language => Negative, 0 or Positive
 // NOTE: Only the sign is guaranteed, not -1 or 1. Operators such as < compare character codes. See Sorting (planned).
-"abc".localeCompare("abd");	// => -1
-"a".localeCompare("B") < 0;	// => true
-"a" < "B";					// => false
+"abc".localeCompare("abd") < 0;	// => true
+"a".localeCompare("B") < 0;		// => true
+"a" < "B";						// => false
 
 // Match: Split String By Character Length
 "123456789012345678901234567890".match(/.{1,10}/g); // => ["1234567890", "1234567890", "1234567890"]
