@@ -137,6 +137,8 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   (`developer.chrome.com/docs/devtools`) may also be a source: link it, never copy it.
 - For the Sqlite topic, SQLite's own documentation (`sqlite.org`) may also be a
   source: link it, never copy it.
+- A primary source by the original author of a claim (a paper or slides, such as
+  Norvig 1996) may be linked like the other allowed sources: link it, never copy it.
 - Mark advice without a primary source as team advice.
 
 ## Links
