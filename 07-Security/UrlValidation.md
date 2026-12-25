@@ -54,10 +54,11 @@ in DNS, or first a public one for your check and then an internal one for the re
 address. The URL parser changes numbers to the normal form, so look at `hostname` after the parsing, not at the input.
 `BlockList` recognizes IPv4 addresses inside `::ffff:…` when the type is `"ipv6"`.
 
-> ⚠️ **HTTPS needs an own agent.** `http.Agent` passes the option `blockList` on to the connection. `https.Agent`
-> accepts it too, but opened the connection anyway, without a warning (own test with Node.js 24.0, 24.24 and 26.15). The
-> class `GuardedAgent` in the example file opens the connection itself. Test such a check with an address that must
-> fail.
+> ⚠️ **HTTPS needs an own agent.** The Node.js documentation names `blockList` only for `new net.Socket()` and
+> `net.createServer()`, not for `http`, `https` or `tls`. `http.Agent` applies it, because its connection is made like
+> `net.createConnection()`. `https.Agent` and `tls.connect()` do not: they opened the connection anyway, without a
+> warning (own test with Node.js 24.0, 24.24 and 26.15). The class `GuardedAgent` in the example file opens the
+> connection itself. Test such a check with an address that must fail.
 
 ## Trade-offs
 
@@ -107,6 +108,9 @@ address. The URL parser changes numbers to the normal form, so look at `hostname
   [special-purpose addresses](https://www.rfc-editor.org/rfc/rfc6890#section-2.2)
 - MDN: [Server Side Request Forgery](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF)
 - Node.js: [`net.BlockList`](https://nodejs.org/api/net.html#class-netblocklist),
+  [`new net.Socket()`](https://nodejs.org/api/net.html#new-netsocketoptions),
+  [`agent.createConnection()`](https://nodejs.org/api/http.html#agentcreateconnectionoptions-callback),
+  [`tls.connect()`](https://nodejs.org/api/tls.html#tlsconnectoptions-callback),
   [WHATWG URL API](https://nodejs.org/api/url.html#the-whatwg-url-api)
 - OWASP (read 2026-12-25): [Server-Side Request Forgery Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html),
   [Unvalidated Redirects and Forwards](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)
