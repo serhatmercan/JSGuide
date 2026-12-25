@@ -45,6 +45,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `ClassFeatures.js`: private members, brand check, static blocks, order of construction, `extends` for errors and arrays, mixins, composition [ES2022]; chapter `ClassFeatures.md`
 - `HigherOrderFunctions.js`: `pipe`, currying, once, memoization with key and limit, promises in a cache, debounce and throttle with a clock; chapter `HigherOrderFunctions.md`
 - `Iterators.js`: iterable and iterator protocol, `return()`, iterator helpers, `Iterator.from`, lazy and early end, single use, cost [ES2025]
+- `Generators.js`: `yield`, `yield*`, values in both directions, `return()` and `throw()`, `finally`, endless sequences; the chapter also explains `Iterators.js`; chapter `Generators.md`
 
 ### 04-Async-and-Concurrency
 
