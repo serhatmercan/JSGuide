@@ -111,4 +111,5 @@ For one dialog this is nothing. For 100,000 rows it is 36 MB.
 - [Function.js](Function.js), [Arrow.js](Arrow.js): the syntax
 - [Fundamentals.js](../01-Language-Core/Fundamentals.js): `this` in ten lines
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): listeners that nobody removed
-- Planned: Prototypes, ClassFeatures
+- [Prototypes.md](Prototypes.md): where an inherited method is found
+- Planned: ClassFeatures

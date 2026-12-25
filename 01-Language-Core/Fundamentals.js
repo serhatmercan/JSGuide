@@ -66,6 +66,7 @@ oPerson.sayHelloArrow(); // => "Hello, undefined" (no `Name` on the outer `this`
 // =====================
 // Prototype Chain
 // =====================
+// More: ./Prototypes.js in 03-Functions-and-Patterns
 function Car(sName) {
     this.Name = sName;
 }

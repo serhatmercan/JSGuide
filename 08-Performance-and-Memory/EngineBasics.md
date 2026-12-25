@@ -142,4 +142,4 @@ millions of values, not in a click handler.
 - [Profiling.md](Profiling.md): find the hot function first
 - [Complexity.md](Complexity.md): the larger gain in most cases
 - [Map.js](../02-Data-and-Collections/Map.js): the table with changing keys
-- Planned: Prototypes in `03` (what `Object.setPrototypeOf()` costs)
+- [Prototypes.md](../03-Functions-and-Patterns/Prototypes.md): what `Object.setPrototypeOf()` costs

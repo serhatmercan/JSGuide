@@ -41,6 +41,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `OOP.js`: a small practical example (product list)
 - `Symbols.js`: `Symbol`, iterators, the iterable protocol
 - `ThisBinding.js`: the four rules, their order, lost `this`, `bind`, arrow functions as class fields, listeners, top level; chapter `ThisBinding.md`
+- `Prototypes.js`: lookup, shadowing, `Object.create`, what `class` adds, `super`, limits of `instanceof`, cost of `setPrototypeOf`; chapter `Prototypes.md`
 
 ### 04-Async-and-Concurrency
 
