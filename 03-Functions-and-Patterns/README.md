@@ -9,6 +9,7 @@ Functions, classes, and small object-oriented and metaprogramming examples.
 | [Class.js](Class.js) | `class`, constructors, getters and setters, static methods, inheritance, `instanceof` | Node.js | — | — |
 | [OOP.js](OOP.js) | a small practical example (product list) | Node.js | — | — |
 | [Symbols.js](Symbols.js) | `Symbol`, iterators, the iterable protocol | Node.js | — | — |
+| [ThisBinding.js](ThisBinding.js) | the four rules, their order, lost `this`, `bind`, arrow functions as class fields, listeners, top level | Node.js | — | [ThisBinding.md](ThisBinding.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.

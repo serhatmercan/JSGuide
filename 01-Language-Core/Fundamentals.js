@@ -49,6 +49,7 @@ fnCounter(); // => 2
 // =====================
 // this
 // =====================
+// More: ./ThisBinding.js in 03-Functions-and-Patterns
 const oPerson = {
     Name: "John",
     sayHello() {
@@ -100,6 +101,7 @@ const oDeepCopy = JSON.parse(JSON.stringify(oOriginal)); // Deep copy - safe for
 // =====================
 // Event Loop (Microtasks vs Macrotasks)
 // =====================
+// More: ./EventLoop.js in 04-Async-and-Concurrency
 console.log("1: Synchronous");
 
 setTimeout(() => console.log("4: Macrotask (setTimeout)"), 0);
@@ -113,6 +115,7 @@ console.log("2: Synchronous");
 // =====================
 // WeakMap & WeakSet
 // =====================
+// More: ./WeakReferences.js in 08-Performance-and-Memory
 // Keys must be objects, and are garbage-collected when no other reference to the key exists
 const oWeakMap = new WeakMap();
 const oKeyObject = {};
