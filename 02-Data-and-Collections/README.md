@@ -17,6 +17,7 @@ Arrays, objects, `Map` and `Set`, strings, numbers, dates and regular expression
 | [ArrayNonMutating.js](ArrayNonMutating.js) | `toSorted`, `toReversed`, `toSpliced`, `with`, `at`, `findLast`, `flat`, `Object.groupBy`, `Map.groupBy`, holes | Node.js | ES2024 | — |
 | [Sorting.js](Sorting.js) | default order, comparators, several fields, stability, missing values, text with `Intl.Collator`, numbers in text, cost | Node.js | ES2023 | — |
 | [Cloning.js](Cloning.js) | assignment, spread, JSON, `structuredClone` and what each one loses, nested updates, when no copy is needed | Node.js | — | [Cloning.md](Cloning.md) |
+| [JSON.js](JSON.js) | replacer and reviver, `toJSON`, dates, `BigInt`, large numbers, invalid input, `__proto__` as a key | Node.js | ES2026 | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
