@@ -38,6 +38,9 @@ getError(() => getSum(Array.from({ length: 1_000_000 }, () => 1)));  // => Range
 // Trap: No Help from a Tail Call
 // NOTE: ECMAScript says that a call at the very end of a strict function needs no new place on the stack.
 // V8 does not do this. It had the feature behind a flag and removed it: https://v8.dev/blog/modern-javascript
+// JavaScriptCore (Safari) does: https://webkit.org/blog/6240/ecmascript-6-proper-tail-calls-in-webkit/
+// In SpiderMonkey (Firefox) the request is still open: https://bugzilla.mozilla.org/show_bug.cgi?id=723959
+// So code that relies on tail calls may work in Safari and break in Chrome, Firefox and Node.js.
 function addAll(iValue, iSum) {
     "use strict";
     return iValue === 0 ? iSum : addAll(iValue - 1, iSum + iValue);
@@ -83,7 +86,9 @@ getError(() => getSize(oDeep));  // => RangeError: Maximum call stack size excee
 getNames(oDeep).length;          // => 100000
 
 // Trap: Built-In Functions Also Have a Depth Limit
-// NOTE: JSON.stringify(oDeep) fails in Node.js 24 but works in 26. Limit the depth of data from outside.
+// NOTE: JSON.stringify(oDeep) fails in Node.js 24 but works in 26. Since V8 13.8 its fast path is not recursive:
+// https://v8.dev/blog/json-stringify. W/ a replacer or an indent it still fails.
+// Limit the depth of data from outside.
 getError(() => structuredClone(oDeep));  // => RangeError: Maximum call stack size exceeded
 
 // Level by Level: One List per Level Instead of a Stack
@@ -169,8 +174,19 @@ const oParsed = JSON.parse(JSON.stringify(oOrder));
 oOrder.From === oOrder.To;    // => true
 oParsed.From === oParsed.To;  // => false
 
+// Trap: Copying w/ an Assignment, "__proto__" as a Key Sets the Prototype
+// NOTE: JSON.parse creates it as a normal own key, see ../07-Security/PrototypePollution.md.
+const oInput = JSON.parse(`{ "__proto__": { "Role": "admin" }, "Name": "John" }`);
+const oAssigned = {};
+for (const sKey of Object.keys(oInput)) {
+    oAssigned[sKey] = oInput[sKey];
+}
+Object.keys(oAssigned);  // => ["Name"]
+oAssigned.Role;          // => admin (from the new prototype)
+
 // Deep Copy: A WeakMap Remembers What Has Been Copied
 // NOTE: The copy must be in the map before its properties are read, otherwise a cycle never ends.
+// Object.defineProperty creates each key as an own property, also "__proto__". Symbol keys are not copied.
 function copyDeep(xValue, oSeen = new WeakMap()) {
     if (typeof xValue !== "object" || xValue === null) {
         return xValue;
@@ -184,7 +200,12 @@ function copyDeep(xValue, oSeen = new WeakMap()) {
     const xCopy = Array.isArray(xValue) ? [] : {};
     oSeen.set(xValue, xCopy);
     for (const sKey of Object.keys(xValue)) {
-        xCopy[sKey] = copyDeep(xValue[sKey], oSeen);
+        Object.defineProperty(xCopy, sKey, {
+            value: copyDeep(xValue[sKey], oSeen),
+            enumerable: true,
+            writable: true,
+            configurable: true
+        });
     }
     return xCopy;
 }
@@ -193,6 +214,12 @@ oCopy === oTeam;                      // => false
 oCopy.Members[0].Team === oCopy;      // => true (the cycle points into the copy)
 copyDeep(oOrder).From === oAddress;   // => false
 getError(() => copyDeep(new Date()));  // => TypeError: Cannot copy Date
+
+const oInputCopy = copyDeep(oInput);
+Object.keys(oInputCopy);                                     // => ["__proto__", "Name"]
+Object.getPrototypeOf(oInputCopy) === Object.prototype;      // => true
+oInputCopy.Role;                                             // => undefined
+Object.keys(copyDeep({ [Symbol("ID")]: 1, Name: "John" }));  // => ["Name"]
 
 // structuredClone: Does the Same and Knows Date, Map and Set
 const oClone = structuredClone({ Team: oTeam, Date: new Date(0), Tags: new Set(["a"]) });
@@ -204,7 +231,8 @@ structuredClone(new (class Item { ID = 1; })()).constructor.name;  // => Object 
 
 // Cost: A Call per Step against a Loop, a Ratio Instead of a Time
 // NOTE: Both ways run first without measuring, their order changes, and the result is used.
-// See ./Benchmarking.js in 08. A tree walk took only 2 to 3 times as long as one with an own stack.
+// See ./Benchmarking.js in 08. For a tree walk against an own stack the ratio was
+// about 2 in a chain of 2,000 nodes and 1.1 to 1.2 in a balanced tree (four starts w/ Node.js 24 and 26).
 const count = (iValue) => (iValue === 0 ? 0 : 1 + count(iValue - 1));
 let iTotal = 0;
 const oWays = {
