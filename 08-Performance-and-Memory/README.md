@@ -7,6 +7,7 @@ How to measure first, and then where time and memory get lost, in the page and i
 | [Complexity.js](Complexity.js) | growth with 4 times the data, hidden loops, `Set` and `Map` as an index, spread in `reduce`, `shift`, binary search | Node.js | — | [Complexity.md](Complexity.md) |
 | [HttpCaching.js](HttpCaching.js) | `Cache-Control` per kind of response, hashed file names, `ETag` and 304, `Vary`, `no-cache` against `no-store` | Node.js | `immutable` | [HttpCaching.md](HttpCaching.md) |
 | [LayoutThrashing.js](LayoutThrashing.js) | forced layout, reading before writing, a queue per picture, `transform`, `contain` | Browser | — | [LayoutThrashing.md](LayoutThrashing.md) |
+| [LongLists.js](LongLists.js) | rows in portions, `content-visibility` on groups, virtual rows, and what they break: search, focus, screen readers | Browser | `content-visibility` | [LongLists.md](LongLists.md) |
 | [LongTasks.js](LongTasks.js) | work in portions with a time budget, `scheduler.yield` with a fallback, cancelling, observers for long tasks, frames and interactions | Browser | `scheduler`, Long Tasks, Event Timing | [LongTasks.md](LongTasks.md) |
 | [Measuring.js](Measuring.js) | `performance.now`, async work, percentiles, cold run, marks and measures, `PerformanceObserver` | Node.js, browser | — | [Measuring.md](Measuring.md) |
 | [MemoryLeaks.js](MemoryLeaks.js) | what keeps an object alive: closures, listeners, timers, caches; LRU cache, buffers, heap limit | Node.js | listeners with a signal, Node.js 24.22 | [MemoryLeaks.md](MemoryLeaks.md) |

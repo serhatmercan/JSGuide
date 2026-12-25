@@ -112,7 +112,7 @@ expect speed from it.
 - `requestAnimationFrame`, `ResizeObserver` and `contain` are Baseline widely available.
 
 > ⚠️ **VERSION-DEPENDENT: `content-visibility`.** It also skips the layout of content outside the visible area; Baseline
-> newly available (2025-09-15). See LongLists (planned).
+> newly available (2025-09-15). See [LongLists.md](LongLists.md).
 
 > ⚠️ **VERSION-DEPENDENT: long animation frames.** The field `forcedStyleAndLayoutDuration` finds forced layouts on the
 > devices of real users, only in browsers based on Chromium (Chrome 123, read 2026-12-24).
@@ -136,4 +136,5 @@ expect speed from it.
 - [Profiling.md](Profiling.md): recording a page and reading the result
 - [DOM.js](../05-Browser-Platform/DOM.js): selecting and changing elements
 - [WebVitals.md](WebVitals.md): layout shifts that the user sees
-- Planned: Observers, LongLists
+- [LongLists.md](LongLists.md): rows out of sight that need no layout
+- Planned: Observers
