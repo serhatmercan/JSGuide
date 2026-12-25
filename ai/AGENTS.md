@@ -92,6 +92,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `RegExpDoS.js`: catastrophic backtracking, measuring growth, safe patterns, length limit, worker with a time limit [ES2025]; chapter `RegExpDoS.md`
 - `SupplyChain.md`: lockfile and `npm ci`, install scripts, audit, provenance, Subresource Integrity, choosing a dependency [npm 12]
 - `TokenStorage.md`: session cookie or web storage, `__Host-`, session ID or token, rotation, logout, passkeys
+- `UrlValidation.js`: `URL.parse`, checks that fail, open redirect, SSRF: allowlist, redirects, private addresses with `net.BlockList` [`URL.parse`]; chapter `UrlValidation.md`
 - `WebCrypto.js`: digest, HMAC, AES-GCM and its IV, HKDF, PBKDF2, non-extractable keys, Ed25519 [Ed25519, top-level await; `InvalidAccessError`, Node.js 24.18]; chapter `WebCrypto.md`
 - `XSS.js`: sinks, escaping per context, safe URLs, JSON in a page, Sanitizer API, Trusted Types [Trusted Types, Sanitizer API]; chapter `XSS.md`
 
