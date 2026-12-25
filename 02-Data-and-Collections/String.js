@@ -2,7 +2,7 @@
 const sText = "John Doe locates in John Doe";
 const iValue = 5;
 
-// Char At: Find Index of First Matched Character 
+// Char At: Character at an Index
 "John".charAt(3); // => n
 
 // Concatenate
@@ -22,8 +22,11 @@ sText.indexOf("Doe"); // => 5
 // Last Index Of: Last Index Of Text
 sText.lastIndexOf("Doe"); // => 25
 
-// Locale Compare: ASCII => Returns -1 , 0 , 1
+// Locale Compare: Order of a Language => Negative, 0 or Positive
+// NOTE: Only the sign is guaranteed, not -1 or 1. Operators such as < compare character codes. See Sorting (planned).
 "abc".localeCompare("abd");	// => -1
+"a".localeCompare("B") < 0;	// => true
+"a" < "B";					// => false
 
 // Match: Split String By Character Length
 "123456789012345678901234567890".match(/.{1,10}/g); // => ["1234567890", "1234567890", "1234567890"]
@@ -36,13 +39,13 @@ sText.lastIndexOf("Doe"); // => 25
 "10".padStart(10, 0); // => "0000000010"
 
 // Replace: Replace First Matched 
-sText.replace("John", "Oliver");
+sText.replace("John", "Oliver"); // => Oliver Doe locates in John Doe
 
 // Replace: Replace First Matched Ignore Case Sensitive
 sText.replace(/JOHN/i, "Oliver"); // => Oliver Doe locates in John Doe
 
 // Replace: Replace All Matched 
-sText.replace(/John/g, "Oliver");
+sText.replace(/John/g, "Oliver"); // => Oliver Doe locates in Oliver Doe
 
 // Search
 sText.search("John"); // => 0
