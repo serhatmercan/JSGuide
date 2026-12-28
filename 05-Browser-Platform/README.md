@@ -5,11 +5,11 @@ DOM, browser objects, events, storage and HTTP requests.
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
 | [DOM.js](DOM.js) | selecting, creating and changing DOM elements | Browser | — | — |
-| [BOM.js](BOM.js) | `window`, `location`, `history`, `navigator`, clipboard, pop-ups | Browser | — | — |
-| [Event.js](Event.js) | adding and removing event listeners | Browser | — | — |
-| [Storage.js](Storage.js) | `localStorage`, `sessionStorage`, cookies, IndexedDB | Browser | — | — |
+| [BOM.js](BOM.js) | `screen`, `window`, `location`, `history`, `navigator`, clipboard, pop-ups, timers | Browser | — | — |
+| [Event.js](Event.js) | adding and removing event listeners, what `removeEventListener` needs, `onclick` | Browser | — | — |
+| [Storage.js](Storage.js) | `localStorage` and its limit, `sessionStorage`, cookies and their attributes, IndexedDB | Browser | — | — |
 | [AJAX.js](AJAX.js) | `XMLHttpRequest` (legacy), `fetch` | Browser | — | — |
-| [Http.js](Http.js) | GET, POST and DELETE requests with `fetch` | Browser | — | — |
+| [Http.js](Http.js) | GET, POST and DELETE requests with `fetch`, an error status, an empty answer, no answer | Browser | — | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
@@ -17,5 +17,8 @@ DOM, browser objects, events, storage and HTTP requests.
 - **Chapter:** the text that explains the why, `—` if there is none.
 
 The files need an HTML page with the elements they select. `AJAX.js` and `Http.js` call the public demo API `jsonplaceholder.typicode.com`.
+
+**Tested** in Chrome 159 and Edge 159: each file runs to its end, and its `// =>` comments match the results. A local
+server stood in for the demo API. Firefox and Safari were not tested. `run_examples.py` does not run these files.
 
 Back to the [overview](../README.md#topics-covered).

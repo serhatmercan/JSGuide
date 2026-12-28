@@ -85,11 +85,11 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 05-Browser-Platform
 
 - `DOM.js`: selecting, creating and changing DOM elements
-- `BOM.js`: `window`, `location`, `history`, `navigator`, clipboard, pop-ups
-- `Event.js`: adding and removing event listeners
-- `Storage.js`: `localStorage`, `sessionStorage`, cookies, IndexedDB
+- `BOM.js`: `screen`, `window`, `location`, `history`, `navigator`, clipboard, pop-ups, timers
+- `Event.js`: adding and removing event listeners, what `removeEventListener` needs, `onclick`
+- `Storage.js`: `localStorage` and its limit, `sessionStorage`, cookies and their attributes, IndexedDB
 - `AJAX.js`: `XMLHttpRequest` (legacy), `fetch`
-- `Http.js`: GET, POST and DELETE requests with `fetch`
+- `Http.js`: GET, POST and DELETE requests with `fetch`, an error status, an empty answer, no answer
 
 ### 06-Node
 

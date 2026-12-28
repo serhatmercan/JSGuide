@@ -4,15 +4,14 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **103 example files**, about 15,800 lines of JavaScript, in 10 of 12 planned folders
+- **103 example files**, about 16,000 lines of JavaScript, in 10 of 12 planned folders
   ([Topics Covered](#topics-covered)). **Chapters:** 61.
 - **What runs where:** 86 files run to the end in Node.js, 2 stop there as expected, and 15 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
-  compares their `// =>` comments with the real results. Files marked `Node.js, browser`,
-  `07-Security/XSS.js` and the browser files of `08-Performance-and-Memory` were also run once
-  in Chrome 159. The other browser files are syntax-checked, not run as a whole.
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (19.1 KB) maps topics to files and names the
+  compares their `// =>` comments with the real results. Most browser files were run in a real
+  browser, too ([Running Examples](#running-examples)).
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (19.3 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -99,7 +98,15 @@ The column "Runs in" in each folder README says where a file runs:
 
 - **One file:** `node 02-Data-and-Collections/Array.js` from the repository root, or open a page that loads the browser file.
 - **All Node.js files:** `python tools/run_examples.py` runs them and compares every `// =>` comment with the real result, except samples marked `e.g.` It uses `node` from the PATH; the environment variable `JSGUIDE_NODE` can list several Node.js binaries instead, separated like PATH.
-- **Browser files:** except `07-Security/XSS.js` they are syntax-checked, not run as a whole. Some call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
+- **Browser files:** `run_examples.py` does not run them. They were tested by hand-started scripts:
+
+| Files | Tested in |
+|---|---|
+| `05-Browser-Platform`, `12-Third-Party/jQuery.js` | Chrome 159 and Edge 159, with every `// =>` comment compared |
+| `07-Security/XSS.js`, the browser files of `08-Performance-and-Memory`, all files marked `Node.js, browser` | Chrome 159, run once |
+| `04-Async-and-Concurrency/Promise.js`, `12-Third-Party/Axios.js`, `12-Third-Party/GoogleMap.js` | syntax-checked only, not run |
+
+  No file was tested in Firefox or Safari. Some files call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
 
 ## For AI Assistants
 

@@ -13,6 +13,8 @@ Libraries and APIs that are not part of JavaScript, kept for reference.
 - **Version:** the ECMAScript edition to watch, `—` if there is none.
 - **Chapter:** the text that explains the why, `—` if there is none.
 
+`jQuery.js` was tested in Chrome 159 and Edge 159 with jQuery 3.4.1. `Axios.js` and `GoogleMap.js` are only syntax-checked.
+
 Each file needs its library, for example from a `<script>` CDN tag. `GoogleMap.js` also needs an API key.
 
 Back to the [overview](../README.md#topics-covered).
