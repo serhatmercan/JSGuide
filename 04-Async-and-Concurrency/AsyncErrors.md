@@ -96,3 +96,4 @@ rejection becomes an uncaught exception and the process ends with exit code 1.
 - [PromiseCombinators.md](PromiseCombinators.md): what happens when one of several promises rejects
 - [EventLoop.md](EventLoop.md): why a timer callback runs outside your `try` block
 - [TryCatch.js](../01-Language-Core/TryCatch.js): synchronous errors
+- [ErrorHandling.md](../01-Language-Core/ErrorHandling.md): where to catch, `cause`, what a log entry may contain

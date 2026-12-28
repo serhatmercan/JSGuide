@@ -118,6 +118,7 @@ exits with 128 plus the number of the signal. So test a shutdown on the system w
 ## Related files
 
 - [AsyncErrors.md](../04-Async-and-Concurrency/AsyncErrors.md): errors in promises, before they become the last resort
+- [ErrorHandling.md](../01-Language-Core/ErrorHandling.md): where to catch an error, so that it does not end the process
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): the end of a process at its memory limit
 - [Injection.md](../07-Security/Injection.md): input that starts another program
 - [HttpServer.md](HttpServer.md): closing connections
