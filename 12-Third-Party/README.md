@@ -5,7 +5,7 @@ Libraries and APIs that are not part of JavaScript, kept for reference.
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
 | [Axios.js](Axios.js) | HTTP requests with the Axios library *(third-party)* | Browser | — | — |
-| [jQuery.js](jQuery.js) | jQuery selectors and DOM manipulation *(third-party)* | Browser | — | — |
+| [jQuery.js](jQuery.js) | jQuery selectors, DOM manipulation and `$.ajax` *(third-party)* | Browser | — | — |
 | [GoogleMap.js](GoogleMap.js) | Google Maps JavaScript API example *(third-party)* | Browser | — | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there

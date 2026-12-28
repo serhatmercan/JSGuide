@@ -88,7 +88,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `BOM.js`: `window`, `location`, `history`, `navigator`, clipboard, pop-ups
 - `Event.js`: adding and removing event listeners
 - `Storage.js`: `localStorage`, `sessionStorage`, cookies, IndexedDB
-- `AJAX.js`: `XMLHttpRequest` (legacy), `fetch`, `$.ajax` (needs jQuery)
+- `AJAX.js`: `XMLHttpRequest` (legacy), `fetch`
 - `Http.js`: GET, POST and DELETE requests with `fetch`
 
 ### 06-Node
@@ -148,7 +148,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 12-Third-Party
 
 - `Axios.js`: HTTP requests with the Axios library *(third-party)*
-- `jQuery.js`: jQuery selectors and DOM manipulation *(third-party)*
+- `jQuery.js`: jQuery selectors, DOM manipulation and `$.ajax` *(third-party)*
 - `GoogleMap.js`: Google Maps JavaScript API example *(third-party)*
 
 ## 3 Labels to respect
@@ -161,6 +161,6 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - Chapters are the `.md` files next to the examples. Read the chapter before you choose between alternatives; it explains trade-offs and links its sources.
 - `// NOTE:` explains a trap or a fix that is not obvious. Read it before you reuse the lines below it.
 - `// => <value>` is the result of the statement. Results marked `e.g.` are samples and differ between runs or machines.
-- Third-party libraries, not plain JavaScript: everything in `12-Third-Party`, and `$.ajax` in `05-Browser-Platform/AJAX.js`. Use them only if the project already does.
-- Legacy patterns are kept on purpose for comparison: `XMLHttpRequest` and `$.ajax` in `AJAX.js`, `substr` in `String.js`, `var` in `Definition.js` and `Fundamentals.js`. Do not modernize them; in new code use `fetch`, `slice`, `const` and `let`.
+- Third-party libraries, not plain JavaScript: everything in `12-Third-Party`. Use them only if the project already does.
+- Legacy patterns are kept on purpose for comparison: `XMLHttpRequest` in `AJAX.js`, `$.ajax` in `jQuery.js`, `substr` in `String.js`, `var` in `Definition.js` and `Fundamentals.js`. Do not modernize them; in new code use `fetch`, `slice`, `const` and `let`.
 - Demo endpoints (`jsonplaceholder.typicode.com`), service paths, keys (`"xxx"`) and names are placeholders. Replace them with values of the project.
