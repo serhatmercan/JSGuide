@@ -18,7 +18,8 @@ DOM, browser objects, events, storage and HTTP requests.
 
 The files need an HTML page with the elements they select. `AJAX.js` and `Http.js` call the public demo API `jsonplaceholder.typicode.com`.
 
-**Tested** in Chrome 159 and Edge 159: each file runs to its end, and its `// =>` comments match the results. A local
-server stood in for the demo API. Firefox and Safari were not tested. `run_examples.py` does not run these files.
+**Tested** in Chrome 159, Edge 159 and Firefox 162: each file runs to its end, and its `// =>` comments match the
+results, except samples marked `e.g.`, which are not compared. A local server stood in for the demo API. Safari was not
+tested. `run_examples.py` does not run these files.
 
 Back to the [overview](../README.md#topics-covered).
