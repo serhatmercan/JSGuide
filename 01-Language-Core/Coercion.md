@@ -50,8 +50,9 @@ If the first method gives an object, the other one is asked. An object can take 
 `Symbol.toPrimitive`, see [Symbols.js](../03-Functions-and-Patterns/Symbols.js). `===` and a condition convert no
 object.
 
-**Plus is two operators.** If one side is a text after this step, both become text. Otherwise both become numbers. `-`,
-`*` and `/` always calculate. So `"5" + 2` is `"52"`, and `"5" - 2` is `3`.
+**Plus is two operators.** If one side is a text after this step, both become text. Otherwise both become numeric: a
+`BigInt` stays a `BigInt`, every other value becomes a number. `-`, `*` and `/` always calculate. So
+`"5" + 2` is `"52"`, and `"5" - 2` is `3`.
 
 **`==` step by step:**
 
@@ -66,8 +67,9 @@ explains why `==` has no logic across three values: `"" == 0` and `"0" == 0` are
 texts.
 
 **`<` has other rules than `==`.** Two texts are compared character by character, so `"10" < "9"` is true. In every
-other case both sides become numbers, and `null` becomes `0`. So `null >= 0` is true while `null == 0` is false. With
-`NaN` all four comparisons (`<`, `>`, `<=`, `>=`) are false.
+other case both sides become numeric, and `null` becomes `0`. So `null >= 0` is true while `null == 0` is false. A
+`BigInt` is compared exactly, also with a number: `2n ** 53n + 1n > 2 ** 53` is true. With `NaN` all four
+comparisons (`<`, `>`, `<=`, `>=`) are false.
 
 **Where JavaScript refuses.** `1 + 1n` and `"a" + Symbol()` throw a `TypeError`, because each guess could lose
 something. A comparison such as `1n < 2` works.

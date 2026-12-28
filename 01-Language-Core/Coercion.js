@@ -33,12 +33,13 @@ sFlag === "true";  // => false
 "1" + 2 + 3;  // => "123"
 [1] + [2];    // => "12"
 
-// Plus: w/out a Text Both Become Numbers
+// Plus: w/out a Text Both Become Numbers, but a BigInt Stays a BigInt
 true + true;    // => 2
 1 + null;       // => 1
 1 + undefined;  // => NaN
+1n + 1n;        // => 2n
 
-// Minus, Times, Divided by: Always Numbers
+// Minus, Times, Divided by: Never a Text
 "5" - 2;    // => 3
 "5" * "2";  // => 10
 "5" - "x";  // => NaN
@@ -132,6 +133,13 @@ String(Symbol("ID"));  // => Symbol(ID)
 // A Text and a Comparison Accept a BigInt
 1n + "a";  // => "1a"
 1n < 2;    // => true
+
+// A Comparison Does Not Turn the BigInt into a Number
+const iLimit = 2 ** 53;
+const iAboveLimit = 2n ** 53n + 1n;
+
+iAboveLimit > iLimit;          // => true
+Number(iAboveLimit) > iLimit;  // => false (the last digit is lost)
 
 // Object.is: No Conversion, and Two Differences from ===
 Object.is(NaN, NaN);  // => true
