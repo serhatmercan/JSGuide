@@ -95,9 +95,9 @@ The row knows its parent, and the parent knows all its children.
 > removed is no longer called, but it stays in memory. The example file needs 24.22 for this line.
 
 > ⚠️ **VERSION-DEPENDENT: `using`.** ES2027, Baseline newly available since 2026-12-14. It calls the clean-up of an
-> object at the end of the block, so nobody can forget it. It works correctly from Node.js 24.5.0 on. In 24.0 to 24.4 a
-> closure that uses the variable keeps the resource open, without an error. See
-> [ResourceManagement.md](../01-Language-Core/ResourceManagement.md).
+> object on every way out of the block, also after `return` or an error. The keyword itself can still be forgotten, and
+> nothing warns you. It works correctly from Node.js 24.5.0 on. In 24.0 to 24.4 a closure that uses the variable keeps the
+> resource open, without an error. See [ResourceManagement.md](../01-Language-Core/ResourceManagement.md).
 
 ## Sources
 
