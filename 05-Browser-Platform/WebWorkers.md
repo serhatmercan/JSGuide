@@ -57,7 +57,7 @@ connected.
 - **One worker or several:** one is enough to keep the page usable. More are faster only if the work can be divided, and
   not beyond the number of processor cores.
 - **Shared worker or `BroadcastChannel`:** a shared worker holds one state or one connection for all tabs. If the tabs
-  only tell each other something, a channel is simpler.
+  only tell each other something, a channel is simpler, see [CrossContext.js](CrossContext.js).
 
 ## Common mistakes
 

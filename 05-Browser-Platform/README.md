@@ -15,13 +15,14 @@ DOM, browser objects, events, storage and HTTP requests.
 | [Observers.js](Observers.js) | `IntersectionObserver`, `ResizeObserver` and its loop warning, `MutationObserver` and `takeRecords`, `matchMedia`, what keeps an observer alive | Browser | — | — |
 | [PageLifecycle.js](PageLifecycle.js) | visible and hidden, `pagehide`, `pageshow` and the back/forward cache, `unload`, `sendBeacon`, a draft, pausing while hidden, `beforeunload` | Browser | — | [PageLifecycle.md](PageLifecycle.md) |
 | [WebWorkers.js](WebWorkers.js) | messages, one answer per request, copy and transfer, module workers, errors and rejections, `terminate()` against `close()`, `SharedWorker` | Browser | `SharedWorker` | [WebWorkers.md](WebWorkers.md) |
+| [CrossContext.js](CrossContext.js) | `postMessage` with a check of origin, source and shape, `MessageChannel`, `BroadcastChannel`, Web Locks and a deadlock | Browser | — | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
 - **Version:** the ECMAScript edition to watch, `—` if there is none.
 - **Chapter:** the text that explains the why, `—` if there is none.
 
-The files need an HTML page with the elements they select. `EventModel.js`, `Observers.js` and `PageLifecycle.js` build their own. `FetchAdvanced.js` and `PageLifecycle.js` need a server with the answers that are listed at their top; open the page under `127.0.0.1`. `AJAX.js` and `Http.js` call the public demo API `jsonplaceholder.typicode.com`.
+The files need an HTML page with the elements they select. `EventModel.js`, `Observers.js` and `PageLifecycle.js` build their own. `FetchAdvanced.js` and `PageLifecycle.js` need a server with the answers that are listed at their top; open the page under `127.0.0.1`. `CrossContext.js` needs a second page on another port, its text is at the top. `AJAX.js` and `Http.js` call the public demo API `jsonplaceholder.typicode.com`.
 
 **Tested** in Chrome 159, Edge 159 and Firefox 162: each file runs to its end, and its `// =>` comments match the
 results, except samples marked `e.g.`, which are not compared. A local server stood in for the demo API. Safari was not

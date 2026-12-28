@@ -111,5 +111,6 @@ tools of Chrome.
 
 - [WebVitals.md](../08-Performance-and-Memory/WebVitals.md): what to measure and send
 - [FetchAdvanced.md](FetchAdvanced.md): `keepalive` and its limit
+- [CrossContext.js](CrossContext.js): locks and channels between tabs
 - [TokenStorage.md](../07-Security/TokenStorage.md): what does not belong in the storage of the page
 - [Process.md](../06-Node/Process.md): the end of a Node.js process
