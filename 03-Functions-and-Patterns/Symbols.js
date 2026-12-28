@@ -95,6 +95,7 @@ oResult instanceof Promise;                      // => true
 oResult.then((aPages) => console.log(aPages));  // => ["page 1", "page 2"]
 
 // Symbol.toPrimitive: One Method for All Conversions
+// NOTE: Which operator sends which hint is in ./Coercion.md in 01-Language-Core.
 const oPrice = {
     Amount: 12.5,
     [Symbol.toPrimitive](sHint) {
