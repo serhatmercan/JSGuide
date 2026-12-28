@@ -111,4 +111,4 @@ Division drops the fraction. `Math` methods and plain `JSON.stringify()` do not 
 - [Math.js](Math.js): the methods of `Math`, random numbers
 - [JSON.js](JSON.js): large numbers and `BigInt` in JSON
 - [Sqlite.js](../06-Node/Sqlite.js): 64 bit integers in a database
-- Planned: Coercion in `01`, what `+` and `==` convert
+- [Coercion.md](../01-Language-Core/Coercion.md): what `+` and `==` convert

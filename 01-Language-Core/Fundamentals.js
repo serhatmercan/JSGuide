@@ -90,6 +90,7 @@ Object.getPrototypeOf(oCar) === Car.prototype; // => true
 // =====================
 // Equality & Type Coercion
 // =====================
+// More: ./Coercion.js
 0 == "0";   // => true  (loose equality coerces types)
 0 === "0";  // => false (strict equality, no coercion)
 null == undefined;  // => true
