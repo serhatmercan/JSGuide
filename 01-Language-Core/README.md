@@ -16,6 +16,7 @@ Values, conditions, loops, errors, and the concepts behind them.
 | [ResourceManagement.js](ResourceManagement.js) | `using`, `await using`, closing order, `SuppressedError`, `DisposableStack`, `AsyncDisposableStack`, `move()`, Node.js objects, traps | Node.js | ES2027, Node.js 24.5+ | [ResourceManagement.md](ResourceManagement.md) |
 | [Destructuring.js](Destructuring.js) | objects and arrays, defaults only for `undefined`, nested patterns, computed names, rest, swap, `Map` entries, function parameters, the missing semicolon | Node.js | — | — |
 | [Operators.js](Operators.js) | `??` against logical OR, logical assignment, optional chaining, precedence, `**`, bitwise operators and 32 bits, a line break after `return` | Node.js | ES2021 | — |
+| [TemplateLiterals.js](TemplateLiterals.js) | expressions, line breaks and indentation, tagged templates, `raw` and `String.raw`, the same list of texts at each call, invalid escapes | Node.js | — | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
