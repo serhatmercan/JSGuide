@@ -108,6 +108,11 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   - `e.g. <value>` anywhere in the text: a sample, not compared. Use it only
     for dates, time zones, locales, random numbers, timings and counts that
     depend on threads or timing (a race between workers).
+  - `Chrome and Edge 159: <value>; Firefox 162: <value>`, only in Browser files:
+    the result differs between browsers, and each part is compared in its own
+    browser. Use it when the difference is stable, so when each browser gives
+    the same value in every run, and name the versions tested. `e.g.` would hide
+    such a difference; keep it for values that change from run to run.
 - Text that is not a result gets a comment without an arrow.
 - The runner sets the time zone to UTC. Use a fixed date, or mark a sample.
 - A `Node.js, stops` file names its error in one line at the top:
