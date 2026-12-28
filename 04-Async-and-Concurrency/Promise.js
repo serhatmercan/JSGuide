@@ -16,6 +16,8 @@ const setTimer = Duration => {
 };
 
 async function trackUserHandler() {
+    console.log("Getting Position...");
+
     try {
         const oPosData = await getPosition();
         const oTimerData = await setTimer(2000);
@@ -24,17 +26,20 @@ async function trackUserHandler() {
     }
 
     setTimer(1000).then(() => { console.log("Timer Done!") });
-
-    console.log("Getting Position...");
 }
 
 oButton.addEventListener('click', trackUserHandler);
 
 // Return Data
-Promise.race([getPosition(), setTimer(1000)]).then(oData => { console.log(oData) });
+// NOTE: race() and all() reject when the user refuses the position, so they need catch(). allSettled() never rejects.
+Promise.race([getPosition(), setTimer(1000)])
+    .then(oData => { console.log(oData) })
+    .catch(oError => { console.log(oError.message) });
 
 // Return Array
-Promise.all([getPosition(), setTimer(1000)]).then(oData => { console.log(oData) });
+Promise.all([getPosition(), setTimer(1000)])
+    .then(oData => { console.log(oData) })
+    .catch(oError => { console.log(oError.message) });
 
 // Return Array Object
 Promise.allSettled([getPosition(), setTimer(1000)]).then(oData => { console.log(oData) });

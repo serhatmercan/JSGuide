@@ -104,9 +104,10 @@ The column "Runs in" in each folder README says where a file runs:
 |---|---|
 | `05-Browser-Platform`, `12-Third-Party/jQuery.js` | Chrome 159, Edge 159 and Firefox 162, with every `// =>` comment compared, except samples marked `e.g.` |
 | `07-Security/XSS.js`, the browser files of `08-Performance-and-Memory`, all files marked `Node.js, browser` | Chrome 159, run once |
-| `04-Async-and-Concurrency/Promise.js`, `12-Third-Party/Axios.js`, `12-Third-Party/GoogleMap.js` | syntax-checked only, not run |
+| `04-Async-and-Concurrency/Promise.js` | Chrome 159, Edge 159 and Firefox 162, run once with and without a position |
+| `12-Third-Party/Axios.js`, `12-Third-Party/GoogleMap.js` | syntax-checked only, not run |
 
-  No file was tested in Safari, and only the files in the first row were tested in Firefox. Some files call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
+  No file was tested in Safari, and only the files in the rows that name it were tested in Firefox. Some files call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
 
 ## For AI Assistants
 
