@@ -1,8 +1,10 @@
 // jQuery
 // Import HTML Page
+// NOTE: Use 3.5.0 or later. Up to 3.4.1, html() and similar methods rewrote the markup with a regular expression, and
+// that could turn harmless text into code (XSS).
 /*
 <head>
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 </head>
 <body>
 	<div id="Div">
