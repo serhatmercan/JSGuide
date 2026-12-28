@@ -112,7 +112,8 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
 - The runner sets the time zone to UTC. Use a fixed date, or mark a sample.
 - A `Node.js, stops` file names its error in one line at the top:
   `// STOPS IN NODE.JS: ReferenceError: alert is not defined`.
-- In a file whose first line says `Node.js 26+`, older versions are skipped.
+- In a file whose first line says `Node.js 26+` or `Node.js 24.5+`, older
+  versions are skipped.
 
 ## Versions and sources
 - A file that needs a feature newer than Node.js 24 or not yet widely
