@@ -1,3 +1,15 @@
+// Required HTML
+/*
+<div><div id="Item"></div></div>
+<p id="Element" class="intro">Intro</p>
+<form name="Form"><input name="Email"></form>
+<button id="Button">Say Hello</button>
+<div id="Div">
+  <p id="Demo">Demo Paragraph</p>
+</div>
+<ul id="List"></ul>
+*/
+
 // Call Parent
 const oItem = document.getElementById("Item");
 
@@ -8,23 +20,17 @@ if (oItem?.parentElement) {
 }
 
 // Find HTML Elements
-document.getElementById("Element");           // Find Element w/ ID	          => ID     = "Element"
-document.getElementsByTagName("p")[0];        // Find Element w/ Tag          => Tag    =	<p>
-document.getElementsByClassName("intro")[0];  // Find Element w/ Class	      => Class  =	intro
-document.querySelectorAll("p.intro")[0];      // Find Element w/ Tag & Class	=> Tag		=	<p>		      Class =	intro
-document.forms["Form"][0];                    // Find Element w/ Form			    => Form	  =	Form
+document.getElementById("Element");           // => <p id="Element" class="intro">Intro</p> (ID)
+document.getElementsByTagName("p")[0];        // => <p id="Element" class="intro">Intro</p> (Tag)
+document.getElementsByClassName("intro")[0];  // => <p id="Element" class="intro">Intro</p> (Class)
+document.querySelectorAll("p.intro")[0];      // => <p id="Element" class="intro">Intro</p> (Tag & Class)
+document.forms["Form"][0];                    // => <input name="Email"> (the first field of the form)
 
 // Changing HTML Style
-/*
-<div id="Div"> 
-  <p id="Demo">Demo Paragraph</p>
-</div>
-*/
-
 // NOTE: `?.` can only be used to READ safely, never as an assignment target - guard first instead.
 const oDemoEl = document.getElementById("Demo");
 if (oDemoEl) {
-  oDemoEl.style.display = "none";            // Hide Element (fixed typo: dispaly -> display)
+  oDemoEl.style.display = "none";            // Hide Element
   oDemoEl.style.color = "blue";              // Change Element Text Color
   oDemoEl.style.backgroundColor = "#1ec5e5"; // Change Element Text Background Color
 }
@@ -45,17 +51,19 @@ function sayHello() {
 const oParagraph = document.createElement("p");
 const oNode = document.createTextNode("This is a new paragraph");
 const oChild = document.getElementById("Demo");
-let oParent = document.getElementById("Div"); // let: reassigned to null below, const would throw "Assignment to constant variable"
+// NOTE: let, because it is set to null below. With const that is a TypeError
+let oParent = document.getElementById("Div");
 
 oParagraph.appendChild(oNode);            // Creating a New Nodes
 oParent.appendChild(oParagraph);          // Add Node To Division Ending
 oParent.insertBefore(oParagraph, oChild); // Add Node To Insert Before Child
 oParent.replaceChild(oParagraph, oChild); // Replace Place Children
+oParent.textContent.trim();               // => This is a new paragraph
 oParent.remove();                         // Remove Node From Page
-oParent.removeChild(oParagraph);          // Remove Node From Parent (NOTE: oChild is no longer a child, replaceChild() removed it)
+oParent.removeChild(oParagraph);          // Remove Node From Parent (oChild is no longer a child after replaceChild())
 
 document.body.insertAdjacentElement("afterbegin", oParent); // Add Item to Body
-document.body.removeChild(oParent);                         // Remove Item From Body 
+document.body.removeChild(oParent);                         // Remove Item From Body
 oParent.remove();                                           // Remove Item From Body
 oParent = null;                                             // Clear Item
 
@@ -74,14 +82,13 @@ aNodes.forEach(oNode => {
 });
 
 // Create Element in HTML
-// <ul id="List"></ul>;
+// <ul id="List"></ul>
 
 const aData = [
   { id: "X", title: "First Movie", rating: 4, URL: "https://example.com/first.jpg" },
   { id: "Y", title: "Second Movie", rating: 5, URL: "https://example.com/second.jpg" }
 ];
 
-// eslint-disable-next-line no-unused-vars
 const createElement = (oData) => {
   const oNewElement = document.createElement("li");
   const oImageBox = document.createElement("div");
@@ -89,6 +96,7 @@ const createElement = (oData) => {
   const oInfoBox = document.createElement("div");
   const oTitle = document.createElement("h2");
   const oRating = document.createElement("p");
+  const oDeleteButton = document.createElement("button");
 
   // NOTE: textContent shows data as plain text - innerHTML would run markup that the data contains (XSS)
   oNewElement.className = "movie-element";
@@ -99,11 +107,15 @@ const createElement = (oData) => {
   oTitle.textContent = oData.title;
   oRating.textContent = `${oData.rating}/5 stars`;
 
+  oDeleteButton.type = "button";
+  oDeleteButton.textContent = `Delete ${oData.title}`;
+
   oImageBox.append(oImage);
-  oInfoBox.append(oTitle, oRating);
+  oInfoBox.append(oTitle, oRating, oDeleteButton);
   oNewElement.append(oImageBox, oInfoBox);
 
-  oNewElement.addEventListener("click", deleteElement.bind(null, oData.id));
+  // NOTE: Use a button for an action. A click listener on the <li> does not work with the keyboard.
+  oDeleteButton.addEventListener("click", deleteElement.bind(null, oData.id));
   document.getElementById("List").append(oNewElement);
 };
 
@@ -122,6 +134,8 @@ aData.forEach(oData => createElement(oData));
 
 // Delete Element
 deleteElement("X");
+document.querySelector("#List h2").textContent; // => Second Movie
+document.querySelectorAll("#List li").length;   // => 1
 
 // HTML DOM Audio Object
 const addAudio = (sURL) => {
