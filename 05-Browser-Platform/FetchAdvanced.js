@@ -2,24 +2,27 @@
 
 // Server: The Answers That This File Expects
 /*
-GET    /api/orders      200  [{ "ID": 1, "Text": "Tea" }, { "ID": 2, "Text": "Milk" }]
-GET    /api/orders/99   404  { "Message": "No such order" }
-GET    /api/orders/bad  502  <h1>Bad Gateway</h1>, as text/html
+GET    /api/orders        200  [{ "ID": 1, "Text": "Tea" }, { "ID": 2, "Text": "Milk" }]
+GET    /api/orders/99     404  { "Message": "No such order" }
+GET    /api/orders/bad    502  <h1>Bad Gateway</h1>, as text/html
+GET    /api/orders/empty  500  null, as application/json
 DELETE /api/orders/1    204
-GET    /api/old         302  Location: /api/orders
-GET    /api/slow        200  "done", after 2 seconds
-GET    /api/report      200  100,000 bytes in several parts, with Content-Length
-GET    /api/counter     200  { "Requests": <number of requests until now> }, Cache-Control: max-age=60
-any    /api/echo        200  { "Method": ..., "Type": <Content-Type or null>, "Cookie": <true, if there is one> }
+GET    /api/old           302  Location: /api/orders
+GET    /api/slow          200  "done", after 2 seconds
+GET    /api/report        200  100,000 bytes in several parts, with Content-Length
+GET    /api/packed        200  the same 100,000 bytes, with Content-Encoding: gzip, allowed for all origins (CORS)
+GET    /api/counter       200  { "Requests": <number of requests until now> }, Cache-Control: max-age=60
+any    /api/echo          200  { "Method": ..., "Type": <Content-Type or null>, "Cookie": <true, if there is one> }
 */
 
 // Errors: Status First, Then the Kind of Body
-// NOTE: The same idea w/ a class for the error: ./Http.js.
+// NOTE: The same idea w/ a class for the error: ./Http.js. "null" is valid JSON, so ?. keeps the status in that case,
+// too.
 async function readAnswer(oResponse) {
     if (oResponse.status === 204) return null;  // no body: json() would be a SyntaxError
     const bJSON = (oResponse.headers.get("Content-Type") ?? "").includes("json");
     const xBody = bJSON ? await oResponse.json() : await oResponse.text();
-    if (!oResponse.ok) throw new Error(xBody.Message ?? `Status ${oResponse.status}`);
+    if (!oResponse.ok) throw new Error(xBody?.Message ?? `Status ${oResponse.status}`);
     if (!bJSON) throw new Error("Not JSON");
     return xBody;
 }
@@ -30,6 +33,7 @@ request("/api/orders");                              // => [{ ID: 1, Text: "Tea"
 request("/api/orders/1", { method: "DELETE" });      // => null
 request("/api/orders/99").catch(getMessage);         // => No such order
 request("/api/orders/bad").catch(getMessage);        // => Status 502
+request("/api/orders/empty").catch(getMessage);      // => Status 500
 
 // Body: It Can Be Read Only Once
 async function readTwice() {
@@ -53,10 +57,12 @@ readClone(true).catch((oError) => oError.name);      // => TypeError
 // Progress: Count the Bytes While They Arrive
 // NOTE: Without Content-Length the total is unknown. With compression it is the compressed size, but the parts are not
 // compressed any more. Then show the bytes, not percent.
+// NOTE: For another origin the script sees Content-Length, but not Content-Encoding, unless the server names it in
+// Access-Control-Expose-Headers. So trust the total only for the own origin (type "basic").
 async function loadWithProgress(sURL, showProgress) {
     const oResponse = await fetch(sURL);
     const iTotal = Number(oResponse.headers.get("Content-Length"));
-    const bKnown = iTotal > 0 && !oResponse.headers.has("Content-Encoding");
+    const bKnown = iTotal > 0 && oResponse.type === "basic" && !oResponse.headers.has("Content-Encoding");
     const oReader = oResponse.body.getReader();
     const aParts = [];
     let iLoaded = 0;
@@ -69,12 +75,23 @@ async function loadWithProgress(sURL, showProgress) {
     }
     return new Blob(aParts);
 }
-async function showReport() {
+async function showReport(sURL) {
     const aPercent = [];
-    const oBlob = await loadWithProgress("/api/report", (iPercent) => aPercent.push(iPercent));
-    return `${oBlob.size} bytes, more than one step: ${aPercent.length > 1}, last: ${aPercent.at(-1)}`;
+    const oBlob = await loadWithProgress(sURL, (iPercent) => aPercent.push(iPercent));
+    return `${oBlob.size} bytes, last value: ${aPercent.at(-1)}`;
 }
-showReport();  // => 100000 bytes, more than one step: true, last: 100
+
+// NOTE: Open the page with 127.0.0.1, then localhost is another origin.
+const sOtherOrigin = location.origin.replace("127.0.0.1", "localhost");
+
+showReport("/api/report");                 // => 100000 bytes, last value: 100
+showReport("/api/packed");                 // => 100000 bytes, last value: null
+showReport(`${sOtherOrigin}/api/packed`);  // => 100000 bytes, last value: null
+
+const hasSizeHeaders = ({ headers: oHeaders }) => ["Content-Length", "Content-Encoding"].map((s) => oHeaders.has(s));
+
+fetch("/api/packed").then(hasSizeHeaders);                  // => [true, true]
+fetch(`${sOtherOrigin}/api/packed`).then(hasSizeHeaders);  // => [true, false]
 
 // Time Limit and Own Abort in One Signal
 // NOTE: The signal also stops the reading of the body, so keep both in the same try. More: ./Cancellation.md in
@@ -103,7 +120,8 @@ fetch("/api/orders", { method: "GET", body: "x" }).catch(explain);       // => n
 oOwnController.abort();
 
 // credentials: Cookies Go Along to the Own Origin, "omit" Leaves Them Out
-// NOTE: "include" sends them to other origins, too. The server must allow it: ./CORS.md in 07-Security.
+// NOTE: "include" is not enough for the cookies of another website. The server must allow it (./CORS.md), the cookie
+// needs SameSite=None and Secure (./CSRF.md, both in 07-Security), and the browser must not block third-party cookies.
 document.cookie = "Theme=dark; Path=/; SameSite=Lax";
 
 request("/api/echo").then((oEcho) => oEcho.Cookie);                                // => true
@@ -111,9 +129,7 @@ request("/api/echo", { credentials: "omit" }).then((oEcho) => oEcho.Cookie);    
 
 // mode: What "no-cors" Really Gives
 // NOTE: Not a way around CORS. The request goes out, but the answer is empty for the script. Only GET, HEAD and POST w/
-// the headers of a form are possible. Open the page with 127.0.0.1, then localhost is another origin.
-const sOtherOrigin = location.origin.replace("127.0.0.1", "localhost");
-
+// the headers of a form are possible.
 async function showOpaque() {
     const oResponse = await fetch(`${sOtherOrigin}/api/orders`, { mode: "no-cors" });
     return [oResponse.type, oResponse.status, oResponse.ok, await oResponse.text()];
@@ -149,8 +165,8 @@ showRedirect();                                            // => [true, "/api/or
 fetch("/api/old", { redirect: "error" }).catch(explain);   // => no answer
 
 // keepalive: The Request Survives the End of the Page, but the Body Is Small
-// NOTE: 64 KiB (65,536 bytes) for all running keepalive requests together, not for each one. A request counts until its
-// answer has been read.
+// NOTE: 64 KiB (65,536 bytes) for all running keepalive requests together, not for each one. A request counts until the
+// body of its answer has ended.
 const sendLater = (iBytes) => fetch("/api/echo", { method: "POST", keepalive: true, body: "x".repeat(iBytes) })
     .then((oResponse) => oResponse.text());
 

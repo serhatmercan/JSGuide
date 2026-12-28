@@ -37,7 +37,7 @@ The options that change what is sent or what you get:
 
 | Option | Default | Good to know |
 |---|---|---|
-| `credentials` | `same-origin` | `include` also sends cookies to other origins, `omit` never |
+| `credentials` | `same-origin` | `include` also allows cookies for other origins, `omit` sends none |
 | `mode` | `cors` | `no-cors` gives an *opaque* answer: status 0, no headers, no body |
 | `cache` | `default` | `no-store` skips the cache, `reload` renews it, `no-cache` asks the server first |
 | `redirect` | `follow` | `error` refuses; `manual` tells only that there was one, not where it leads |
@@ -50,10 +50,12 @@ The options that change what is sent or what you get:
 
 - **`clone()` or read once and pass the value on:** a clone is needed when two places want the body itself, for example
   a cache. It holds everything in memory that the slower reader has not read. Passing the parsed value on costs nothing.
-- **Progress in percent or in bytes:** percent needs `Content-Length`, and it is wrong with compression. Bytes always
-  work.
+- **Progress in percent or in bytes:** percent needs `Content-Length`, and it is wrong with compression. For another
+  origin you cannot even see the compression: CORS shows `Content-Length` to the script, but not `Content-Encoding`.
+  Bytes always work.
 - **`keepalive` or `sendBeacon()`:** `keepalive` allows other methods, headers and reading the answer. `sendBeacon()` is
-  one line and only for `POST`. Both have the same small limit.
+  one line and only for `POST`. Both are for small data: MDN names 64 KiB for each. For `keepalive`, the standard counts
+  every request until the body of its answer has ended.
 - **Your own function or a library:** a function of twenty lines covers status, JSON and a time limit. When you add
   retries, look at [ConcurrencyLimits.md](../04-Async-and-Concurrency/ConcurrencyLimits.md) first *(team advice)*.
 - **A time limit in the page or on the server:** the page stops waiting, but the server may go on. After a write, ask
@@ -66,6 +68,8 @@ The options that change what is sent or what you get:
 - **`mode: "no-cors"` against a CORS error.** The error message is gone, and so is the answer. Headers that are not
   allowed are dropped without a word.
 - **`Content-Type: multipart/form-data` set by hand.** The boundary is missing, and the server cannot split the parts.
+- **`credentials: "include"` and still no cookie.** For another website the cookie also needs `SameSite=None` and
+  `Secure`, see [CSRF.md](../07-Security/CSRF.md). Some browsers block or separate third-party cookies in any case.
 - **Every `TypeError` reported as "you are offline".** A `GET` with a body or a CORS problem looks the same. The console
   of the browser has the details, your code does not.
 - **An abort shown as an error.** The user has cancelled on purpose. Say nothing.
@@ -88,13 +92,16 @@ The options that change what is sent or what you get:
 ## Sources
 
 - WHATWG Fetch: [Request class](https://fetch.spec.whatwg.org/#request-class),
-  [Response class](https://fetch.spec.whatwg.org/#response-class)
+  [Response class](https://fetch.spec.whatwg.org/#response-class),
+  [`keepalive` limit](https://fetch.spec.whatwg.org/#concept-http-network-or-cache-fetch),
+  [headers that CORS shows](https://fetch.spec.whatwg.org/#cors-safelisted-response-header-name)
 - MDN: [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch),
   [`RequestInit`](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit),
   [`Response.clone()`](https://developer.mozilla.org/en-US/docs/Web/API/Response/clone),
   [`Response.type`](https://developer.mozilla.org/en-US/docs/Web/API/Response/type),
   [`Request.cache`](https://developer.mozilla.org/en-US/docs/Web/API/Request/cache),
   [`Request.mode`](https://developer.mozilla.org/en-US/docs/Web/API/Request/mode),
+  [third-party cookies](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Third-party_cookies),
   [using `FormData`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects)
 
 ## Related files
