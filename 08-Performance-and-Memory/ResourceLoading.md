@@ -137,4 +137,5 @@ style sheet and the first script needed 300 ms, the other files 30 to 100 ms:
 - [WebVitals.md](WebVitals.md): LCP and CLS, the values that this topic changes
 - [HttpCaching.md](HttpCaching.md): files that do not have to be loaded again
 - [Module.js](../10-Modules-and-Tooling/Module.js): `import` and `import()`
-- Planned: Bundling (code splitting), Observers, ServiceWorker
+- [Observers.js](../05-Browser-Platform/Observers.js): loading before an element comes into view
+- Planned: Bundling (code splitting), ServiceWorker

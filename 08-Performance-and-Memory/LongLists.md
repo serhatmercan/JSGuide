@@ -142,4 +142,4 @@ script still creates all elements.
 
 - [LayoutThrashing.md](LayoutThrashing.md): `contain`, and layouts that your code forces
 - [LongTasks.md](LongTasks.md): work in portions with a time budget
-- Planned: Observers (the API of `IntersectionObserver`)
+- [Observers.js](../05-Browser-Platform/Observers.js): the API of `IntersectionObserver`

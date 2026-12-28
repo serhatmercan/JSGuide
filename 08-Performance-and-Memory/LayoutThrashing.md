@@ -138,4 +138,4 @@ expect speed from it.
 - [DOM.js](../05-Browser-Platform/DOM.js): selecting and changing elements
 - [WebVitals.md](WebVitals.md): layout shifts that the user sees
 - [LongLists.md](LongLists.md): rows out of sight that need no layout
-- Planned: Observers
+- [Observers.js](../05-Browser-Platform/Observers.js): the size of an element without asking for it
