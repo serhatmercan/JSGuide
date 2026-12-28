@@ -93,6 +93,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `EventModel.js`: the way of an event, `target` against `currentTarget`, delegation, `once`, `signal`, `passive`, three ways to stop, `CustomEvent`, `composed`, an error in a listener, a real click against `click()`; chapter `EventModel.md`
 - `FetchAdvanced.js`: status and body errors, `clone()`, progress, a time limit with an own abort, `credentials`, `mode`, `cache`, `redirect`, `keepalive`, `Headers`, `Request`, `FormData` [`keepalive`]; chapter `FetchAdvanced.md`
 - `Observers.js`: `IntersectionObserver`, `ResizeObserver` and its loop warning, `MutationObserver` and `takeRecords`, `matchMedia`, what keeps an observer alive
+- `PageLifecycle.js`: visible and hidden, `pagehide`, `pageshow` and the back/forward cache, `unload`, `sendBeacon`, a draft, pausing while hidden, `beforeunload`; chapter `PageLifecycle.md`
 
 ### 06-Node
 
@@ -156,7 +157,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 
 ## 3 Labels to respect
 
-- Browser files need a page, and some also a library; do not run them in Node.js: `04-Async-and-Concurrency/Promise.js`, `05-Browser-Platform/DOM.js`, `05-Browser-Platform/BOM.js`, `05-Browser-Platform/Event.js`, `05-Browser-Platform/Storage.js`, `05-Browser-Platform/AJAX.js`, `05-Browser-Platform/Http.js`, `05-Browser-Platform/EventModel.js`, `05-Browser-Platform/FetchAdvanced.js`, `05-Browser-Platform/Observers.js`, `07-Security/XSS.js`, `08-Performance-and-Memory/LayoutThrashing.js`, `08-Performance-and-Memory/LongLists.js`, `08-Performance-and-Memory/LongTasks.js`, `08-Performance-and-Memory/ResourceLoading.js`, `12-Third-Party/Axios.js`, `12-Third-Party/jQuery.js`, `12-Third-Party/GoogleMap.js`.
+- Browser files need a page, and some also a library; do not run them in Node.js: `04-Async-and-Concurrency/Promise.js`, `05-Browser-Platform/DOM.js`, `05-Browser-Platform/BOM.js`, `05-Browser-Platform/Event.js`, `05-Browser-Platform/Storage.js`, `05-Browser-Platform/AJAX.js`, `05-Browser-Platform/Http.js`, `05-Browser-Platform/EventModel.js`, `05-Browser-Platform/FetchAdvanced.js`, `05-Browser-Platform/Observers.js`, `05-Browser-Platform/PageLifecycle.js`, `07-Security/XSS.js`, `08-Performance-and-Memory/LayoutThrashing.js`, `08-Performance-and-Memory/LongLists.js`, `08-Performance-and-Memory/LongTasks.js`, `08-Performance-and-Memory/ResourceLoading.js`, `12-Third-Party/Axios.js`, `12-Third-Party/jQuery.js`, `12-Third-Party/GoogleMap.js`.
 - `Node.js, browser` files run in both: `02-Data-and-Collections/Intl.js`, `02-Data-and-Collections/Temporal.js`, `04-Async-and-Concurrency/Cancellation.js`, `04-Async-and-Concurrency/EventLoop.js`, `04-Async-and-Concurrency/WebStreams.js`, `07-Security/WebCrypto.js`, `08-Performance-and-Memory/Measuring.js`.
 - Files that stop in Node.js as expected, which is not a defect to fix: `01-Language-Core/TryCatch.js`, `04-Async-and-Concurrency/Time.js`. Their `// STOPS IN NODE.JS:` line names the error.
 - All other examples run to the end with Node.js 24 and 26, unless their first line names a newer version.

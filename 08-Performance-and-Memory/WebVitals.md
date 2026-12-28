@@ -57,7 +57,7 @@ new PerformanceObserver((oList) => {
 
 For real use take the library `web-vitals` *(third-party)*. It handles groups, background tabs and the return from the
 back/forward cache. Send the values when the page becomes hidden (`visibilitychange`), with `navigator.sendBeacon()`: on
-a phone it may be the last event that you get.
+a phone it may be the last event that you get, see [PageLifecycle.md](../05-Browser-Platform/PageLifecycle.md).
 
 ## Trade-offs
 
@@ -136,4 +136,4 @@ The targets are Google's decision, not a web standard, and may change; INP repla
 - [Measuring.js](Measuring.js): percentiles, observers and `supportedEntryTypes`
 - [HttpCaching.md](HttpCaching.md): fewer and smaller requests, also for LCP
 - [ResourceLoading.md](ResourceLoading.md): preload, priorities and lazy loading, with the order of the requests
-- Planned: PageLifecycle (`sendBeacon`, back/forward cache)
+- [PageLifecycle.md](../05-Browser-Platform/PageLifecycle.md): `sendBeacon`, back/forward cache
