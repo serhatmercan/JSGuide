@@ -72,8 +72,8 @@ The row knows its parent, and the parent knows all its children.
 ## Common mistakes
 
 - **A cache without a limit.** It works in every test, because a test has ten keys.
-- **A listener that cannot be removed.** `removeEventListener("click", () => …)` gets a new function and removes nothing.
-  Keep the function, or use a signal.
+- **A listener that cannot be removed.** `removeEventListener("click", () => …)` gets a new function and removes
+  nothing. Keep the function, or use a signal.
 - **`unref()` taken as a release.** It only allows Node.js to end. The timer still runs and still holds its data.
 - **An unused variable that stays.** In V8, all closures of one scope share the variables that any of them uses. A small
   callback can hold a big list because of its neighbour. Move one of them into a function of its own.
