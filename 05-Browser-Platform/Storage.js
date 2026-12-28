@@ -45,8 +45,8 @@ sessionStorage.getItem("UID"); // => "123"
 // Store Data
 // NOTE: A ";" ends the value, so encode it. Max-Age is in seconds; without it, the cookie ends with the browser
 // session.
-// NOTE: Secure needs HTTPS. Chrome and Edge 159 also accept it on http://127.0.0.1 and http://localhost, but on another
-// http address they ignore the whole cookie without an error.
+// NOTE: Secure needs HTTPS. Chrome 159, Edge 159 and Firefox 162 also accept it on http://127.0.0.1 and
+// http://localhost. On another http address they ignore the whole cookie, and your code gets no error.
 // NOTE: JavaScript cannot set HttpOnly. Only the server can, and a session cookie needs it: ./TokenStorage.md in
 // 07-Security.
 const setCookie = (sName, sValue, iSeconds) => {
