@@ -48,8 +48,8 @@ This is what Chrome 159 did with a page and a server on two ports of `127.0.0.1`
 
 ## Trade-offs
 
-- **`*` or a list:** `*` is right for data that anyone can load without a login, and caches work best with it. As soon as
-  the answer depends on a user or on the network, use a list.
+- **`*` or a list:** `*` is right for data that anyone can load without a login, and caches work best with it. As soon
+  as the answer depends on a user or on the network, use a list.
 - **CORS or a proxy on your own origin:** a proxy needs no preflight, no cookie questions and no list, but it is one
   more part to run.
 - **Cookies or a token in a header:** a token in `Authorization` needs no `Allow-Credentials`, but the script has to
@@ -64,8 +64,8 @@ This is what Chrome 159 did with a page and a server on two ports of `127.0.0.1`
 - **`null` allowed** "for local files". Every website can create a sandboxed frame that sends `Origin: null`.
 - **`endsWith("shop.example")` or a loose pattern.** `evil-shop.example` passes. Compare the whole origin.
 - **`*` together with credentials.** The browser refuses it. The answer is a list, not reflection.
-- **`Vary: Origin` missing,** or sent only for allowed origins. A cache then gives one website the header of another. The
-  result is an error that comes and goes.
+- **`Vary: Origin` missing,** or sent only for allowed origins. A cache then gives one website the header of another.
+  The result is an error that comes and goes.
 - **CORS as access control.** Other clients send any `Origin` and read everything. Check the rights in each request.
 - **Preflight behind the login.** `OPTIONS` has no cookies, so it gets 401 and the real request never starts.
 - **`mode: "no-cors"` as a fix.** The request goes out, but the script gets an empty, unreadable response.
@@ -84,7 +84,8 @@ This is what Chrome 159 did with a page and a server on two ports of `127.0.0.1`
   [CORS protocol and HTTP caches](https://fetch.spec.whatwg.org/#cors-protocol-and-http-caches)
 - MDN: [CORS guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
 - web.dev: [Cross-Origin Resource Sharing](https://web.dev/articles/cross-origin-resource-sharing)
-- OWASP (read 2026-12-23): [CORS Security](https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html)
+- OWASP (read 2026-12-23):
+  [CORS Security](https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html)
 
 ## Related files
 

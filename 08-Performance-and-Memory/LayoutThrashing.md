@@ -122,7 +122,8 @@ expect speed from it.
 - W3C: [CSSOM View](https://drafts.csswg.org/cssom-view/) (`offsetWidth`, `getBoundingClientRect`),
   [CSS Containment](https://drafts.csswg.org/css-contain/) (section 3),
   [Long Animation Frames](https://w3c.github.io/long-animation-frames/) (section 2)
-- HTML Standard: [Animation frames](https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames)
+- HTML Standard:
+  [Animation frames](https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animation-frames)
 - MDN: [`requestAnimationFrame()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame),
   [`contain`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/contain),
   [`offsetWidth`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/offsetWidth)

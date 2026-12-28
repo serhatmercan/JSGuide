@@ -114,7 +114,8 @@ style sheet and the first script needed 300 ms, the other files 30 to 100 ms:
 
 ## Sources
 
-- HTML Standard, sections read: [`async` and `defer`](https://html.spec.whatwg.org/multipage/scripting.html#attr-script-async),
+- HTML Standard, sections read:
+  [`async` and `defer`](https://html.spec.whatwg.org/multipage/scripting.html#attr-script-async),
   [`preload`](https://html.spec.whatwg.org/multipage/links.html#link-type-preload),
   [`modulepreload`](https://html.spec.whatwg.org/multipage/links.html#link-type-modulepreload),
   [`prefetch`](https://html.spec.whatwg.org/multipage/links.html#link-type-prefetch),

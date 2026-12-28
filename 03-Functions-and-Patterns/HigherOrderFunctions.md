@@ -90,7 +90,10 @@ Cancel the old request as well, see [Cancellation.md](../04-Async-and-Concurrenc
 
 ## Sources
 
-- MDN: [First-class function](https://developer.mozilla.org/en-US/docs/Glossary/First-class_Function), [Closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures), [Debounce](https://developer.mozilla.org/en-US/docs/Glossary/Debounce), [Throttle](https://developer.mozilla.org/en-US/docs/Glossary/Throttle)
+- MDN: [First-class function](https://developer.mozilla.org/en-US/docs/Glossary/First-class_Function),
+  [Closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures),
+  [Debounce](https://developer.mozilla.org/en-US/docs/Glossary/Debounce),
+  [Throttle](https://developer.mozilla.org/en-US/docs/Glossary/Throttle)
 - Baseline: web-features data 3.51.0 (read 2026-12-25)
 
 ## Related files
@@ -101,4 +104,4 @@ Cancel the old request as well, see [Cancellation.md](../04-Async-and-Concurrenc
   calls
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): caches, listeners and timers that stay
 - [ScopeAndClosures.md](../01-Language-Core/ScopeAndClosures.md): how a closure works
-- Planned: EventModel (input and scroll events)
+- [EventModel.md](../05-Browser-Platform/EventModel.md): input and scroll events, `passive`
