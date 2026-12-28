@@ -123,3 +123,4 @@ A stream with a reader, a writer or a pipe is *locked*: nobody else can use it.
 - [AsyncIteration.md](AsyncIteration.md): the loop that reads a stream, and what `break` does
 - [Cancellation.md](Cancellation.md): the signal for `pipeTo()`
 - [Http.js](../05-Browser-Platform/Http.js): requests whose `body` is a stream
+- [FetchAdvanced.md](../05-Browser-Platform/FetchAdvanced.md): progress of a download, a stream as request body

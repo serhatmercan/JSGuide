@@ -42,7 +42,7 @@ const oXML = new DOMParser().parseFromString("<p><DATA_COLUMN>John</DATA_COLUMN>
 decodeXML({ responseXML: oXML }); // => John
 
 // AJAX: Fetch
-// More: ./Http.js for POST and DELETE, ./Cancellation.js in 04-Async-and-Concurrency for a time limit
+// More: ./Http.js for POST and DELETE, ./FetchAdvanced.js for a time limit and the options
 async function getPost(iPostID) {
   try {
     const oResponse = await fetch(`https://jsonplaceholder.typicode.com/posts/${iPostID}`);

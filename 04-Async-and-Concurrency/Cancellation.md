@@ -94,3 +94,4 @@ In a loop without such calls, `throwIfAborted()` between two steps is enough.
 - [AsyncErrors.md](AsyncErrors.md): handle the expected error, pass on the rest
 - [ResourceManagement.md](../01-Language-Core/ResourceManagement.md): close at the end of a block, whatever happened
 - [Http.js](../05-Browser-Platform/Http.js): requests in the browser
+- [FetchAdvanced.md](../05-Browser-Platform/FetchAdvanced.md): a time limit and an own abort in one request

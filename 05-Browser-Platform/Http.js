@@ -37,6 +37,7 @@ class HttpError extends Error {
 }
 
 // Send a Request
+// More: ./FetchAdvanced.js for a time limit, progress and the options of fetch()
 // NOTE: fetch() rejects only if there is no answer. A status like 404 or 500 is an answer, so check ok.
 const sendHttpRequest = async (sMethod, sURL, oData) => {
     const oOptions = { method: sMethod };

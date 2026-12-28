@@ -207,6 +207,7 @@ withServer(answerSpecial, async (sURL) => (await fetch(`${sURL}/new`)).text()); 
 
 // fetch: Reuses Connections in a Pool of Its Own
 // NOTE: http.Agent has no effect on fetch. For limits, fetch needs a "dispatcher" of the undici package.
+// More: ./FetchAdvanced.js in 05-Browser-Platform for the options of fetch in a page
 withServer(answer, async (sURL, oCount) => {
     for (let i = 0; i < 5; i++) {
         await (await fetch(sURL, { agent: false })).text();  // the option does not exist, fetch ignores it
