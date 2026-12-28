@@ -78,11 +78,11 @@ function Car(sName) {
 }
 
 Car.prototype.present = function () {
-    return `I have a ${this.Name}`;
+    return `I have an ${this.Name}`;
 };
 
 const oCar = new Car("Opel");
-oCar.present();                          // => "I have a Opel"
+oCar.present();                          // => "I have an Opel"
 Object.getPrototypeOf(oCar) === Car.prototype; // => true
 
 // =====================
