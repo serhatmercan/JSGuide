@@ -3,6 +3,7 @@
 // =====================
 // Scope
 // =====================
+// More: ./ScopeAndClosures.js
 // NOTE: Only a classic script of a page has global scope at its top. There, other scripts see the name too.
 const sFileName = "John"; // Module scope - accessible everywhere in this file, not in other files
 
@@ -21,6 +22,7 @@ if (true) {
 // =====================
 // Hoisting
 // =====================
+// More: ./ScopeAndClosures.js
 console.log(sVarValue); // => undefined (declaration is hoisted, value is not)
 var sVarValue = "Hoisted";
 
@@ -36,7 +38,7 @@ function hoistedFunction() {
 // =====================
 // Closures
 // =====================
-// More: ./HigherOrderFunctions.js in 03-Functions-and-Patterns
+// More: ./ScopeAndClosures.js, ./HigherOrderFunctions.js in 03-Functions-and-Patterns
 function createCounter() {
     let iCount = 0; // Captured by the returned function below
 

@@ -100,4 +100,5 @@ Cancel the old request as well, see [Cancellation.md](../04-Async-and-Concurrenc
 - [ConcurrencyLimits.md](../04-Async-and-Concurrency/ConcurrencyLimits.md): a limit for running work instead of for
   calls
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): caches, listeners and timers that stay
-- Planned: EventModel (input and scroll events), ScopeAndClosures
+- [ScopeAndClosures.md](../01-Language-Core/ScopeAndClosures.md): how a closure works
+- Planned: EventModel (input and scroll events)

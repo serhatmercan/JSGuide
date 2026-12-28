@@ -10,6 +10,7 @@ Values, conditions, loops, errors, and the concepts behind them.
 | [Loop.js](Loop.js) | `for`, `for...in`, `for...of`, `while`, `do...while`, labelled loops, `forEach`, `Object.hasOwn` | Node.js | ES2022 | — |
 | [TryCatch.js](TryCatch.js) | error handling with `try` / `catch` / `finally`, `throw` | Node.js, stops | — | — |
 | [Fundamentals.js](Fundamentals.js) | scope, hoisting, closures, `this`, prototype chain, equality, shallow vs deep copy, event loop, `WeakMap` / `WeakSet` | Node.js | — | — |
+| [ScopeAndClosures.js](ScopeAndClosures.js) | block, function, module and global scope, hoisting, temporal dead zone, closures, loops with `var` and `let`, strict mode | Node.js | — | [ScopeAndClosures.md](ScopeAndClosures.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
