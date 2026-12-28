@@ -96,7 +96,8 @@ The row knows its parent, and the parent knows all its children.
 
 > ⚠️ **VERSION-DEPENDENT: `using`.** ES2027, Baseline newly available since 2026-12-14. It calls the clean-up of an
 > object at the end of the block, so nobody can forget it. It works correctly from Node.js 24.5.0 on. In 24.0 to 24.4 a
-> closure that uses the variable keeps the resource open, without an error. See ResourceManagement (planned).
+> closure that uses the variable keeps the resource open, without an error. See
+> [ResourceManagement.md](../01-Language-Core/ResourceManagement.md).
 
 ## Sources
 
@@ -122,4 +123,4 @@ The row knows its parent, and the parent knows all its children.
 - [Profiling.md](Profiling.md): finding the holder with two snapshots
 - [EventEmitter.js](../06-Node/EventEmitter.js): the warning about too many listeners
 - [NodeStreams.md](../06-Node/NodeStreams.md): large files in portions
-- Planned: ResourceManagement (`using`)
+- [ResourceManagement.md](../01-Language-Core/ResourceManagement.md): `using`

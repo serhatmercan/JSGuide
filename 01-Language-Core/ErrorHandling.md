@@ -147,4 +147,4 @@ place.
 - [FunctionDesign.md](../03-Functions-and-Patterns/FunctionDesign.md): throw, or return an object with a reason
 - [AsyncErrors.md](../04-Async-and-Concurrency/AsyncErrors.md): promises, `await` and unhandled rejections
 - [Process.md](../06-Node/Process.md): `uncaughtException` and the end of a process
-- Planned: ResourceManagement (`using` keeps both errors)
+- [ResourceManagement.md](ResourceManagement.md): `using` keeps both errors

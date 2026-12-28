@@ -116,4 +116,5 @@ process got all 40. With `cluster.schedulingPolicy = cluster.SCHED_RR`, each got
 - [ConcurrencyLimits.md](../04-Async-and-Concurrency/ConcurrencyLimits.md): queues with a limit
 - [Process.md](Process.md): exit codes and signals
 - [AsyncContext.md](AsyncContext.md): the context of a task in a pool
+- [ResourceManagement.md](../01-Language-Core/ResourceManagement.md): `await using` with a worker
 - [ChildProcess.js](ChildProcess.js): a second process, with its own memory and its own exit code

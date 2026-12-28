@@ -13,6 +13,7 @@ Values, conditions, loops, errors, and the concepts behind them.
 | [ScopeAndClosures.js](ScopeAndClosures.js) | block, function, module and global scope, hoisting, temporal dead zone, closures, loops with `var` and `let`, strict mode | Node.js | — | [ScopeAndClosures.md](ScopeAndClosures.md) |
 | [Coercion.js](Coercion.js) | conversion to boolean, number and text, `+` and `-`, `==` step by step, `== null`, `<`, hints of `ToPrimitive`, `Object.is` | Node.js | — | [Coercion.md](Coercion.md) |
 | [ErrorHandling.js](ErrorHandling.js) | where to catch, `cause`, traps of `finally`, `AggregateError`, `Error.isError`, errors in JSON and copies, stack | Node.js | ES2026 | [ErrorHandling.md](ErrorHandling.md) |
+| [ResourceManagement.js](ResourceManagement.js) | `using`, `await using`, closing order, `SuppressedError`, `DisposableStack`, `AsyncDisposableStack`, `move()`, Node.js objects, traps | Node.js | ES2027, Node.js 24.5+ | [ResourceManagement.md](ResourceManagement.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.

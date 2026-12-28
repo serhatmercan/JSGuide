@@ -97,3 +97,4 @@ rejection becomes an uncaught exception and the process ends with exit code 1.
 - [EventLoop.md](EventLoop.md): why a timer callback runs outside your `try` block
 - [TryCatch.js](../01-Language-Core/TryCatch.js): synchronous errors
 - [ErrorHandling.md](../01-Language-Core/ErrorHandling.md): where to catch, `cause`, what a log entry may contain
+- [ResourceManagement.md](../01-Language-Core/ResourceManagement.md): `await using`, both errors stay visible

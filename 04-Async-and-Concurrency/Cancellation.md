@@ -92,4 +92,5 @@ In a loop without such calls, `throwIfAborted()` between two steps is enough.
 - [ConcurrencyLimits.md](ConcurrencyLimits.md): one signal stops all workers of a pool
 - [WebStreams.md](WebStreams.md): stop a pipe with a signal
 - [AsyncErrors.md](AsyncErrors.md): handle the expected error, pass on the rest
+- [ResourceManagement.md](../01-Language-Core/ResourceManagement.md): close at the end of a block, whatever happened
 - [Http.js](../05-Browser-Platform/Http.js): requests in the browser

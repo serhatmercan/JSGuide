@@ -19,7 +19,7 @@ needs it. JavaScript has two levels:
 | remember which objects were handled | `WeakSet` |
 | share one big object among several users while at least one of them has it | `WeakRef` in a `Map` |
 | remove the empty entries of such a map | `FinalizationRegistry` |
-| close a file, a connection, a lock | none of them: `finally`, or `using` |
+| close a file, a connection, a lock | none of them: `finally`, or `using`, see [ResourceManagement.md](../01-Language-Core/ResourceManagement.md) |
 | a cache that saves repeated work | none of them: a `Map` with a limit, see [MemoryLeaks.js](MemoryLeaks.js) |
 
 The first two are everyday tools. MDN advises to avoid the other two where possible, and V8 warns against overusing them.
@@ -107,4 +107,4 @@ themselves in a second process with `--expose-gc`.
 - [AsyncErrors.js](../04-Async-and-Concurrency/AsyncErrors.js): `finally` with `await`
 - [Profiling.md](Profiling.md): who holds an object
 - [Symbols.js](../03-Functions-and-Patterns/Symbols.js): which symbols can be a key
-- Planned: ResourceManagement (`using`)
+- [ResourceManagement.md](../01-Language-Core/ResourceManagement.md): `using`, a clean-up at a known time

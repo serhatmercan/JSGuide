@@ -125,7 +125,7 @@ class Even {
 4 instanceof Even;  // => true
 3 instanceof Even;  // => false
 
-// NOTE: Symbol.dispose and Symbol.asyncDispose belong to using, see ResourceManagement (planned, 01).
+// NOTE: Symbol.dispose and Symbol.asyncDispose belong to using, see ./ResourceManagement.js in 01-Language-Core.
 
 // WeakMap: A Symbol as a Key, but Not One from the Registry
 // NOTE: Symbol.for can create a registered symbol again at any time, so it never becomes garbage.
