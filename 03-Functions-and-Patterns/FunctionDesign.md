@@ -101,4 +101,5 @@ should not return the array as if it were a new one.
 - [DesignPatterns.md](DesignPatterns.md): strategy and injection with a default parameter
 - [HigherOrderFunctions.md](HigherOrderFunctions.md): functions that take or return functions
 - [AsyncErrors.md](../04-Async-and-Concurrency/AsyncErrors.md): errors in functions that return a promise
-- Planned: Mocking in `09` (test doubles for the edge), ErrorHandling in `01`
+- [ErrorHandling.md](../01-Language-Core/ErrorHandling.md): where to catch an error
+- Planned: Mocking in `09` (test doubles for the edge)

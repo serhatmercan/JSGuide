@@ -22,6 +22,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Fundamentals.js`: scope, hoisting, closures, `this`, prototype chain, equality, shallow vs deep copy, event loop, `WeakMap` / `WeakSet`
 - `ScopeAndClosures.js`: block, function, module and global scope, hoisting, temporal dead zone, closures, loops with `var` and `let`, strict mode; chapter `ScopeAndClosures.md`
 - `Coercion.js`: conversion to boolean, number and text, `+` and `-`, `==` step by step, `== null`, `<`, hints of `ToPrimitive`, `Object.is`; chapter `Coercion.md`
+- `ErrorHandling.js`: where to catch, `cause`, traps of `finally`, `AggregateError`, `Error.isError`, errors in JSON and copies, stack [ES2026]; chapter `ErrorHandling.md`
 
 ### 02-Data-and-Collections
 

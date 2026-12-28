@@ -118,4 +118,4 @@ Speed is no reason against private members. V8 had a slower way for them before 
 - [WeakReferences.md](../08-Performance-and-Memory/WeakReferences.md): data for objects that you did not create
 - [ProxyReflect.md](ProxyReflect.md): why private members fail behind a proxy
 - [DesignPatterns.md](DesignPatterns.md): when a class is worth it, and when a function is enough
-- Planned: ErrorHandling (`cause`, where to catch)
+- [ErrorHandling.md](../01-Language-Core/ErrorHandling.md): `cause`, where to catch

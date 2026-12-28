@@ -12,6 +12,7 @@ Values, conditions, loops, errors, and the concepts behind them.
 | [Fundamentals.js](Fundamentals.js) | scope, hoisting, closures, `this`, prototype chain, equality, shallow vs deep copy, event loop, `WeakMap` / `WeakSet` | Node.js | — | — |
 | [ScopeAndClosures.js](ScopeAndClosures.js) | block, function, module and global scope, hoisting, temporal dead zone, closures, loops with `var` and `let`, strict mode | Node.js | — | [ScopeAndClosures.md](ScopeAndClosures.md) |
 | [Coercion.js](Coercion.js) | conversion to boolean, number and text, `+` and `-`, `==` step by step, `== null`, `<`, hints of `ToPrimitive`, `Object.is` | Node.js | — | [Coercion.md](Coercion.md) |
+| [ErrorHandling.js](ErrorHandling.js) | where to catch, `cause`, traps of `finally`, `AggregateError`, `Error.isError`, errors in JSON and copies, stack | Node.js | ES2026 | [ErrorHandling.md](ErrorHandling.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
