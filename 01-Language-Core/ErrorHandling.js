@@ -162,18 +162,42 @@ const oOrderError = Object.assign(new Error("Order not saved", { cause: oReason 
 JSON.stringify(oReason);      // => {}
 JSON.stringify(oOrderError);  // => {"OrderID":"4711"}
 
-// Answer: Choose What a Log Entry Contains
-const toLogEntry = (oError) => ({
-    ...oError,
-    Name: oError.name,
-    Message: oError.message,
-    Cause: Error.isError(oError.cause) ? toLogEntry(oError.cause) : oError.cause
-});
+// Answer: Name the Fields That a Log Entry May Contain
+// NOTE: { ...oError } would also copy a password that somebody attached to the error. A cause that is no error can be
+// any object, so only its type is logged. The limit also ends a chain that leads back to itself.
+const LOG_FIELDS = ["OrderID"];
+const MAX_CAUSES = 3;
+
+function toLogEntry(oError, iDepth = 0) {
+    const oEntry = { Name: oError.name, Message: oError.message };
+    for (const sField of LOG_FIELDS) {
+        if (Object.hasOwn(oError, sField)) oEntry[sField] = oError[sField];
+    }
+    if (Error.isError(oError.cause)) {
+        oEntry.Cause = iDepth < MAX_CAUSES ? toLogEntry(oError.cause, iDepth + 1) : "more causes";
+    } else if (oError.cause !== undefined) {
+        oEntry.Cause = `not an error: ${typeof oError.cause}`;
+    }
+    return oEntry;
+}
 JSON.stringify(toLogEntry(oOrderError));
 // => Log Entry
 /*
-{"OrderID":"4711","Name":"Error","Message":"Order not saved","Cause":{"Name":"Error","Message":"Disk is full"}}
+{"Name":"Error","Message":"Order not saved","OrderID":"4711","Cause":{"Name":"Error","Message":"Disk is full"}}
 */
+
+// Log Entry: Another Field Does Not Appear
+const oLoginError = Object.assign(new Error("Login failed"), { OrderID: "4711", Password: "secret" });
+
+Object.keys({ ...oLoginError });       // => ["OrderID", "Password"]
+Object.keys(toLogEntry(oLoginError));  // => ["Name", "Message", "OrderID"]
+
+// Log Entry: A Chain of Causes That Never Ends
+const oFirstError = new Error("A");
+const oSecondError = new Error("B", { cause: oFirstError });
+oFirstError.cause = oSecondError;
+
+JSON.stringify(toLogEntry(oFirstError)).match(/"Message":"."|more causes/g).length;  // => 5 (four errors, then the end)
 
 // Trap: A Copy Loses the Class, Its Name and Own Properties
 // NOTE: postMessage() to a worker copies in the same way.

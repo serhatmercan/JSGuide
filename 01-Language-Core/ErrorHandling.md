@@ -69,7 +69,8 @@ files, checking a form. `Promise.any()` uses it too.
 | `JSON.stringify()` | own properties such as `OrderID` | `name`, `message`, `stack`, `cause` |
 | `structuredClone()`, `postMessage()` to a worker | `message`, `name` of a built-in type; in Node.js also `stack` and `cause` | the class, its name, own properties |
 
-For a log or another thread, build a plain object with the fields you want.
+For a log or another thread, build a plain object. Name the allowed fields instead of copying all own properties: one of
+them may be a password. Limit the depth, because a chain of causes can lead back to itself.
 
 **The stack** is taken when the error is *created*, not when it is thrown. Throwing the same object again keeps it. V8
 keeps ten lines. `Error.captureStackTrace(oError, check)` leaves out `check` and the functions that it called, so
@@ -99,8 +100,7 @@ that the first line shows the caller of a helper. Neither is part of ECMAScript.
 - **`throw "text"`.** No stack, no `name`. `throw null` even lets a `catch` fail that reads `oError.message`.
 - **`new Error(oError.message)`.** Stack, type and `cause` of the first error are lost. Use `cause`.
 - **Comparing the message.** The next version, or another engine, has another text.
-- **The full error in an answer to a user.** Stack and `cause` show paths and queries. Send your own short text and a
-  number that leads to the log entry *(team advice)*.
+- **The full error in an answer to a user.** Stack and `cause` show paths. Send a short text and an ID *(team advice)*.
 - **`try` around code that runs later.** A timer or an event handler starts its own chain of calls. Its error does not
   come back to this `catch`. What happens then is in [Process.md](../06-Node/Process.md).
 
