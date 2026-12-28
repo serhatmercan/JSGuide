@@ -15,9 +15,9 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 01-Language-Core
 
 - `Definition.js`: `const` / `let` / `var`, destructuring, `typeof`
-- `Condition.js`: nullish coalescing, ternary, `isNaN` and `Number.isNaN`, logical operators, double NOT
-- `SwitchCase.js`: `switch` statement
-- `Loop.js`: `for`, `for...in`, `for...of`, `while`, `do...while`, `forEach`, `Object.hasOwn` [ES2022]
+- `Condition.js`: nullish coalescing, ternary, `isNaN`, `Number.isNaN` and `Number.isFinite`, logical operators, double NOT
+- `SwitchCase.js`: `switch`: strict comparison, fall-through, `default`, one scope for all cases, `switch (true)`
+- `Loop.js`: `for`, `for...in`, `for...of`, `while`, `do...while`, labelled loops, `forEach`, `Object.hasOwn` [ES2022]
 - `TryCatch.js`: error handling with `try` / `catch` / `finally`, `throw`
 - `Fundamentals.js`: scope, hoisting, closures, `this`, prototype chain, equality, shallow vs deep copy, event loop, `WeakMap` / `WeakSet`
 
