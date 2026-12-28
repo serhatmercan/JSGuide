@@ -104,8 +104,9 @@ const oTarget = {};
 oTarget;  // => {"Key":"4711","State":"open"}
 
 // Trap: The Missing Semicolon before [
-// NOTE: The second line continues the first: "Pen"[iB, iA] = [iB, iA]. The swap does not happen, and the name is an
-// array. new Function() is used, because the code does not run in strict mode: there it is a TypeError.
+// NOTE: The second line continues the first: "Pen"[iA, iB] = [iB, iA]. The comma keeps only the last index, iB. The
+// swap does not happen, and the name is an array. new Function() is used, because the code does not run in strict mode:
+// there it is a TypeError.
 const swapWithoutSemicolon = new Function(`
     let iA = 1, iB = 2
     const sName = "Pen"
