@@ -128,7 +128,8 @@ window.addEventListener("message", (oEvent) => {
 
 ## Sources
 
-- HTML Standard, sections read: [`sandbox`](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-sandbox),
+- HTML Standard, sections read:
+  [`sandbox`](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-sandbox),
   [security of web messaging](https://html.spec.whatwg.org/multipage/web-messaging.html#security-postmsg),
   [`X-Frame-Options`](https://html.spec.whatwg.org/multipage/speculative-loading.html#the-x-frame-options-header),
   [opener policies](https://html.spec.whatwg.org/multipage/browsers.html#cross-origin-opener-policies),
@@ -138,7 +139,8 @@ window.addEventListener("message", (oEvent) => {
 - MDN: [Clickjacking](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Clickjacking),
   [`postMessage()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage),
   [COOP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy)
-- OWASP (read 2026-12-25): [Clickjacking Defense](https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html)
+- OWASP (read 2026-12-25):
+  [Clickjacking Defense](https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html)
 
 ## Related files
 

@@ -21,8 +21,8 @@ ways:
 - **Copy** by default. It is simple, and for small messages the cost does not matter.
 - **Transfer** for a large buffer that the sender no longer needs: an image, a file, a block of audio.
 - **Share** if several threads work on the same large data again and again, or if a message per step is too slow.
-- **Not** for waiting work such as requests or file access. The event loop already does that without threads; workers help
-  with calculations.
+- **Not** for waiting work such as requests or file access. The event loop already does that without threads; workers
+  help with calculations.
 
 ## How it works
 
@@ -51,26 +51,28 @@ examples send the code as text only to keep one file per topic.
 - **Messages or shared memory:** messages cannot race. Shared memory is faster for large data, but every access needs a
   rule about who may write and when. Start with messages *(team advice)*.
 - **Transfer or share:** a transfer has one owner at any time, so no race is possible, but only one thread can work.
-- **One atomic cell or a mutex:** a counter or a flag needs one `Atomics` call. As soon as two cells must change together,
-  you need a lock.
+- **One atomic cell or a mutex:** a counter or a flag needs one `Atomics` call. As soon as two cells must change
+  together, you need a lock.
 - **Only numbers:** shared memory holds bytes. Objects and strings must be encoded, which can cost more than the copy.
-- **A new worker or a pool:** starting a worker takes time and memory. For many short tasks keep a few workers alive, see
-  [ConcurrencyLimits.md](ConcurrencyLimits.md) for the queue in front of them.
+- **A new worker or a pool:** starting a worker takes time and memory. For many short tasks keep a few workers alive,
+  see [ConcurrencyLimits.md](ConcurrencyLimits.md) for the queue in front of them.
 
 ## Common mistakes
 
 - **`Atomics.load` followed by `Atomics.store` as an increment.** Each call is atomic, the pair is not. Use `add` or a
   `compareExchange` loop.
-- **Atomic and normal access mixed for the same cell.** If the two race, the guarantees are gone. Keep separate cells for
-  flags and data.
-- **`wait` without a loop.** `"ok"` means that somebody called `notify`, not that your condition is true. Check it again.
-- **`wait` on the main thread.** A browser page throws a `TypeError`. Node.js allows it, but then its event loop stands still.
-- **A lock without `finally`.** After an error nobody unlocks, and the other threads sleep forever. There is no owner and no
-  timeout unless you build one.
+- **Atomic and normal access mixed for the same cell.** If the two race, the guarantees are gone. Keep separate cells
+  for flags and data.
+- **`wait` without a loop.** `"ok"` means that somebody called `notify`, not that your condition is true. Check it
+  again.
+- **`wait` on the main thread.** A browser page throws a `TypeError`. Node.js allows it, but then its event loop stands
+  still.
+- **A lock without `finally`.** After an error nobody unlocks, and the other threads sleep forever. There is no owner
+  and no timeout unless you build one.
 - **A view in the transfer list.** Only the `ArrayBuffer` can move, not the `Uint8Array` and not a `SharedArrayBuffer`.
 - **A view used after the transfer.** Reads give `undefined`, writes are ignored, and there is no error.
-- **A small Node.js `Buffer` in a message.** It is a view of a larger pool. The copy contains the whole pool, and a transfer
-  fails. Copy the part first: `new Uint8Array(oBuffer)`.
+- **A small Node.js `Buffer` in a message.** It is a view of a larger pool. The copy contains the whole pool, and a
+  transfer fails. Copy the part first: `new Uint8Array(oBuffer)`.
 
 ## Performance
 
@@ -83,16 +85,17 @@ the range of their medians:
 | transfer | 0.9 to 1.2 ms | 0.9 to 1.0 ms |
 | share | 0.08 to 0.11 ms | 0.07 ms |
 
-On the same computer a new worker needed 21 to 27 ms (Node.js 24) and 9 to 10 ms (Node.js 26) until its first message, in
-two series of 9 runs. One `Atomics.add` took 9 to 10 ns and `aCells[0]++` about 2 ns, in two series of 7 runs without
+On the same computer a new worker needed 21 to 27 ms (Node.js 24) and 9 to 10 ms (Node.js 26) until its first message,
+in two series of 9 runs. One `Atomics.add` took 9 to 10 ns and `aCells[0]++` about 2 ns, in two series of 7 runs without
 another thread on the same memory.
 
 ## Version
 
 - `SharedArrayBuffer` and `Atomics`: ES2017, widely available, in Node.js without a condition.
 - In a browser `SharedArrayBuffer` needs HTTPS (or localhost) and *cross-origin isolation*: the page is sent with the
-  headers `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` or `credentialless`.
-  Resources from other origins then need permission to load. `crossOriginIsolated` tells whether it worked.
+  headers `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp` or
+  `credentialless`. Resources from other origins then need permission to load. `crossOriginIsolated` tells whether it
+  worked.
 
 > ⚠️ **VERSION-DEPENDENT: `Atomics.waitAsync`.** ES2024, Baseline newly available since 2025-11-11. Node.js 24 and 26
 > have it.
@@ -112,7 +115,8 @@ Shared structs with synchronization primitives are a proposal at stage 2 (2026-1
   [workers](https://html.spec.whatwg.org/multipage/workers.html),
   [agents](https://html.spec.whatwg.org/multipage/webappapis.html#integration-with-the-javascript-agent-formalism),
   [opener and embedder policies](https://html.spec.whatwg.org/multipage/browsers.html#cross-origin-opener-policies)
-- MDN: [`SharedArrayBuffer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer),
+- MDN:
+  [`SharedArrayBuffer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer),
   [`Atomics`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics),
   [`wait()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/wait),
   [`waitAsync()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Atomics/waitAsync),
