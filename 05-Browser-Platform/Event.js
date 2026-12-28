@@ -1,3 +1,4 @@
+// More: ./EventModel.js for the order of listeners, delegation and the options
 // <button>Click</button>
 // Reach Button
 const oButton = document.querySelector("button");

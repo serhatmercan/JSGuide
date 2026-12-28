@@ -36,6 +36,7 @@ if (oDemoEl) {
 }
 
 // HTML Events: click - change - focus - mouseover - mouseout - mousedown - mouseup - mousemove
+// More: ./EventModel.js, also for one listener instead of one per row
 // Click - 1
 document.getElementById("Demo")?.addEventListener("click", () => {
   alert("Hello World!");

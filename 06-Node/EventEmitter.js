@@ -243,6 +243,7 @@ openViews(11);      // => MaxListenersExceededWarning: 11 for price
 openViews(20, 25);  // => no warning
 
 // EventTarget: The Same Function Counts Once, "error" Is an Event Like Any Other
+// NOTE: In a page an event also travels through the parents: ./EventModel.js in 05-Browser-Platform.
 function showTarget() {
     const oTarget = new EventTarget();
     let iCount = 0;

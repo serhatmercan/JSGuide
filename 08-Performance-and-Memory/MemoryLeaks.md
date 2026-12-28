@@ -118,6 +118,7 @@ The row knows its parent, and the parent knows all its children.
 - [Fundamentals.js](../01-Language-Core/Fundamentals.js): closures
 - [Cancellation.js](../04-Async-and-Concurrency/Cancellation.js): `AbortController` and signals
 - [Event.js](../05-Browser-Platform/Event.js): adding and removing listeners
+- [EventModel.md](../05-Browser-Platform/EventModel.md): one listener for many elements, one signal for many listeners
 - [Measuring.md](Measuring.md): marks and measures that are never cleared
 - [WeakReferences.md](WeakReferences.md): data for an object without holding it
 - [Profiling.md](Profiling.md): finding the holder with two snapshots

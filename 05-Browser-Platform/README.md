@@ -10,13 +10,14 @@ DOM, browser objects, events, storage and HTTP requests.
 | [Storage.js](Storage.js) | `localStorage` and its limit, `sessionStorage`, cookies and their attributes, IndexedDB | Browser | — | — |
 | [AJAX.js](AJAX.js) | `XMLHttpRequest` (legacy), `fetch` | Browser | — | — |
 | [Http.js](Http.js) | GET, POST and DELETE requests with `fetch`, an error status, an empty answer, no answer | Browser | — | — |
+| [EventModel.js](EventModel.js) | the way of an event, `target` against `currentTarget`, delegation, `once`, `signal`, `passive`, three ways to stop, `CustomEvent`, `composed`, an error in a listener, a real click against `click()` | Browser | — | [EventModel.md](EventModel.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
 - **Version:** the ECMAScript edition to watch, `—` if there is none.
 - **Chapter:** the text that explains the why, `—` if there is none.
 
-The files need an HTML page with the elements they select. `AJAX.js` and `Http.js` call the public demo API `jsonplaceholder.typicode.com`.
+The files need an HTML page with the elements they select. `EventModel.js` builds its own. `AJAX.js` and `Http.js` call the public demo API `jsonplaceholder.typicode.com`.
 
 **Tested** in Chrome 159, Edge 159 and Firefox 162: each file runs to its end, and its `// =>` comments match the
 results, except samples marked `e.g.`, which are not compared. A local server stood in for the demo API. Safari was not
