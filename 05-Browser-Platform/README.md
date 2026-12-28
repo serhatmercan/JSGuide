@@ -14,6 +14,7 @@ DOM, browser objects, events, storage and HTTP requests.
 | [FetchAdvanced.js](FetchAdvanced.js) | status and body errors, `clone()`, progress, a time limit with an own abort, `credentials`, `mode`, `cache`, `redirect`, `keepalive`, `Headers`, `Request`, `FormData` | Browser | `keepalive` | [FetchAdvanced.md](FetchAdvanced.md) |
 | [Observers.js](Observers.js) | `IntersectionObserver`, `ResizeObserver` and its loop warning, `MutationObserver` and `takeRecords`, `matchMedia`, what keeps an observer alive | Browser | — | — |
 | [PageLifecycle.js](PageLifecycle.js) | visible and hidden, `pagehide`, `pageshow` and the back/forward cache, `unload`, `sendBeacon`, a draft, pausing while hidden, `beforeunload` | Browser | — | [PageLifecycle.md](PageLifecycle.md) |
+| [WebWorkers.js](WebWorkers.js) | messages, one answer per request, copy and transfer, module workers, errors and rejections, `terminate()` against `close()`, `SharedWorker` | Browser | `SharedWorker` | [WebWorkers.md](WebWorkers.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.

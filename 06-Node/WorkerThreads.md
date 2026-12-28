@@ -113,6 +113,7 @@ process got all 40. With `cluster.schedulingPolicy = cluster.SCHED_RR`, each got
 
 - [NodeEventLoop.md](NodeEventLoop.md): how to see that the loop is blocked, and the other thread pool
 - [SharedMemory.md](../04-Async-and-Concurrency/SharedMemory.md): `SharedArrayBuffer` and `Atomics`
+- [WebWorkers.md](../05-Browser-Platform/WebWorkers.md): workers in a page
 - [ConcurrencyLimits.md](../04-Async-and-Concurrency/ConcurrencyLimits.md): queues with a limit
 - [Process.md](Process.md): exit codes and signals
 - [AsyncContext.md](AsyncContext.md): the context of a task in a pool

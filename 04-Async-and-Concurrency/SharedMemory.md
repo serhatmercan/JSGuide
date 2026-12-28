@@ -133,6 +133,7 @@ Shared structs with synchronization primitives are a proposal at stage 2 (2026-1
 
 ## Related files
 
+- [WebWorkers.md](../05-Browser-Platform/WebWorkers.md): workers in a page, copy and transfer
 - [ConcurrencyLimits.md](ConcurrencyLimits.md): races between two `await` in one thread, and pools
 - [EventLoop.md](EventLoop.md): what a blocked thread means, and how to split long work
 - [Cancellation.md](Cancellation.md): stop work that nobody needs any more

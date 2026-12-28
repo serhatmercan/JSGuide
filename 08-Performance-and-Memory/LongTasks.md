@@ -26,7 +26,8 @@ This chapter is about when to do it and how to find the task that needs it.
 - A loop over many items runs in the page: filtering, grouping, building rows, reading a large file.
 - A handler does two things: what the user waits for, and what can come later (saving a draft, statistics).
 
-If the work is long as a whole and needs no DOM, move it to a worker. Portions keep the page usable, but they still use
+If the work is long as a whole and needs no DOM, move it to a worker, see
+[WebWorkers.md](../05-Browser-Platform/WebWorkers.md). Portions keep the page usable, but they still use
 the main thread.
 
 ## How it works
@@ -138,4 +139,4 @@ longer, so choose a larger one there.
 - [Profiling.md](Profiling.md): recording and reading a profile
 - [LayoutThrashing.md](LayoutThrashing.md): when the time goes into the layout
 - [WebVitals.md](WebVitals.md): INP next to the other values
-- Planned: WebWorkers
+- [WebWorkers.md](../05-Browser-Platform/WebWorkers.md): a thread of its own, and when it pays off
