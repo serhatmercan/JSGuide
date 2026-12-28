@@ -98,10 +98,14 @@ getSyntax("new oOrder?.Item()");          // => SyntaxError
 getSyntax("return oOrder?.print`text`");  // => SyntaxError
 
 // Trap: undefined in a Comparison Is Silent
-// NOTE: A missing list looks the same as an empty one. See also ./Coercion.js.
-oNone?.Items.length > 0;    // => false
-oNone?.Items.length === 0;  // => false
-!(oNone?.Items.length > 0); // => true
+// NOTE: With > 0 a missing list looks the same as an empty one, with === 0 it does not. See also ./Coercion.js.
+const oEmpty = { Items: [] };
+
+oNone?.Items.length > 0;     // => false
+oEmpty?.Items.length > 0;    // => false
+oNone?.Items.length === 0;   // => false (undefined === 0)
+oEmpty?.Items.length === 0;  // => true
+!(oNone?.Items.length > 0);  // => true
 
 // Precedence: && before ||
 true || false && false;    // => true
