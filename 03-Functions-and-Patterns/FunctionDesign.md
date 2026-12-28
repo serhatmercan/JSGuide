@@ -98,6 +98,7 @@ should not return the array as if it were a new one.
 ## Related files
 
 - [Function.js](Function.js): the syntax of parameters
+- [Destructuring.js](../01-Language-Core/Destructuring.js): patterns, defaults and missing objects
 - [DesignPatterns.md](DesignPatterns.md): strategy and injection with a default parameter
 - [HigherOrderFunctions.md](HigherOrderFunctions.md): functions that take or return functions
 - [AsyncErrors.md](../04-Async-and-Concurrency/AsyncErrors.md): errors in functions that return a promise

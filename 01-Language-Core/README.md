@@ -14,6 +14,7 @@ Values, conditions, loops, errors, and the concepts behind them.
 | [Coercion.js](Coercion.js) | conversion to boolean, number and text, `+` and `-`, `==` step by step, `== null`, `<`, hints of `ToPrimitive`, `Object.is` | Node.js | — | [Coercion.md](Coercion.md) |
 | [ErrorHandling.js](ErrorHandling.js) | where to catch, `cause`, traps of `finally`, `AggregateError`, `Error.isError`, errors in JSON and copies, stack | Node.js | ES2026 | [ErrorHandling.md](ErrorHandling.md) |
 | [ResourceManagement.js](ResourceManagement.js) | `using`, `await using`, closing order, `SuppressedError`, `DisposableStack`, `AsyncDisposableStack`, `move()`, Node.js objects, traps | Node.js | ES2027, Node.js 24.5+ | [ResourceManagement.md](ResourceManagement.md) |
+| [Destructuring.js](Destructuring.js) | objects and arrays, defaults only for `undefined`, nested patterns, computed names, rest, swap, `Map` entries, function parameters, the missing semicolon | Node.js | — | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
