@@ -25,6 +25,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `ErrorHandling.js`: where to catch, `cause`, traps of `finally`, `AggregateError`, `Error.isError`, errors in JSON and copies, stack [ES2026]; chapter `ErrorHandling.md`
 - `ResourceManagement.js`: `using`, `await using`, closing order, `SuppressedError`, `DisposableStack`, `AsyncDisposableStack`, `move()`, Node.js objects, traps [ES2027, Node.js 24.5+]; chapter `ResourceManagement.md`
 - `Destructuring.js`: objects and arrays, defaults only for `undefined`, nested patterns, computed names, rest, swap, `Map` entries, function parameters, the missing semicolon
+- `Operators.js`: `??` against logical OR, logical assignment, optional chaining, precedence, `**`, bitwise operators and 32 bits, a line break after `return` [ES2021]
 
 ### 02-Data-and-Collections
 
