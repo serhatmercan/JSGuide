@@ -61,8 +61,10 @@ Your numbers will be different. Count first: `tsc --noEmit --strictNullChecks` c
 refuse a higher number than in the last commit:
 
 ```text
-git grep -c "@ts-expect-error" -- "*.js" "*.ts"
+git grep "@ts-expect-error" -- "*.js" "*.ts" | wc -l
 ```
+
+`git grep -c` alone does not fit: it counts for each file, and without a match it ends with exit code 1.
 
 When an error is repaired, its comment becomes an error (TS2578). So the number falls by itself. `// @ts-ignore` does
 not do that.
