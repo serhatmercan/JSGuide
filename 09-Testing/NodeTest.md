@@ -116,4 +116,4 @@ imports changes; in our test a change of `price.js` started only the test file t
 - [CodeQuality.md](../10-Modules-and-Tooling/CodeQuality.md): the order in the pipeline
 - [Mocking.md](Mocking.md): replacing functions, the clock and `fetch`
 - [AsyncTesting.js](AsyncTesting.js): events, cancellation, open servers
-- Planned: Coverage
+- [Coverage.md](Coverage.md): what the tests reach, and what the number does not say

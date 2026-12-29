@@ -165,6 +165,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `AsyncTesting.js`: forgotten `await`, `t.plan`, events with a time limit, `t.waitFor`, `t.signal`, cancellation, the clock with promises, order without sleeping, open servers, `--test-force-exit` [`await test()`, Node.js 24.3]
 - `UnstableTests.js`: order, random values, dates, time zone, language, fixed waits, folder names, ports, repeating until green; chapter `UnstableTests.md`
 - `IntegrationTests.js`: own server on port 0, wrong answers on purpose, no foreign network, a folder for each test, test data, SQLite in memory, rollback after each test, a program in a second process [`await test()`, Node.js 24.3; `node:sqlite` release candidate]
+- `Coverage.js`: lines, branches and functions, files that no test imports, thresholds, comments that hide code, 100 % without a check, testing the tests by hand [coverage is experimental]; chapter `Coverage.md`
 
 ### 10-Modules-and-Tooling
 

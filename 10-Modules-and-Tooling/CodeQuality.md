@@ -140,4 +140,5 @@ the rest.
 
 - [Dependencies.md](Dependencies.md): exact versions of the tools
 - [Bundling.md](Bundling.md): the last step of the pipeline
-- [NodeTest.md](../09-Testing/NodeTest.md): tests and their exit code. Planned: coverage in `09`, JSDoc types in `11`
+- [NodeTest.md](../09-Testing/NodeTest.md): tests and their exit code
+- [Coverage.md](../09-Testing/Coverage.md): what the tests reach. Planned: JSDoc types in `11`

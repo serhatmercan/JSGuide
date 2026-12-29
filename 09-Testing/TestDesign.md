@@ -127,4 +127,5 @@ Nothing here depends on a version.
 - [NodeTest.md](NodeTest.md): how tests run, and what makes a run green by mistake
 - [Mocking.md](Mocking.md): replacing a part, and when not to
 - [IntegrationTests.js](IntegrationTests.js): several parts with a real server, folder and database
+- [Coverage.md](Coverage.md): breaking the code on purpose to test the tests
 - [UnstableTests.md](UnstableTests.md): a test that passes only sometimes
