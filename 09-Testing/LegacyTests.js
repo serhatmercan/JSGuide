@@ -38,6 +38,8 @@ async function createInvoice(oOrder) {
 
 // Step 1: A List of Inputs, w/ the Limits That You See in the Code
 // NOTE: "WRONG" marks an old error that stays for now. The name says so, or somebody takes the result for a rule.
+// NOTE: The two errors of the rate service give an invoice with a wrong amount. In a real project they come first: a
+//       repair of their own, before step 2. Here they stay until step 6, only to show the method.
 const createOrder = (fPrice, sCurrency = "EUR") => ({ Items: [{ Price: fPrice, Count: 1 }], Currency: sCurrency });
 const answerRate = async () => Response.json({ Rate: 2 });
 const answerNothing = async () => { throw new TypeError("down"); };

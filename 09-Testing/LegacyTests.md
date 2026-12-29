@@ -45,6 +45,9 @@ export that expects it. So ask first, then repair, one error for each commit *(t
 | strange, but visible to users for years | keep, mark, ask |
 | in code that nobody calls any more | delete the code, after a look at the calls |
 
+The example does not follow its first row: the invoice with a wrong amount stays until step 6, only to show how one
+repair changes two lines. In a real project it would come first.
+
 ## Trade-offs
 
 - **A large snapshot is quick, and nobody reads it.** Ten lines with names find a mistake faster than 500 lines of JSON.
