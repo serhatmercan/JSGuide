@@ -109,7 +109,8 @@ The column "Runs in" in each folder README says where a file runs:
 | `LongLists.js`, `LongTasks.js` and `ResourceLoading.js` in `08-Performance-and-Memory`, the other files marked `Node.js, browser` | run once by hand, only in Chrome | not tested |
 | `10-Modules-and-Tooling/Module.js` | by hand on 2026-12-29 as a module, every `// =>` comment compared | the same |
 | `10-Modules-and-Tooling/ImportAttributes.js` | by hand on 2026-12-29 as a module, every `// =>` comment compared | only JSON with and without the attribute by hand on 2026-12-29 |
-| `12-Third-Party/Axios.js`, `12-Third-Party/GoogleMap.js` | syntax-checked only, not run | the same |
+| `12-Third-Party/Axios.js` | by hand on 2026-12-29, with axios 1.22.0 from the CDN and the public demo API | syntax-checked only, not run |
+| `12-Third-Party/GoogleMap.js` | by hand on 2026-12-29, with a stand-in for the library and its answers, never with the real service | syntax-checked only, not run |
 
 "By hand" means: with scripts that are not part of this repository. Real clicks and keys, for example Escape, Tab, a middle click or a dropped file, were tested in this way in all three browsers on 2026-12-29, a dropped file only in Chrome and Edge. No file was tested in Safari. Opened by yourself, some files call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
 
@@ -164,7 +165,7 @@ This is primarily a personal learning repository, but suggestions and correction
 | [CDS-Cookbook](https://github.com/serhatmercan/CDS-Cookbook) | CDS and AMDP pattern library |
 | [GWGuide](https://github.com/serhatmercan/GWGuide) | SAP Gateway: SEGW and OData V2 |
 | [UIGuide](https://github.com/serhatmercan/UIGuide) | SAPUI5 and Fiori control and pattern reference |
-| **JSGuide** (this repository) | Plain JavaScript and browser APIs |
+| **JSGuide** (this repository) | JavaScript up to senior level: language, browser, Node.js, security, performance, testing |
 | [PYGuide](https://github.com/serhatmercan/PYGuide) | Python reference with verified outputs |
 
 ## Author
