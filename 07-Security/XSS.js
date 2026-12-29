@@ -3,14 +3,16 @@
 // Untrusted Data: A Comment That Calls report() When It Is Treated as Markup
 const sComment = `<b>Hi</b><img src="x" onerror="report('handler ran')">`;
 
-// Helper: Wait Until Untrusted Data Calls report()
-const waitForReport = (action) => new Promise((resolve) => {
-    globalThis.report = resolve;
+// Helper: Wait Until Untrusted Data Calls report() w/ This Text
+const oWaiting = new Map();
+globalThis.report = (sText) => oWaiting.get(sText)?.(sText);
+const waitForReport = (sText, action) => new Promise((resolve) => {
+    oWaiting.set(sText, resolve);
     action();
 });
 
 // innerHTML: The Markup Becomes Elements, and the Handler Runs
-waitForReport(() => {
+waitForReport("handler ran", () => {
     document.createElement("div").innerHTML = sComment;
 });
 // => handler ran
@@ -19,9 +21,9 @@ waitForReport(() => {
 // NOTE: A test with <script> therefore proves nothing. Event handlers run.
 function insertScript() {
     let bRan = false;
-    globalThis.report = () => { bRan = true; };
+    globalThis.reportScript = () => { bRan = true; };
     const oElement = document.createElement("div");
-    oElement.innerHTML = "<script>report()</script>";
+    oElement.innerHTML = "<script>reportScript()</script>";
     document.body.append(oElement);
     oElement.remove();
     return bRan;
@@ -54,7 +56,7 @@ getAttributes(`<p title="${escapeHTML(sTitle)}"></p>`);  // => title
 
 // URL: Escaping Does Not Stop a javascript: Link
 const sLink = "javascript:report('link ran')";
-waitForReport(() => {
+const oLinkRan = waitForReport("link ran", () => {
     const oElement = document.createElement("div");
     oElement.innerHTML = `<a href="${escapeHTML(sLink)}">Homepage</a>`;
     oElement.firstChild.click();
@@ -122,16 +124,18 @@ const oPolicy = oFactory.createPolicy("escape-text", { createHTML: escapeHTML })
 oPolicy.createHTML("<b>Hi</b>").toString();  // => &lt;b&gt;Hi&lt;/b&gt;
 
 // Trusted Types: The CSP Enforces Them
-// NOTE: Send the policy as a header in a project. The meta element only makes this file complete.
+// NOTE: Send the policy as a header in a project. The meta element only makes this file complete. The policy also stops
+// the javascript: link above, so the examples wait until that link has run.
 function enforceTrustedTypes() {
     const oMeta = document.createElement("meta");
     oMeta.httpEquiv = "Content-Security-Policy";
     oMeta.content = "require-trusted-types-for 'script'; trusted-types escape-text";
     document.head.append(oMeta);
 }
-enforceTrustedTypes();
+const oEnforced = oLinkRan.then(enforceTrustedTypes);
 
-function tryAction(action) {
+async function tryAction(action) {
+    await oEnforced;
     try {
         return action();
     } catch (oError) {
