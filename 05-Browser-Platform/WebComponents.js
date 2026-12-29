@@ -337,6 +337,9 @@ class ShopSwitch extends HTMLElement {
     formResetCallback() {
         this.on = false;
     }
+    formStateRestoreCallback(sState) {  // the page was left and opened again: takes the second value of setFormValue()
+        this.on = sState === "on";
+    }
     formDisabledCallback(bDisabled) {  // also when a fieldset around it is disabled
         this.#bDisabled = bDisabled;
         this.#oInternals.ariaDisabled = String(bDisabled);
@@ -353,7 +356,7 @@ class ShopSwitch extends HTMLElement {
     }
     #update() {
         const bMissing = this.hasAttribute("required") && !this.#bOn;
-        this.#oInternals.setFormValue(this.#bOn ? "on" : null);  // null: not in the data
+        this.#oInternals.setFormValue(this.#bOn ? "on" : null, this.#bOn ? "on" : "off");  // null: not in the data
         this.#oInternals.setValidity(bMissing ? { valueMissing: true } : {}, bMissing ? "Please switch it on." : "");
         this.#oInternals.ariaChecked = String(this.#bOn);
         if (this.#bOn) this.#oInternals.states.add("on");  // for CSS: shop-switch:state(on)
@@ -386,6 +389,48 @@ function showDisabledAndReset() {
     return [...aLog, oSwitch.on, oForm.checkValidity()];
 }
 showDisabledAndReset();  // => [true, [], false, false]
+
+// Return: The Browser Brings the State Back, If the Field Can Take It
+// NOTE: Without formStateRestoreCallback() the switch would be off again, next to a name that is still there. The page
+// in the frame is loaded again each time: the back/forward cache is only for complete tabs. After a reload Chrome and
+// Edge give nothing back, not even to a normal field.
+const createPage = (sHTML) => URL.createObjectURL(new Blob([sHTML], { type: "text/html" }));
+const sFormURL = createPage(`
+    <!doctype html>
+    <script>${ShopSwitch}; customElements.define("shop-switch", ShopSwitch);</script>
+    <form><input name="Name"><shop-switch name="Terms"></shop-switch></form>`);
+const sNextURL = createPage("next page");
+
+async function leaveAndReturn(leave) {
+    const oFrame = document.createElement("iframe");
+    // NOTE: One task later, because an address that is set during "load" replaces the entry in the history.
+    const load = (start) => new Promise((resolve) => {
+        oFrame.addEventListener("load", () => setTimeout(resolve), { once: true });
+        start();
+    });
+    const getFields = () => [...oFrame.contentDocument.querySelector("form").children];
+    await load(() => {
+        oFrame.src = sFormURL;
+        document.body.append(oFrame);
+    });
+    const [oName, oTerms] = getFields();
+    oName.value = "Anna";
+    oTerms.on = true;
+    await leave(oFrame.contentWindow, load);
+    const [oNameAfter, oTermsAfter] = getFields();
+    oFrame.remove();
+    return [oNameAfter.value, oTermsAfter.on];
+}
+async function goAndComeBack(oWindow, load) {
+    await load(() => { oWindow.location.href = sNextURL; });
+    await load(() => history.back());
+}
+const reload = (oWindow, load) => load(() => oWindow.location.reload());
+
+// One after the other: all frames share the history of the tab
+const oComeBack = leaveAndReturn(goAndComeBack);
+oComeBack;                                     // => ["Anna", true]
+oComeBack.then(() => leaveAndReturn(reload));  // => Chrome and Edge 159: ["", false]; Firefox 162: ["Anna", true]
 
 // Trap: A Label Around an Own Field
 // NOTE: Firefox clicks the field a second time, so the switch goes on and off again. Put the label next to it, as

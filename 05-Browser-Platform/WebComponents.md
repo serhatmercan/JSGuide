@@ -48,6 +48,9 @@ they need no `composed`. See [EventModel.md](EventModel.md).
 
 **Form fields.** With `static formAssociated = true` and `attachInternals()` the element is a field: `setFormValue()`
 for the data, `setValidity()` for the check, `formResetCallback()` and `formDisabledCallback()` for the form around it.
+When the user comes back to a page that was not kept, the browser fills normal fields again. An own field gets its
+value only through `formStateRestoreCallback(state)`. The state is the second argument of `setFormValue(value, state)`;
+without it, the browser hands over the value.
 
 **Accessibility.** An own element means nothing to a screen reader. Set `internals.role` and values such as
 `internals.ariaChecked`: these are defaults, and the page can still overwrite them with attributes. Add `tabindex` and
@@ -91,6 +94,9 @@ class ShopSwitch extends HTMLElement {
   `:host([hidden]) { display: none; }`.
 - **A label around an own form field.** In Firefox 162 a click on the field arrives twice, so a switch goes on and off
   again; in Chrome and Edge 159 it arrives once (own test). Put the label next to the field and connect it with `for`.
+- **An own form field without `formStateRestoreCallback()`.** After a return the text fields are filled and your field
+  is empty. Chrome 159, Edge 159 and Firefox 162 call it on the way back. After a reload only Firefox does; Chrome and
+  Edge then leave normal fields empty, too (own test).
 - **A name without a prefix.** Names are valid for the complete page and cannot be taken back. The second `define()`
   with the same name throws.
 
