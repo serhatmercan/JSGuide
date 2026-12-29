@@ -166,7 +166,8 @@ fetch("/api/old", { redirect: "error" }).catch(explain);   // => no answer
 
 // keepalive: The Request Survives the End of the Page, but the Body Is Small
 // NOTE: 64 KiB (65,536 bytes) for all running keepalive requests together, not for each one. A request counts until the
-// body of its answer has ended.
+// body of its answer has ended, in Firefox 162 even a moment longer. So a large request right after another one can
+// fail in a project, too: send less, or try again.
 const sendLater = (iBytes) => fetch("/api/echo", { method: "POST", keepalive: true, body: "x".repeat(iBytes) })
     .then((oResponse) => oResponse.text());
 
@@ -174,10 +175,16 @@ async function sendTogether(...aSizes) {
     const aResults = await Promise.allSettled(aSizes.map(sendLater));
     return aResults.map((oResult) => oResult.status);
 }
-async function testKeepalive() {
-    return [await sendTogether(65536), await sendTogether(65537), await sendTogether(40000, 40000)];
+async function sendWhenFree(iBytes, iTries = 100) {
+    const [sStatus] = await sendTogether(iBytes);
+    if (sStatus === "fulfilled" || iTries === 1) return sStatus;
+    await request("/api/orders");  // an ordinary request, so that the browser gets time
+    return sendWhenFree(iBytes, iTries - 1);
 }
-testKeepalive();  // => [["fulfilled"], ["rejected"], ["fulfilled", "rejected"]]
+async function testKeepalive() {
+    return [await sendTogether(65537), await sendTogether(40000, 40000), await sendWhenFree(65536)];
+}
+testKeepalive();  // => [["rejected"], ["fulfilled", "rejected"], "fulfilled"]
 
 // Headers: Upper and Lower Case Are the Same, append() Adds, set() Replaces
 const oHeaders = new Headers({ Accept: "text/html" });

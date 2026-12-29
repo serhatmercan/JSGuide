@@ -47,7 +47,7 @@ Open the page from a local server, for example under `127.0.0.1`. What a file ne
 
 **Tested:** `python tools/run_browser_examples.py` runs these files in Chrome and Edge, except `WebSocketAndSSE.js`, and
 compares their `// =>` comments with the real results. The same comparison in Firefox 162, `WebSocketAndSSE.js`, and
-real clicks and keys were tested by hand on 2026-12-29. In Firefox one result of `FetchAdvanced.js` (`keepalive`) can
-differ from run to run. Safari was not tested. Details: [Running Examples](../README.md#running-examples).
+real clicks and keys were tested by hand on 2026-12-29. Safari was not tested. Details:
+[Running Examples](../README.md#running-examples).
 
 Back to the [overview](../README.md#topics-covered).
