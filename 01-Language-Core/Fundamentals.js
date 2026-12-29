@@ -55,7 +55,7 @@ count(); // => 2
 // =====================
 // this
 // =====================
-// More: ./ThisBinding.js in 03-Functions-and-Patterns
+// More: ./ThisBinding.js in 03-Functions-and-Patterns, ./CommonJS.cjs in 10-Modules-and-Tooling
 // NOTE: This file is CommonJS, so the outer `this` is module.exports, an object w/out Name. In a module the
 // outer `this` is undefined, and sayHelloArrow() ends in a TypeError.
 const oPerson = {

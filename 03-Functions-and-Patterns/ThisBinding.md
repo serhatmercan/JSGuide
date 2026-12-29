@@ -111,5 +111,6 @@ For one dialog this is nothing. For 100,000 rows it is 36 MB.
 - [Function.js](Function.js), [Arrow.js](Arrow.js): the syntax
 - [Fundamentals.js](../01-Language-Core/Fundamentals.js): `this` in ten lines
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): listeners that nobody removed
+- [CommonJS.md](../10-Modules-and-Tooling/CommonJS.md): the function around a CommonJS file
 - [Prototypes.md](Prototypes.md): where an inherited method is found
 - [ClassFeatures.md](ClassFeatures.md): private members, fields and the order of construction

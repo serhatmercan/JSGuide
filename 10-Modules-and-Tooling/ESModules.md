@@ -122,4 +122,5 @@ parser; when they run, and how to avoid a chain of requests, is in
 - [AsyncErrors.md](../04-Async-and-Concurrency/AsyncErrors.md): rejections that nobody handles
 - [Process.md](../06-Node/Process.md): exit codes, also 13
 - [ResourceLoading.js](../08-Performance-and-Memory/ResourceLoading.js): a loader for `import()` that asks only once
-- Planned: CommonJS, PackageJSON, Bundling
+- [CommonJS.md](CommonJS.md): the older system, and how both work together
+- Planned: PackageJSON, Bundling
