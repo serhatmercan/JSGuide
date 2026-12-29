@@ -1,4 +1,7 @@
-// <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+// NOTE: A fixed version and the hash of its file, see ./SupplyChain.md in 07. A new version needs a new hash.
+// <script src="https://cdn.jsdelivr.net/npm/axios@1.22.0/dist/axios.min.js"
+//     integrity="sha384-fwqZ41RyKyKqHok2nJs3RlvbhfnG5NBrBq4PIf4CYkgMCyu/EVjQbXg2tvBcrEt2"
+//     crossorigin="anonymous"></script>
 
 // HTML Elements
 const oListElement = document.querySelector(".posts");

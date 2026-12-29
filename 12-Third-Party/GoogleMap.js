@@ -54,6 +54,8 @@ const displayMap = (oCoordinate) => {
         zoom: 15
     });
 
+    // NOTE: Marker is deprecated since 2024-02-21, but still works. Google advises AdvancedMarkerElement instead: it
+    // needs the library "marker" and a map ID.
     new google.maps.Marker({
         position: oCoordinate,
         map: oMap
@@ -70,6 +72,9 @@ const getAddressFromCoords = async (oCoordinate) => {
         const aData = await oResponse?.json();
 
         if (aData?.error_message) throw new Error(aData?.error_message);
+
+        // NOTE: "Nothing found" is no error for the service: an empty list, and no error_message
+        if (!aData?.results?.length) throw new Error("No address found for this position.");
 
         return aData?.results[0]?.formatted_address;
     } catch (oError) {
@@ -89,6 +94,8 @@ const getCoordsFromAddress = async (sAddress) => {
         const aData = await oResponse.json();
 
         if (aData?.error_message) throw new Error(aData?.error_message);
+
+        if (!aData?.results?.length) throw new Error("No place found for this address. Please try again!");
 
         return aData?.results[0]?.geometry?.location;
     } catch (oError) {
