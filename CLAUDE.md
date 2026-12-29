@@ -10,6 +10,8 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   snippets, one topic per file, plus a chapter where the reasons matter. A
   reference, not a runnable project; add no `package.json`, build, linter
   config or test setup. The exceptions are the two example runners in `tools/`.
+  A `package.json` as text inside an example, which writes it into a temporary
+  folder, is allowed.
 - Covers the language, browser APIs, Node.js, security, performance,
   testing, modules and interop with TypeScript. Third-party libraries and
   APIs (Axios, jQuery, Google Maps) are marked *(third-party)*. UI5-specific
@@ -158,6 +160,9 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   source: link it, never copy it.
 - For the Unicode topic, the Unicode Standard Annexes (`unicode.org`, for example
   UAX 15 and UAX 29) may also be a source: link them, never copy them.
+- For folder 10, npm (`docs.npmjs.com`), Semantic Versioning (`semver.org`), the
+  source map format (ECMA-426, `tc39.es/ecma426`) and the documentation of a tool
+  that the chapter names may also be sources: link them, never copy them.
 - A primary source by the original author of a claim (a paper or slides, such as
   Norvig 1996) may be linked like the other allowed sources: link it, never copy it.
 - Mark advice without a primary source as team advice.
