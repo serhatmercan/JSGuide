@@ -122,6 +122,7 @@ exits with 128 plus the number of the signal. So test a shutdown on the system w
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): the end of a process at its memory limit
 - [Injection.md](../07-Security/Injection.md): input that starts another program
 - [HttpServer.md](HttpServer.md): closing connections
+- [ESModules.md](../10-Modules-and-Tooling/ESModules.md): top-level `await`, and files that wait for each other
 - [ChildProcess.js](ChildProcess.js): the other side, a process that starts and ends another one
 - [CommandLine.js](CommandLine.js): arguments, `--env-file`, stdin and stdout
 - [Diagnostics.md](Diagnostics.md): warnings, and a report when the process fails

@@ -111,3 +111,4 @@ Leave `with`, `eval` and `arguments.callee` to old code: strict mode forbids the
 - [ClassFeatures.md](../03-Functions-and-Patterns/ClassFeatures.md): private data with `#`
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): what a closure keeps in memory
 - [Module.js](../10-Modules-and-Tooling/Module.js): `import` and `export`
+- [ESModules.md](../10-Modules-and-Tooling/ESModules.md): names of other files that are not ready yet

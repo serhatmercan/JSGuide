@@ -116,5 +116,6 @@ a list does not belong in a worker, because sending the list costs more than the
 - [LongTasks.md](../08-Performance-and-Memory/LongTasks.md): portions, and how to find the long task
 - [WorkerThreads.md](../06-Node/WorkerThreads.md): workers in Node.js, and a pool
 - [SharedMemory.md](../04-Async-and-Concurrency/SharedMemory.md): memory for both sides
+- [ESModules.md](../10-Modules-and-Tooling/ESModules.md): `import.meta.url` and other addresses
 - [Cloning.js](../02-Data-and-Collections/Cloning.js): what a copy keeps
 - [ErrorHandling.md](../01-Language-Core/ErrorHandling.md): errors that are sent as a copy

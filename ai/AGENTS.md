@@ -159,6 +159,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 ### 10-Modules-and-Tooling
 
 - `Module.js`: short syntax: named, renamed, namespace and default `import` and `export`, `import()`, `globalThis` [ES2020]
+- `ESModules.js`: live bindings, order, cycles, one instance per address, barrel files, `import()` that fails, `import.meta`, top-level `await` [top-level `await`; `import.meta.main`, Node.js 24.2]; chapter `ESModules.md`
 
 ### 12-Third-Party
 

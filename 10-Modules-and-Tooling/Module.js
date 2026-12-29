@@ -45,3 +45,5 @@ import("./Module.js").then(
 // NOTE: It stays for all files of the program, and nobody sees where it comes from. Better: export it.
 globalThis.DEFAULT_VALUE = "JDOE";
 globalThis.DEFAULT_VALUE;  // => "JDOE"
+
+// More: ./ESModules.js
