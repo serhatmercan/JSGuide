@@ -98,8 +98,8 @@ runNode(() => {
 
 // Environment: Every Value Is a Text
 runNode(() => {
-    process.env.DEBUG = false;       // stored as "false"; deprecated, assign a text
-    process.env.CACHE = undefined;   // stored as "undefined", use delete instead
+    process.env.DEBUG = false;       // stored as "false"
+    process.env.CACHE = undefined;   // stored as "undefined"; deprecated (DEP0104), use delete instead
     console.log(Boolean(process.env.DEBUG));
     console.log(typeof process.env.CACHE);
 });  // => { Code: 0, Output: "true, string" }

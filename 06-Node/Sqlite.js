@@ -48,7 +48,8 @@ function findFirstBelow(iStock) {
 findFirstBelow(5);  // => Ink
 
 // Constraints: The Database Refuses Wrong Data, Whatever the Code Forgot
-// NOTE: oError.code is always ERR_SQLITE_ERROR. The number in errcode tells which rule failed.
+// NOTE: For an error from SQLite, oError.code is always ERR_SQLITE_ERROR, and the number in errcode tells which rule
+// failed. Other codes come from Node.js itself and have no errcode, see ERR_OUT_OF_RANGE below.
 function getProblem(work) {
     try {
         return work();
