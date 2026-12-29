@@ -70,8 +70,8 @@ last page of the old one is closed. A reload is not enough: the old page is stil
   counted as 1.0 to 14.6 MB in Chrome and Edge 159, and as 0.2 to 0.8 MB in Firefox 162 (own test, five files each).
   Load such files with `crossorigin="anonymous"`.
 - **State in variables.** The browser stops a service worker that has nothing to do, and starts it again for the next
-  event. After a stop, a counter in a variable began at 1 again in all three browsers (own test). Use IndexedDB or a
-  cache.
+  event. After a stop, a counter in a variable began at 1 again in all three browsers (own test). Use a cache or
+  [IndexedDB](IndexedDB.md).
 - **All old caches deleted.** `caches.keys()` lists the caches of the complete origin. Delete only names with your own
   prefix.
 - **The address of the file changed**, for example `sw-v2.js`. The old service worker may answer with the old page,

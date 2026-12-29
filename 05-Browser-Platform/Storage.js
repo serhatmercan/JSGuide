@@ -74,6 +74,7 @@ setCookie("Cut", "", 0);
 getCookie("Note"); // => null
 
 // Indexed DB
+// NOTE: These are the first steps with events. Promises, upgrades, indexes and errors: ./IndexedDB.js.
 let oDB;
 const oDBRequest = indexedDB.open("StorageDummy", 1);
 

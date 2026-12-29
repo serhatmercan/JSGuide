@@ -19,6 +19,7 @@ DOM, browser objects, events, storage and HTTP requests.
 | [ServiceWorker.js](ServiceWorker.js) | scope, install, waiting and activate, `skipWaiting` or a question to the user, three strategies, an offline page, what must not be stored, how to get rid of one | Browser | — | [ServiceWorker.md](ServiceWorker.md) |
 | [WebSocketAndSSE.js](WebSocketAndSSE.js) | `EventSource`: names, IDs, connecting again and its end, the limit of six connections; `WebSocket`: states, close codes, queue, sign of life, growing pauses, `bufferedAmount`, binary data | Browser | — | — |
 | [WebComponents.js](WebComponents.js) | names, life cycle and moving, clean-up, attribute and property, late definition, shadow DOM, slots, styles from outside, events, focus, a form field with `ElementInternals` | Browser | — | [WebComponents.md](WebComponents.md) |
+| [IndexedDB.js](IndexedDB.js) | promises for a request and a transaction, upgrade step by step, a second tab, what "saved" means, a transaction that ends too early, errors, indexes, ranges, pages, cursor, keys and values, quota | Browser | — | [IndexedDB.md](IndexedDB.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
