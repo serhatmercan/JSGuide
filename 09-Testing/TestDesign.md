@@ -45,7 +45,8 @@ test("the sum contains every item", () => {
 });
 ```
 
-**Arrange, act, assert.** Three parts in this order, and only one *act*. A second *act* is a second test.
+**Arrange, act, assert.** Three parts in this order, and only one *act*. A second *act* is a second test *(team
+advice)*.
 
 **The name says the rule.** "gives a discount from 100 on" tells what is broken when the line is red. "getPrice works"
 or "test 3" sends the reader into the code.
@@ -93,6 +94,8 @@ Many tools call all four a mock.
 after every rebuild and never because of an error. Not a reason: it is red and nobody knows why.
 
 ## Common mistakes
+
+*(team advice)*
 
 - **The test repeats the formula.** `assert.equal(getPrice(100), 100 * 0.9)` has the same error as the code. Write `90`.
 - **A test that was never red.** Break the code once on purpose. If the test stays green, it checks nothing.
