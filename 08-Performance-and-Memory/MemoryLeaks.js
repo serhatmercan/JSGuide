@@ -169,14 +169,22 @@ function showLimit() {
 showLimit();  // => A C
 
 // Buffer: Its Bytes Are Not Part of the JavaScript Heap
-function measureBuffer() {
+// NOTE: A garbage collection can run between the two measurements and make the heap smaller. So compare the growth with
+// a limit, do not show it as a number.
+function describeGrowth(create) {
     const oBefore = process.memoryUsage();
-    const oBuffer = Buffer.alloc(20 * 2 ** 20);
+    const xData = create();
     const oAfter = process.memoryUsage();
-    const getMegabytes = (sPart) => Math.round((oAfter[sPart] - oBefore[sPart]) / 2 ** 20);
-    return `buffer ${oBuffer.length / 2 ** 20}, heap ${getMegabytes("heapUsed")}, outside ${getMegabytes("arrayBuffers")}`;
+    const getGrowth = (sPart) => (oAfter[sPart] - oBefore[sPart]) / 2 ** 20;
+    const bSmall = getGrowth("heapUsed") < 1;
+    return `length ${xData.length}, heap below 1 MB: ${bSmall}, 20 MB outside: ${getGrowth("arrayBuffers") > 19}`;
 }
-runNode(`console.log((${measureBuffer})())`, []).Output;  // => buffer 20, heap 0, outside 20
+const compareParts = (create) => runNode(`
+    const createRows = ${createRows};
+    console.log((${describeGrowth})(${create}));`, []).Output;
+
+compareParts(() => Buffer.alloc(20 * 2 ** 20));  // => length 20971520, heap below 1 MB: true, 20 MB outside: true
+compareParts(() => createRows());                // => length 200000, heap below 1 MB: false, 20 MB outside: false
 
 // Heap Limit: The Process Ends, and No catch Can Stop It
 function fillHeap() {
