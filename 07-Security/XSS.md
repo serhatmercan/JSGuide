@@ -103,4 +103,5 @@ Each context has its own rules, so there is no single function that makes a valu
 
 - [DOM.js](../05-Browser-Platform/DOM.js): builds elements with `textContent` instead of `innerHTML`
 - [WebComponents.md](../05-Browser-Platform/WebComponents.md): data in a component; shadow DOM does not protect it
+- [Files.js](../05-Browser-Platform/Files.js): a file from a user can be code, for example an SVG picture
 - [Storage.js](../05-Browser-Platform/Storage.js): what a script in your origin can read

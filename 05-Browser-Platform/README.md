@@ -20,13 +20,14 @@ DOM, browser objects, events, storage and HTTP requests.
 | [WebSocketAndSSE.js](WebSocketAndSSE.js) | `EventSource`: names, IDs, connecting again and its end, the limit of six connections; `WebSocket`: states, close codes, queue, sign of life, growing pauses, `bufferedAmount`, binary data | Browser | — | — |
 | [WebComponents.js](WebComponents.js) | names, life cycle and moving, clean-up, attribute and property, late definition, shadow DOM, slots, styles from outside, events, focus, a form field with `ElementInternals` | Browser | — | [WebComponents.md](WebComponents.md) |
 | [IndexedDB.js](IndexedDB.js) | promises for a request and a transaction, upgrade step by step, a second tab, what "saved" means, a transaction that ends too early, errors, indexes, ranges, pages, cursor, keys and values, quota | Browser | — | [IndexedDB.md](IndexedDB.md) |
+| [Files.js](Files.js) | `Blob` and `File`, a large file in parts, object URLs, download, choosing and dropping, checking the first bytes, picture preview, clipboard, origin private file system, `FileReader` (legacy) | Browser | `createWritable`, Baseline newly available (2025-09-15) | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
 - **Version:** the ECMAScript edition to watch, `—` if there is none.
 - **Chapter:** the text that explains the why, `—` if there is none.
 
-The files need an HTML page with the elements they select. `EventModel.js`, `Observers.js`, `PageLifecycle.js` and `WebComponents.js` build their own. `FetchAdvanced.js` and `PageLifecycle.js` need a server with the answers that are listed at their top; open the page under `127.0.0.1`. `CrossContext.js` needs a second page on another port, its text is at the top. `ServiceWorker.js` runs as page script and as service worker, and needs a server with the answers at its top. `WebSocketAndSSE.js` needs such a server, too, and a WebSocket server. `AJAX.js` and `Http.js` call the public demo API `jsonplaceholder.typicode.com`.
+The files need an HTML page with the elements they select. `EventModel.js`, `Observers.js`, `PageLifecycle.js`, `WebComponents.js` and `Files.js` build their own. `FetchAdvanced.js` and `PageLifecycle.js` need a server with the answers that are listed at their top; open the page under `127.0.0.1`. `CrossContext.js` needs a second page on another port, its text is at the top. `ServiceWorker.js` runs as page script and as service worker, and needs a server with the answers at its top. `WebSocketAndSSE.js` needs such a server, too, and a WebSocket server. `AJAX.js` and `Http.js` call the public demo API `jsonplaceholder.typicode.com`.
 
 **Tested** in Chrome 159, Edge 159 and Firefox 162: each file runs to its end, and its `// =>` comments match the
 results, except samples marked `e.g.`, which are not compared. A local server stood in for the demo API. Safari was not

@@ -49,6 +49,7 @@ const bClipboard = "clipboard" in navigator; // => e.g. true (test for the featu
 
 // NAVIGATOR Method - Clipboard => Copy Text
 // <button>Copy</button><p>Text to copy</p>
+// NOTE: Reading, pictures and the rules of each browser: ./Files.js.
 // NOTE: navigator.clipboard exists only on HTTPS and localhost. Without a click or a permission, writeText() can reject
 // with a NotAllowedError. Its promise has no value.
 const copyText = async (sText) => {
