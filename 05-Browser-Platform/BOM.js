@@ -68,7 +68,8 @@ const oTextParagraph = document.querySelector("p");
 oButton?.addEventListener("click", () => copyText(oTextParagraph?.textContent ?? ""));
 
 // POPUP
-// NOTE: alert, confirm and prompt block the page until the user answers. A <dialog> element does not.
+// NOTE: alert, confirm and prompt block the page until the user answers. A <dialog> element does not:
+// ./UIPrimitives.js.
 const showAlert = () => window.alert("Hello\nHow are you?"); // Popup Alert w/ New Line
 const askYesOrNo = () => window.confirm("Are you John"); // Yes or No Question Alert: true or false
 const askName = () => window.prompt("Please Enter Your Name:", "John Doe"); // Input Alert w/ Hint, null after Cancel
