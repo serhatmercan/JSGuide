@@ -10,6 +10,14 @@ document.body.append(oBox);
 
 const wait = (iMilliseconds) => new Promise((resolve) => setTimeout(resolve, iMilliseconds));
 
+// Helper: Wait Until the Browser Has Drawn Some Pictures
+// NOTE: These observers report when a picture is drawn. A fixed time such as 100 ms is too short on a busy computer.
+async function waitForPictures(iPictures = 3) {
+    for (let i = 0; i < iPictures; i += 1) {
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+}
+
 // Intersection: The First Call Comes at Once, Also for an Element That Nobody Sees
 // NOTE: So check isIntersecting. A call alone does not mean "visible".
 async function watchItem() {
@@ -18,12 +26,12 @@ async function watchItem() {
         aSeen.push(aEntries.at(-1).isIntersecting);  // the last entry is the newest
     }, { root: oBox });
     oObserver.observe(oItem);
-    await wait(100);
+    await waitForPictures();
     oBox.scrollTop = 100;
-    await wait(100);
+    await waitForPictures();
     oObserver.disconnect();
     oBox.scrollTop = 0;
-    await wait(100);
+    await waitForPictures();
     return aSeen;
 }
 const oWatched = watchItem();
@@ -89,9 +97,9 @@ async function countResizes(sBox, change) {
     const oObserver = new ResizeObserver(() => { iCalls += 1; });
     document.body.append(oElement);
     oObserver.observe(oElement, { box: sBox });
-    await wait(100);
+    await waitForPictures();
     change(oElement.style);
-    await wait(100);
+    await waitForPictures();
     oObserver.disconnect();
     oElement.remove();
     return iCalls - 1;  // without the first call
@@ -122,7 +130,7 @@ async function growInCallback(isEnough) {
     window.addEventListener("error", noteError);
     document.body.append(oElement);
     oObserver.observe(oElement);
-    await wait(300);
+    await waitForPictures(10);
     oObserver.disconnect();
     window.removeEventListener("error", noteError);
     oElement.remove();
@@ -222,17 +230,17 @@ async function watchWidth() {
     const aAnswers = [];
     oFrame.style.width = "500px";
     document.body.append(oFrame);
-    await wait(100);
+    await waitForPictures();
     const oQuery = oFrame.contentWindow.matchMedia("(min-width: 600px)");
     aAnswers.push(oQuery.matches);
     oQuery.addEventListener("change", (oEvent) => aAnswers.push(oEvent.matches), { signal: oController.signal });
     for (const iWidth of [550, 700, 800, 400]) {
         oFrame.style.width = `${iWidth}px`;
-        await wait(100);
+        await waitForPictures();
     }
     oController.abort();
     oFrame.style.width = "700px";
-    await wait(100);
+    await waitForPictures();
     oFrame.remove();
     return aAnswers;
 }
