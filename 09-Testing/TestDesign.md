@@ -130,4 +130,5 @@ Nothing here depends on a version.
 - [PropertyTesting.js](PropertyTesting.js): a rule for many inputs
 - [Coverage.md](Coverage.md): breaking the code on purpose to test the tests
 - [BrowserTesting.md](BrowserTesting.md): what needs a real browser
+- [LegacyTests.md](LegacyTests.md): old code that has no tests
 - [UnstableTests.md](UnstableTests.md): a test that passes only sometimes

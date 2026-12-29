@@ -14,6 +14,7 @@ What to test, and how with the tools that belong to Node.js.
 | [Coverage.js](Coverage.js) | lines, branches and functions, files that no test imports, thresholds, comments that hide code, 100 % without a check, testing the tests by hand | Node.js | coverage is experimental | [Coverage.md](Coverage.md) |
 | [PropertyTesting.js](PropertyTesting.js) | rules instead of single values, a generator with seed and borders, a smaller failing input, comparing with a simple version, traps | Node.js | — | — |
 | [BrowserTesting.md](BrowserTesting.md) | what needs a real browser, a simulated DOM measured, a click from a script against a real one, finding elements as a user does, waiting for a state, more than one browser, end-to-end tests | — | — | — |
+| [LegacyTests.js](LegacyTests.js) | old code without tests: writing down what it does today, control over clock, network and globals, testing the tests, cutting, repairing one old error | Node.js | — | [LegacyTests.md](LegacyTests.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `—` marks a topic with only a chapter.
 - **Version:** the feature or Node.js version to watch, `—` if there is none.

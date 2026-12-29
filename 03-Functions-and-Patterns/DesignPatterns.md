@@ -106,3 +106,4 @@ second real case. Changing a function into a class later is a small step.
 - [FunctionDesign.md](FunctionDesign.md): parameters, results and side effects
 - [ESModules.md](../10-Modules-and-Tooling/ESModules.md): one instance of a module for the whole program
 - [Mocking.md](../09-Testing/Mocking.md): test doubles for injected helpers
+- [LegacyTests.md](../09-Testing/LegacyTests.md): a parameter with a default value as the first cut in old code

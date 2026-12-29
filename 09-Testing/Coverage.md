@@ -87,6 +87,7 @@ there are tools that change the code automatically (*mutation testing*), for exa
 ## Related files
 
 - [Coverage.js](Coverage.js): every trap of this chapter, and the test of the tests
+- [LegacyTests.md](LegacyTests.md): the same changes on purpose, in old code
 - [TestDesign.md](TestDesign.md): values at the limits
 - [NodeTest.md](NodeTest.md): exit codes
 - [CodeQuality.md](../10-Modules-and-Tooling/CodeQuality.md): the order in the pipeline
