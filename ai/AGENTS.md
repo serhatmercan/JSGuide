@@ -163,6 +163,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Assertions.js`: strict against loose, `equal`, `deepEqual`, `partialDeepStrictEqual`, prototypes, `NaN` and `-0`, `throws` and `rejects` with a check, `match`, own messages, snapshots
 - `Mocking.js`: injecting first, `mock.fn`, `mock.method`, who restores what, the clock and `Date`, `fetch`, `mock.property`, `mock.module`, the same checks for fake and real part [`mock.property()`, Node.js 24.3]; chapter `Mocking.md`
 - `AsyncTesting.js`: forgotten `await`, `t.plan`, events with a time limit, `t.waitFor`, `t.signal`, cancellation, the clock with promises, order without sleeping, open servers, `--test-force-exit` [`await test()`, Node.js 24.3]
+- `UnstableTests.js`: order, random values, dates, time zone, language, fixed waits, folder names, ports, repeating until green; chapter `UnstableTests.md`
 
 ### 10-Modules-and-Tooling
 
