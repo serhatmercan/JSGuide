@@ -108,8 +108,9 @@ oInput.addEventListener("change", () => {
 
 // Drop: Without preventDefault() in "dragover" and "drop" the Browser Opens the File and Leaves Your Page
 // NOTE: A drop needs a mouse. Always offer the input as well, for the keyboard and for touch.
+const hasFiles = (oEvent) => oEvent.dataTransfer.types.includes("Files");
+
 function acceptFiles(oArea, onFiles) {
-    const hasFiles = (oEvent) => oEvent.dataTransfer.types.includes("Files");
     oArea.addEventListener("dragover", (oEvent) => {
         if (!hasFiles(oEvent)) return;  // text that is dropped into a field still works
         oEvent.preventDefault();
@@ -122,7 +123,22 @@ function acceptFiles(oArea, onFiles) {
     });
 }
 // The Rest of the Page: A File Dropped Next to the Area Must Not Replace the Page
-acceptFiles(window, () => {});
+// NOTE: The events of the area arrive here, too, but they are prevented already. A file field takes a dropped file
+// itself, so leave its events alone. dropEffect "none" shows the user that nothing will happen here.
+function refuseFiles(oEvent) {
+    const bFileField = oEvent.target instanceof Element && oEvent.target.matches("input[type=file]:enabled");
+    if (oEvent.defaultPrevented || bFileField || !hasFiles(oEvent)) return;
+    oEvent.preventDefault();
+    oEvent.dataTransfer.dropEffect = "none";
+}
+window.addEventListener("dragover", refuseFiles);
+window.addEventListener("drop", refuseFiles);
+
+const isRefused = (oTarget) => {
+    const oEvent = new DragEvent("dragover", { dataTransfer: oTransfer, bubbles: true, cancelable: true });
+    return !oTarget.dispatchEvent(oEvent);
+};
+[isRefused(document.body), isRefused(oInput)];  // => [true, false]
 
 function dropFile() {
     const oArea = document.createElement("div");
@@ -246,12 +262,20 @@ ClipboardItem.supports("image/png");   // => true
 ClipboardItem.supports("image/jpeg");  // => false (turn it into a PNG first)
 
 // Event "paste": Needs No Permission, Because the User Presses the Keys
+// NOTE: A copy from a spreadsheet can hold text and a picture of the cells together. Then the user wants the text.
+const getPastedFiles = (oData) => oData.getData("text/plain") === "" ? [...oData.files] : [];
+
 document.addEventListener("paste", (oEvent) => {
-    const aFiles = [...oEvent.clipboardData.files];
+    const aFiles = getPastedFiles(oEvent.clipboardData);
     if (aFiles.length === 0) return;  // text goes into the field as usual
     oEvent.preventDefault();
     showPictures(aFiles);
 });
+const oCopied = new DataTransfer();  // stands for the clipboard
+oCopied.items.add(new File(["picture"], "image.png", { type: "image/png" }));
+getPastedFiles(oCopied).length;  // => 1 (only a picture)
+oCopied.setData("text/plain", "Tea\t20");
+getPastedFiles(oCopied).length;  // => 0 (text and a picture)
 
 // ORIGIN PRIVATE FILE SYSTEM
 
