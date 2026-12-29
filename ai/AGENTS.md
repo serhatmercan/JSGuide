@@ -48,7 +48,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Unicode.js`: code units, code points, graphemes, safe cutting, `normalize`, lone surrogates, case that changes the length [ES2024]; chapter `Unicode.md`
 - `RegExpAdvanced.js`: named groups, lookaround, `matchAll`, sticky, `d` and `v` flag, `RegExp.escape`, modifiers, safe replacement text [ES2025]; chapter `RegExpAdvanced.md`
 - `Intl.js`: numbers, currency, units, dates with a time zone, relative time, plurals, lists, names of codes, durations, missing languages, reuse of a formatter
-- `Temporal.js`: plain and zoned types, `Instant`, `Duration`, clock changes, ambiguous local times, comparing, conversion from and to `Date` [ES2027]; chapter `Temporal.md`
+- `Temporal.js`: plain and zoned types, `Instant`, `Duration`, clock changes, ambiguous local times, comparing, conversion from and to `Date` [ES2027, Node.js 26+]; chapter `Temporal.md`
 - `TypedArrays.js`: `ArrayBuffer` and views, overflow, `subarray` and `slice`, `DataView` and byte order, resizable buffers, `transfer`, `Float16Array` [ES2025]
 
 ### 03-Functions-and-Patterns

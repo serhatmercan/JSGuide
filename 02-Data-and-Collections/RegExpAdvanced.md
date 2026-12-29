@@ -57,8 +57,9 @@ formats needs only one place that reads the result.
 
 **Modifiers.** `(?i:id)` switches a flag on for one part, `(?-i:id)` off. Possible are `i`, `m` and `s`.
 
-**Replacement text.** In a string, `$&`, `$1`, `$<name>`, `$$`, and `$` with a backtick or a quote have a meaning, also
-in `replaceAll()` and also when the search is a plain text. The result of a function is inserted as it is.
+**Replacement text.** In a string, `$&`, `$$`, and `$` with a backtick or a quote have a meaning, also in `replaceAll()`
+and also when the search is a plain text. `$1` and `$<name>` need a pattern with such a group; with a plain text as the
+search they stay as they are. The result of a function is inserted as it is.
 
 ## Trade-offs
 
@@ -75,8 +76,8 @@ in `replaceAll()` and also when the search is a plain text. The result of a func
 - **`test()` with `g`, in a loop or in a shared constant.** Every second answer can be wrong. For a check use no `g`.
 - **`new RegExp(input)`.** A dot matches everything, a single `(` is a `SyntaxError`, and the user can write a slow
   pattern. Use `RegExp.escape()`.
-- **`template.replace("NAME", input)`.** A name such as `$&` or a price such as `$1` is read as a command. Use `() =>
-  input`.
+- **`template.replace("NAME", input)`.** A name such as `$&` is read as a command, and `$$5` loses a `$`. If
+  the search is a pattern with a group, `$1` is a command, too. Use `() => input`.
 - **`exec(text).groups` without a check.** No match gives `null`. Use `?.` or check first.
 - **`(?<!\$)\d+` for "no price".** In `$10` it finds the `0`. Add `\b`.
 - **`\w` for names.** It knows only ASCII. Use `\p{L}` with `u` or `v`.

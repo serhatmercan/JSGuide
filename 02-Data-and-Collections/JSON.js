@@ -77,6 +77,14 @@ JSON.stringify([...oStock]);                    // => [["A",5]]
 new Map(JSON.parse('[["A",5]]')).get("A");      // => 5
 JSON.stringify(Object.fromEntries(oStock));     // => {"A":5} (only for text keys)
 
+// Map in Nested Data: A Replacer Writes a Mark, a Reviver Reads It
+// NOTE: The mark must be a key that your data never has. For a Set use a second mark in the same way.
+const writeMap = (sKey, xValue) => (xValue instanceof Map ? { $Map: [...xValue] } : xValue);
+const reviveMap = (sKey, xValue) => (Array.isArray(xValue?.$Map) ? new Map(xValue.$Map) : xValue);
+const sShop = JSON.stringify({ ID: 1, Stock: oStock }, writeMap);
+sShop;                                          // => {"ID":1,"Stock":{"$Map":[["A",5]]}}
+JSON.parse(sShop, reviveMap).Stock.get("A");    // => 5
+
 // Dates: They Come Back as Text
 const sEvent = JSON.stringify({ Title: "2026-01-02T00:00:00.000Z", At: new Date(0) });
 typeof JSON.parse(sEvent).At;  // => string

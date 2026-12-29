@@ -110,7 +110,8 @@ Map.groupBy(aTrips, (oTrip) => oTrip.City).get(oRome).length;     // => 2
 Object.keys(Object.groupBy(aTrips, (oTrip) => oTrip.City));      // => ["[object Object]"]
 
 // Holes: An Index Without a Value
-// NOTE: The newer methods read a hole as undefined and write a real undefined. The older ones keep or skip it.
+// NOTE: The newer methods read a hole as undefined and write a real undefined. map, filter, forEach and sort keep or
+// skip it. find, findIndex and includes read undefined, indexOf skips it.
 const aHoles = [3, , 1];
 1 in aHoles;                                       // => false
 aHoles.toSorted();                                 // => [1, 3, undefined]
@@ -120,6 +121,7 @@ aHoles.toSorted();                                 // => [1, 3, undefined]
 1 in aHoles.with(0, 9);                            // => true
 aHoles.flat();                                     // => [3, 1]
 aHoles.map(() => "x").filter(() => true).length;  // => 2 (map does not visit the hole)
+[aHoles.includes(undefined), aHoles.indexOf(undefined)];  // => [true, -1]
 Array.from(aHoles, () => "x").length;              // => 3
 
 // Chains: Each Step Builds a Whole Array

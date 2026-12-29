@@ -91,7 +91,7 @@ Division drops the fraction. `Math` methods and plain `JSON.stringify()` do not 
 
 ## Version
 
-- `BigInt` belongs to ES2020 and is widely available since 2020-09-16.
+- `BigInt` belongs to ES2020 and is widely available since 2023-03-16 (newly since 2020-09-16).
 - `roundingMode` and exact decimal text in `Intl.NumberFormat` are widely available since 2026-02-01 (newly since
   2023-08-01). Both work in Node.js 24 and 26.
 
