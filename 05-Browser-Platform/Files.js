@@ -174,7 +174,7 @@ const createPicture = () => new Promise((resolve) => {
 });
 const oFalsePicture = new File(["<h1>Hello</h1>"], "photo.png", { type: "image/png" });
 
-oFalsePicture.type;            // => image/png (made from the name)
+oFalsePicture.type;            // => image/png (what the code said, nobody has looked inside)
 findType(oFalsePicture);       // => null
 createPicture().then(findType);  // => image/png
 
@@ -238,12 +238,12 @@ openPicture("img").then(async (sImage) => [sImage, await openPicture("iframe")])
 
 // CLIPBOARD
 
-// NOTE: navigator.clipboard exists only on HTTPS and localhost. Writing needs a click or key press just before. In
-// Chrome and Edge reading asks for a permission once. Firefox shows a button "Paste" each time, unless the content
-// comes from your own origin. So always handle the no.
+// NOTE: navigator.clipboard exists only on HTTPS and localhost. Without a click or a permission, writing can be
+// refused. In Chrome and Edge reading asks for a permission once. Firefox shows a button "Paste" each time, unless the
+// content comes from your own origin. So always handle the no.
 const getOutcome = (oPromise) => oPromise.then(() => "ok", (oError) => oError.name);
 
-// w/out a Click: Refused
+// w/out a Click and w/out a Permission: Refused
 getOutcome(navigator.clipboard.writeText("Tea"));  // => NotAllowedError
 getOutcome(navigator.clipboard.readText());        // => NotAllowedError
 

@@ -339,7 +339,8 @@ async function showOffline() {
 inPage(showOffline);  // => ["online", "You are offline", "sorry"]
 
 // Trap: put() Stores Errors and Private Answers, Too
-// NOTE: The cache is on the disk until somebody deletes it, also after the logout. add() at least refuses errors.
+// NOTE: The cache stays on the disk, also after the logout, until your code deletes it or the browser needs the room.
+// add() at least refuses errors.
 async function tryStore(sName, sMethod = "GET") {
     const sCacheName = `test ${sMethod} ${sName}`;
     const oCache = await caches.open(sCacheName);

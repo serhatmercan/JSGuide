@@ -105,9 +105,9 @@ runNext(() => showTwice("show"));       // => InvalidStateError
 runNext(() => showTwice("showModal"));  // => no error (it is modal already)
 
 // Ask before Closing: "cancel" Comes before "close" and Can Be Stopped
-// NOTE: "cancel" comes for Escape, requestClose() and a click beside the dialog, but not for close(). You cannot lock
-// the user in: preventDefault() stops Escape only if the user has clicked or typed since the last time. Otherwise the
-// dialog closes anyway, so keep a text that must not get lost.
+// NOTE: "cancel" comes for Escape, for requestClose() and, with closedby="any", for a click beside the dialog, but not
+// for close(). You cannot lock the user in: preventDefault() stops Escape only if the user has clicked or typed since
+// the last time. Otherwise the dialog closes anyway, so keep a text that must not get lost.
 function closeWithInput(bOldBrowser) {
     const oDialog = createBox(`<dialog aria-label="Edit"><input></dialog>`).firstElementChild;
     if (bOldBrowser) oDialog.requestClose = undefined;

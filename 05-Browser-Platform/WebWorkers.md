@@ -72,8 +72,8 @@ connected.
 - **Blob URLs that are not freed.** The text stays in memory until `revokeObjectURL()` or the end of the page. For a
   worker you can call it right after the constructor.
 - **A worker file from another origin.** The constructor refuses it. The file must come from your own origin.
-- **An address from the user.** The worker runs the code with the rights of your page. Limit it with `worker-src`, see
-  [ContentSecurityPolicy.md](../07-Security/ContentSecurityPolicy.md).
+- **An address from the user.** The worker runs the code with the rights of your page. Limit it with the directive
+  `worker-src`; how to send such a policy is in [ContentSecurityPolicy.md](../07-Security/ContentSecurityPolicy.md).
 - **`port.addEventListener()` without `start()`.** The messages wait. `onmessage` starts the port by itself.
 
 ## Performance

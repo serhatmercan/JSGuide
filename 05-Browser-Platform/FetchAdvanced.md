@@ -80,8 +80,8 @@ The options that change what is sent or what you get:
 
 ## Version
 
-- `fetch`, `Request`, `Response`, `Headers` and the options in the table: widely available. `AbortSignal.any()` since
-  2026-09-19, `AbortSignal.timeout()` since 2026-10-18.
+- `fetch`, `Request`, `Response`, `Headers` and the options in the table except `keepalive`: widely available.
+  `AbortSignal.any()` since 2026-09-19, `AbortSignal.timeout()` since 2026-10-18.
 
 > ⚠️ **VERSION-DEPENDENT: `keepalive`.** Baseline newly available since 2024-11-26 (Firefox 133 was the last).
 

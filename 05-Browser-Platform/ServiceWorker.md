@@ -14,7 +14,8 @@ no document, it belongs to an origin and a path, and it lives on when the last p
 - **Push messages**, which arrive when no page is open.
 - **Not only to make a page faster.** Good headers do most of it, without a second program that you have to maintain:
   [HttpCaching.md](../08-Performance-and-Memory/HttpCaching.md). That chapter is about the cache of the browser. A
-  service worker has caches of its own, which know no `max-age` and never delete anything by themselves.
+  service worker has caches of its own, which know no `max-age`: nothing in them gets old by itself. But the browser
+  can delete all data of an origin, for example when the disk is full, see [IndexedDB.md](IndexedDB.md).
 - It needs HTTPS. Only `localhost` and `127.0.0.1` work without it.
 
 ## How it works
