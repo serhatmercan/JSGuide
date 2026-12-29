@@ -84,12 +84,12 @@ shrink(oFailure.Input, keepsSum(splitWrong));  // => { Cents: 1, Parts: 2 }
 splitWrong({ Cents: 1, Parts: 2 });            // => [1, 1] (one cent became two)
 
 // Repair: The First Parts Get the Rest
-const split = ({ Cents: iCents, Parts: iParts }) => {
+const splitPositive = ({ Cents: iCents, Parts: iParts }) => {
     const iRest = iCents % iParts;
     return Array.from({ length: iParts }, (_, i) => Math.floor(iCents / iParts) + (i < iRest ? 1 : 0));
 };
-split({ Cents: 100, Parts: 3 });            // => [34, 33, 33]
-findFailure(createSplit, keepsSum(split));  // => null
+splitPositive({ Cents: 100, Parts: 3 });            // => [34, 33, 33]
+findFailure(createSplit, keepsSum(splitPositive));  // => null (createSplit makes no refund, see the traps)
 
 // Report: Seed and Input Belong into the Message, So Anybody Can Repeat the Failure
 // NOTE: inspect() shows -0 and special characters. JSON.stringify() writes 0 for -0.
@@ -97,7 +97,7 @@ const check = (createInput, isRight, oOptions) => {
     const oFound = findFailure(createInput, isRight, oOptions);
     assert.equal(oFound, null, `seed ${oFound?.Seed}, input ${inspect(oFound?.Input)}`);
 };
-check(createSplit, keepsSum(split), { Seed: 7 });  // => undefined
+check(createSplit, keepsSum(splitPositive), { Seed: 7 });  // => undefined
 const getMessage = (callCheck) => {
     try {
         callCheck();
@@ -137,6 +137,10 @@ const isLikeSlow = (find) => ({ List: aList, Searched: iSearched }) =>
 findFailure(createList, isLikeSlow(createFind((a, b) => a < b)));            // => null
 findFailure(createList, isLikeSlow(createFind((a, b) => a <= b))) !== null;  // => true
 
+// Trap: This null Has a Gap, Too, the Generator Never Searches for NaN
+// NOTE: Decide if the input can happen. Here a list of numbers has no NaN, so the rule stays as it is.
+isLikeSlow(createFind((a, b) => a < b))({ List: [1], Searched: NaN });  // => false
+
 // Trap: The Rule Repeats the Code, So Both Have the Same Error
 const isCopy = (oInput) => getSum(splitWrong(oInput)) === Math.round(oInput.Cents / oInput.Parts) * oInput.Parts;
 findFailure(createSplit, isCopy);  // => null (although splitWrong is wrong)
@@ -154,6 +158,28 @@ const countRest = (createInput) => {
 };
 countRest(createEasySplit);    // => 0
 countRest(createSplit) > 250;  // => true
+
+// Trap: splitPositive Looked Right, Because createSplit Makes No Negative Amount
+const SPLITS = [{ Cents: 1, Parts: 3 }, { Cents: -1, Parts: 3 }, { Cents: Number.MIN_SAFE_INTEGER, Parts: 7 }];
+const createAnySplit = (getRandom, i) =>
+    SPLITS[i] ?? { Cents: getInteger(getRandom, -10_000, 10_000), Parts: getInteger(getRandom, 1, 12) };
+findFailure(createAnySplit, keepsSum(splitPositive)).Input;  // => { Cents: -1, Parts: 3 }
+splitPositive({ Cents: -100, Parts: 3 });                    // => [-34, -34, -34] (the sum is -102)
+
+// Repair: A Refund Is Divided Like a Payment, w/ the Other Sign
+// NOTE: A shop has refunds every day, so refusing them would only move the problem. Half a cent and 0 parts have no
+//       right answer, so they are refused.
+const split = ({ Cents: iCents, Parts: iParts }) => {
+    if (!Number.isSafeInteger(iCents) || !Number.isSafeInteger(iParts) || iParts < 1) {
+        throw new RangeError(`cannot divide ${iCents} cents into ${iParts} parts`);
+    }
+    const iRest = Math.abs(iCents % iParts);
+    return Array.from({ length: iParts }, (_, i) => Math.trunc(iCents / iParts) + (i < iRest ? Math.sign(iCents) : 0));
+};
+split({ Cents: -100, Parts: 3 });                    // => [-34, -33, -33]
+findFailure(createAnySplit, keepsSum(split));        // => null
+getMessage(() => split({ Cents: 10.5, Parts: 3 }));  // => cannot divide 10.5 cents into 3 parts
+getMessage(() => split({ Cents: 100, Parts: 0 }));   // => cannot divide 100 cents into 0 parts
 
 // Single examples are better when the result is a decision and not a rule ("the discount starts at 100"), when the rule
 // would be as long as the code, and for an error that already happened: keep its input as an example with a name.
