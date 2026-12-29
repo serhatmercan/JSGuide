@@ -78,4 +78,4 @@ packages with internal names: [SupplyChain.md](../07-Security/SupplyChain.md).
 ## Related files
 
 - [Dependencies.md](Dependencies.md): ranges and the lock file
-- Planned: Publishing
+- [Publishing.md](Publishing.md): what others get

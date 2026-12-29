@@ -147,4 +147,4 @@ install it with `npm install money@2`, test, commit. Read the changes of the loc
 - [SupplyChain.md](../07-Security/SupplyChain.md): bad packages, install scripts, audit
 - [PackageJSON.md](PackageJSON.md): the fields that decide how a package is loaded
 - [CommonJS.md](CommonJS.md): why two copies have two classes
-- [Workspaces.md](Workspaces.md): several packages in one repository. Planned: Publishing
+- [Workspaces.md](Workspaces.md) and [Publishing.md](Publishing.md): several packages, and what a new version may change

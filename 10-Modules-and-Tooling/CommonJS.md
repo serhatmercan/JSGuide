@@ -120,4 +120,4 @@ and `import` ignores `NODE_PATH`.
 - [ThisBinding.md](../03-Functions-and-Patterns/ThisBinding.md): `this` at the top of a file
 - [Fundamentals.js](../01-Language-Core/Fundamentals.js): a CommonJS file where `this` surprises
 - [PackageJSON.md](PackageJSON.md): `type`, `exports` and conditions
-- Planned: Publishing
+- [Publishing.md](Publishing.md): a change of the module system as a breaking change

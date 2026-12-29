@@ -127,4 +127,4 @@ sets.
 - [CommandLine.js](../06-Node/CommandLine.js): a program that a script starts
 - [Dependencies.md](Dependencies.md): ranges, lock file and duplicates
 - [Workspaces.md](Workspaces.md): several packages in one repository
-- Planned: Publishing
+- [Publishing.md](Publishing.md): what gets into the package
