@@ -122,5 +122,6 @@ address. The URL parser changes numbers to the normal form, so look at `hostname
 - [CORS.md](CORS.md): comparing the origin of a request
 - [Framing.md](Framing.md): comparing the origin of a message, and windows with foreign pages
 - [Injection.md](Injection.md): outside data in paths, commands and queries
+- [Navigation.js](../05-Browser-Platform/Navigation.js): `URL`, `URLSearchParams` and routes in the page
 - [HttpClient.js](../06-Node/HttpClient.js): agents, connections and time limits
 - [HttpServer.md](../06-Node/HttpServer.md): the server that receives the address

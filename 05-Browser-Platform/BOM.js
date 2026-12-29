@@ -26,6 +26,7 @@ const sCurrentProtocol = window.location.protocol; // => e.g. "https:"
 const sCurrentPort = window.location.port; // => e.g. "" (empty for the default port)
 
 // HISTORY
+// More: ./Navigation.js, also for a page that changes its view without loading
 const goBack = () => window.history.back(); // Go To The Previous Page
 const goForward = () => window.history.forward(); // Go To The Forward Page
 
