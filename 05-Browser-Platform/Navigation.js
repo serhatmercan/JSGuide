@@ -188,10 +188,13 @@ oView.innerHTML = `<h1 tabindex="-1"></h1><p role="status"></p>`;
 document.body.append(oView);
 const [oHeading, oStatus] = oView.children;
 
-function showView({ Title: sTitle }) {
+function fillView({ Title: sTitle }) {
     document.title = `${sTitle} - Shop`;
     oHeading.textContent = sTitle;
     oStatus.textContent = "";
+}
+function changeView(oFound) {
+    fillView(oFound);
     oHeading.focus();
 }
 
@@ -209,7 +212,7 @@ function routeInPage(oEvent) {
     if (oFound === null) return;
     oEvent.intercept({
         async handler() {
-            showView(await loadView(oFound, oEvent.signal));
+            changeView(await loadView(oFound, oEvent.signal));
         }
     });
 }
@@ -282,6 +285,17 @@ const submitForm = (sMethod) => runNext(async () => {
 submitForm("get");   // => ["?Text=Tea", null]
 submitForm("post");  // => ["", "Tea"]
 
-// Start: Show the View That Belongs to the Address
-const oStartView = findView(location.href);
-if (oStartView !== null) showView(oStartView);
+// Start: Show the View That Belongs to the Address, w/out Moving the Focus
+// NOTE: The page has just been loaded, and the browser takes care of the focus and tells a screen reader the title.
+function startView(sURL) {
+    const oFound = findView(sURL);
+    if (oFound !== null) fillView(oFound);
+}
+
+function showStart(sURL) {  // for the example: as if the page had been loaded under this address
+    startView(sURL);
+    return [document.title, document.activeElement === oHeading];
+}
+showStart("https://shop.example/products/11");  // => ["Product 11 - Shop", false]
+
+startView(location.href);  // the real start
