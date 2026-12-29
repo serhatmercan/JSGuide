@@ -9,6 +9,7 @@ How JavaScript files are connected: ES modules, CommonJS and packages.
 | [CommonJS.cjs](CommonJS.cjs) | `require`, `module.exports`, cache, cycles, `require()` of an ES module, named imports from CommonJS, `createRequire`, a package in both forms | Node.js | — | [CommonJS.md](CommonJS.md) |
 | [PackageJSON.js](PackageJSON.js) | `type` and file endings, `exports`, conditions, `imports` with `#`, self-reference, `engines`, `node --run` | Node.js | — | [PackageJSON.md](PackageJSON.md) |
 | [ImportMaps.js](ImportMaps.js) | names for modules in a page without a build, folders, `scopes`, a second map, `integrity`, wrong content type, limits | Browser | multiple import maps; `integrity` in a map | — |
+| [Dependencies.md](Dependencies.md) | semver ranges, four kinds of dependencies, lock file, `npm install` and `npm ci`, duplicates, `overrides`, updates, choosing a package | — | npm 12 | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.

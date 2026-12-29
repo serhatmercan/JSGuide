@@ -125,3 +125,4 @@ This is what Chrome 159 did with a file on another port of `127.0.0.1` (own test
 
 - [ContentSecurityPolicy.md](ContentSecurityPolicy.md): which scripts a page may load at all
 - [CORS.md](CORS.md): the header that SRI needs
+- [Dependencies.md](../10-Modules-and-Tooling/Dependencies.md): ranges, the lock file in daily work, and updates
