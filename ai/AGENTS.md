@@ -167,6 +167,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Bundling.md`: when a build pays off, tree shaking and what stops it, `sideEffects`, code splitting, hashed names, minified names, targets, libraries [Rollup 5.2.1, esbuild 0.28.2]
 - `ImportAttributes.js`: JSON modules `with { type: "json" }`, why the attribute is a must, one shared object, wrong type, against `JSON.parse()` and `fetch()`, state of CSS and text modules and `import defer` [JSON modules, ES2025]
 - `SourceMaps.js`: what a map contains, `findEntry()`, `findSourceMap()`, `--enable-source-maps`, hidden maps, `sourcesContent`
+- `CodeQuality.md`: linter, formatter and what neither sees, few rules with a reason, disabling a rule, an old project, order in the pipeline [ESLint 10.17.0, Prettier 3.10.3]
 
 ### 12-Third-Party
 

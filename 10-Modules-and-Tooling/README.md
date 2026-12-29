@@ -13,6 +13,7 @@ How JavaScript files are connected: ES modules, CommonJS and packages.
 | [Bundling.md](Bundling.md) | when a build pays off, tree shaking and what stops it, `sideEffects`, code splitting, hashed names, minified names, targets, libraries | — | Rollup 5.2.1, esbuild 0.28.2 | — |
 | [ImportAttributes.js](ImportAttributes.js) | JSON modules `with { type: "json" }`, why the attribute is a must, one shared object, wrong type, against `JSON.parse()` and `fetch()`, state of CSS and text modules and `import defer` | Node.js, browser | JSON modules, ES2025 | — |
 | [SourceMaps.js](SourceMaps.js) | what a map contains, `findEntry()`, `findSourceMap()`, `--enable-source-maps`, hidden maps, `sourcesContent` | Node.js | — | — |
+| [CodeQuality.md](CodeQuality.md) | linter, formatter and what neither sees, few rules with a reason, disabling a rule, an old project, order in the pipeline | — | ESLint 10.17.0, Prettier 3.10.3 | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
