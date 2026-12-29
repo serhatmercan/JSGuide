@@ -3,15 +3,15 @@
 /*
 <script>
     const SHOP_ORIGIN = "http://127.0.0.1:8080";
-    const oPrices = { P1: 2.5, P2: 4 };
+    const oPrices = new Map([["P1", 2.5], ["P2", 4]]);  // with an object, the ID "toString" would find a function
 
     window.addEventListener("message", (oEvent) => {
         if (oEvent.origin !== SHOP_ORIGIN || oEvent.source !== window.parent) return;
         const [oPort] = oEvent.ports;
         if (oPort) {
-            oPort.onmessage = ({ data: sID }) => oPort.postMessage(oPrices[sID] ?? null);
+            oPort.onmessage = ({ data: sID }) => oPort.postMessage(oPrices.get(sID) ?? null);
         } else if (oEvent.data?.Type === "askPrice") {
-            const oAnswer = { Type: "price", ID: oEvent.data.ID, Price: oPrices[oEvent.data.ID] };
+            const oAnswer = { Type: "price", ID: oEvent.data.ID, Price: oPrices.get(oEvent.data.ID) };
             oEvent.source.postMessage(oAnswer, oEvent.origin);
         }
     });
@@ -78,6 +78,7 @@ async function askPrice(sID, sTargetOrigin = PRICE_ORIGIN) {
 }
 askPrice("P1");                                   // => 2.5
 askPrice("P9");                                   // => no answer (the price is missing, so the shape is wrong)
+askPrice("toString");                             // => no answer (not a price, although each object has it)
 askPrice("P2", location.origin);                  // => no answer (wrong target: the browser does not deliver it)
 
 // Trap: startsWith() and includes() Are No Check of an Origin
@@ -118,7 +119,7 @@ async function askThroughPort(...aIDs) {
     oPort.close();
     return { Answers: aAnswers, Origin: sOrigin };
 }
-askThroughPort("P1", "P2", "P9");  // => { Answers: [2.5, 4, null], Origin: "" }
+askThroughPort("P1", "toString", "P2", "P9");  // => { Answers: [2.5, null, 4, null], Origin: "" }
 
 // Lock: One After the Other, Across All Tabs of the Origin
 // NOTE: It ends when the promise of the callback is settled, also after an error or when the tab is closed. Inside one
