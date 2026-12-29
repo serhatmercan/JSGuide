@@ -156,6 +156,10 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `WeakReferences.js`: `WeakMap` for extra data, `WeakSet`, `WeakRef` cache, `FinalizationRegistry`, clean-up that must happen [ES2021]; chapter `WeakReferences.md`
 - `WebVitals.md`: LCP, INP and CLS, the 75th percentile, field and lab data, which change helps which value
 
+### 09-Testing
+
+- `TestDesign.md`: what is worth a test, behaviour instead of steps, names, one reason to fail, values at the limits, kinds of tests and their price, stub, spy, fake and mock, deleting a test
+
 ### 10-Modules-and-Tooling
 
 - `Module.js`: short syntax: named, renamed, namespace and default `import` and `export`, `import()`, `globalThis` [ES2020]

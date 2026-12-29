@@ -103,4 +103,5 @@ should not return the array as if it were a new one.
 - [HigherOrderFunctions.md](HigherOrderFunctions.md): functions that take or return functions
 - [AsyncErrors.md](../04-Async-and-Concurrency/AsyncErrors.md): errors in functions that return a promise
 - [ErrorHandling.md](../01-Language-Core/ErrorHandling.md): where to catch an error
+- [TestDesign.md](../09-Testing/TestDesign.md): what is worth a test
 - Planned: Mocking in `09` (test doubles for the edge)
