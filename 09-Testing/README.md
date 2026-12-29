@@ -4,7 +4,7 @@ What to test, and how with the tools that belong to Node.js.
 
 The rows are the reading order. Begin with the first three. Then take what your code needs: `Mocking.js` and
 `AsyncTesting.js` for parts and time, `UnstableTests.js` when a test is red only sometimes, `IntegrationTests.js` for
-server, files and database. The last four are for a project that has tests already, `LegacyTests.js` for one that has none.
+server, files and database. The next three are for a project that has tests already, `LegacyTests.js` for one that has none.
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|

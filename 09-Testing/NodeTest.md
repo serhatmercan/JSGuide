@@ -78,7 +78,7 @@ imports changes; in our test a change of `price.js` started only the test file t
 - **No time limit.** The default is none. A promise that never settles kept `node --test` waiting until we stopped it.
   Set `--test-timeout` in the pipeline.
 - **A wrong folder or file name in the pipeline.** A pattern that fits nothing is green, also with a limit for coverage.
-  Count the tests: the last examples about files in [NodeTest.js](NodeTest.js) use a small reporter that sets the exit
+  Count the tests: the examples "Protection" in [NodeTest.js](NodeTest.js) use a small reporter that sets the exit
   code when there are fewer tests than expected.
 - **The name of a folder.** `node --test unit/` is red in Node.js 24.24 and runs the tests of the folder in 26.15 *(own
   test)*. The pattern `node --test "unit/**/*.test.js"` works in both.

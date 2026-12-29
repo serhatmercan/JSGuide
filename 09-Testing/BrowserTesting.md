@@ -73,8 +73,8 @@ README says what.
 - A `submit` event sent by a script really submits the form in Firefox, not in Chrome and Edge
   ([EventModel.md](../05-Browser-Platform/EventModel.md)).
 
-Chrome and Edge share one engine and agreed in all our examples. So the second browser to test is Firefox or Safari, not
-Edge *(team advice)*.
+Chrome and Edge share one engine and agreed in all examples that we ran in both. So the second browser to test is
+Firefox or Safari, not Edge *(team advice)*.
 
 ## Trade-offs
 
