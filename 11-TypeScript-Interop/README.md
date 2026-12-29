@@ -7,6 +7,7 @@ Types for people who write JavaScript: checking without a build, running `.ts` i
 | [TypeStripping.ts](TypeStripping.ts) | what Node.js removes, no type check, line and column, `private`, syntax that does not run and what to write instead, imports with `.ts`, `import type`, `tsconfig.json`, packages | Node.js | stable since Node.js 24.12 | [TypeStripping.md](TypeStripping.md) |
 | [RuntimeValidation.js](RuntimeValidation.js) | a small validator, JSON, unknown fields and `__proto__`, `NaN`, empty text, forms, environment variables by name, useful messages, one check at the border | Node.js | — | [RuntimeValidation.md](RuntimeValidation.md) |
 | [JsDocTypes.js](JsDocTypes.js) | `@ts-check`, `@param`, `@typedef`, `@import`, `@template`, `@satisfies` against `@type`, fixed values without `@enum`, casts, empty lists | Node.js | TypeScript 7 | [JsDocTypes.md](JsDocTypes.md) |
+| [Narrowing.ts](Narrowing.ts) | `unknown` against `any`, `typeof`, `in`, unions with a kind, `never` for a forgotten case, guards that lie, `as` and `!`, callbacks, what strict finds | Node.js | TypeScript 7 | [Narrowing.md](Narrowing.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `—` marks a topic with only a chapter.
 - **Version:** the feature or version to watch, `—` if there is none.

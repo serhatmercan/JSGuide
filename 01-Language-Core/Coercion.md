@@ -115,6 +115,7 @@ same as `-0`. `Map`, `Set` and `includes()` take the middle way, see [Map.md](..
 
 ## Related files
 
+- [Narrowing.md](../11-TypeScript-Interop/Narrowing.md): what TypeScript learns from `typeof` and `=== null`
 - [Condition.js](Condition.js): `??`, `||`, `isNaN` and `Number.isNaN`
 - [SwitchCase.js](SwitchCase.js): `switch` compares like `===`
 - [Symbols.js](../03-Functions-and-Patterns/Symbols.js): writing `Symbol.toPrimitive`

@@ -88,6 +88,7 @@ rule of the program and needs more than the data itself.
 ## Related files
 
 - [RuntimeValidation.js](RuntimeValidation.js): the validator, and JSON, form and environment
+- [Narrowing.md](Narrowing.md): `unknown` and guards for the type side
 - [TypeStripping.md](TypeStripping.md): why types are gone
 - [JSON.js](../02-Data-and-Collections/JSON.js): what JSON loses
 - [Forms.js](../05-Browser-Platform/Forms.js): checks in the page
