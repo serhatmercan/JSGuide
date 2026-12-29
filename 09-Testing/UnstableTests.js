@@ -66,20 +66,23 @@ const getOrder = (iSeed) => shuffle(["a", "b", "c", "d"], createRandom(iSeed)).j
 getOrder(1) === getOrder(1);  // => true
 getOrder(1) === getOrder(2);  // => false
 
-// Random Values: The Error Is Rare, a Fixed Seed Finds It Every Time
-// NOTE: Math.round() can give the index behind the last item. Math.floor() is right.
+// Random Values: Red in About 1 of 6 Runs, w/ a Fixed Seed in Every Run
+// NOTE: Math.round() gives the index behind the last item in one of six picks, and the first item only half as often
+//       as it should. Math.floor() is right: each item comes in about one of three picks.
 const pickWrong = (aItems, getRandom) => aItems[Math.round(getRandom() * aItems.length)];
 const pick = (aItems, getRandom) => aItems[Math.floor(getRandom() * aItems.length)];
-const countMissing = (pickItem) => {
+const countPicks = (pickItem) => {
     const getRandom = createRandom(1);
-    const aPicked = Array.from({ length: 1000 }, () => pickItem(["pen", "ink", "cap"], getRandom));
-    return aPicked.filter((sItem) => sItem === undefined).length;
+    const oCounts = { pen: 0, ink: 0, cap: 0, undefined: 0 };
+    for (let i = 0; i < 6000; i += 1) oCounts[pickItem(["pen", "ink", "cap"], getRandom)] += 1;
+    return oCounts;
 };
-countMissing(pickWrong) > 0;  // => true
-countMissing(pick);           // => 0
+countPicks(pickWrong);  // => { pen: 1011, ink: 1999, cap: 2039, undefined: 951 }
+countPicks(pick);       // => { pen: 2022, ink: 1991, cap: 1987, undefined: 0 }
 
-// Date: Green on 30 Days of January, Red on the 31st
-// NOTE: "One month later" is 31 February, which JavaScript turns into 3 March.
+// Date: Green until 28 January, Red on the Last Three Days
+// NOTE: "One month later" is 29, 30 or 31 February. In 2026 JavaScript turns them into 1, 2 and 3 March. In a leap year
+//       29 February exists, so only the last two days are red.
 const getNextMonth = () => {
     const oDate = new Date();
     oDate.setUTCMonth(oDate.getUTCMonth() + 1);
@@ -93,8 +96,11 @@ const getNextMonthOn = (sDay) => {
         mock.timers.reset();
     }
 };
-getNextMonthOn("2026-01-15");  // => 2
+getNextMonthOn("2026-01-28");  // => 2
+getNextMonthOn("2026-01-29");  // => 3
 getNextMonthOn("2026-01-31");  // => 3
+getNextMonthOn("2028-01-29");  // => 2 (a leap year)
+getNextMonthOn("2028-01-30");  // => 3
 
 // Time Zone: Another Day on Another Computer
 const getDayIn = (sTimeZone) => {
