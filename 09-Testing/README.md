@@ -12,6 +12,7 @@ What to test, and how with the tools that belong to Node.js.
 | [UnstableTests.js](UnstableTests.js) | order, random values, dates, time zone, language, fixed waits, folder names, ports, repeating until green | Node.js | — | [UnstableTests.md](UnstableTests.md) |
 | [IntegrationTests.js](IntegrationTests.js) | own server on port 0, wrong answers on purpose, no foreign network, a folder for each test, test data, SQLite in memory, rollback after each test, a program in a second process | Node.js | `await test()`, Node.js 24.3; `node:sqlite` release candidate | — |
 | [Coverage.js](Coverage.js) | lines, branches and functions, files that no test imports, thresholds, comments that hide code, 100 % without a check, testing the tests by hand | Node.js | coverage is experimental | [Coverage.md](Coverage.md) |
+| [PropertyTesting.js](PropertyTesting.js) | rules instead of single values, a generator with seed and borders, a smaller failing input, comparing with a simple version, traps | Node.js | — | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `—` marks a topic with only a chapter.
 - **Version:** the feature or Node.js version to watch, `—` if there is none.
