@@ -123,6 +123,15 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
 - In a file whose first line says `Node.js 26+` or `Node.js 24.5+`, older
   versions are skipped.
 
+## Tests in examples (folder 09)
+- A test that must fail never stands directly in an example file: it would set the exit code of the whole file.
+  Write it as text for the helper `runTests()`, which starts `node --test` in a temporary folder and returns
+  `ok: adds, not ok: rounds, exit code 1`. A test that passes may stand in the file.
+- The helper gives the second process `env: {}` and a time limit (`timeout`). A test that never ends also gets
+  `--test-timeout`. The text of a test contains no `// =>`.
+- Every file has its own copy of the helper, like `runFiles()` in `10`, so that it can be read and run alone.
+  Keep the copies identical.
+
 ## Browser example runner
 - `python tools/run_browser_examples.py` does the same in Chrome and Edge for
   the browser files listed under `PAGES` in `tools/browser_pages.mjs`. It must
@@ -163,6 +172,8 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
 - For folder 10, npm (`docs.npmjs.com`), Semantic Versioning (`semver.org`), the
   source map format (ECMA-426, `tc39.es/ecma426`) and the documentation of a tool
   that the chapter names may also be sources: link them, never copy them.
+- For folder 09, texts by the authors of a term or method (for example Martin Fowler, Kent Beck) and the
+  documentation of a tool that the chapter names may also be sources: link them, never copy them.
 - A primary source by the original author of a claim (a paper or slides, such as
   Norvig 1996) may be linked like the other allowed sources: link it, never copy it.
 - Mark advice without a primary source as team advice.
