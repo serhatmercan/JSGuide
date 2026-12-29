@@ -192,6 +192,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `JsDocTypes.js`: `@ts-check`, `@param`, `@typedef`, `@import`, `@template`, `@satisfies` against `@type`, fixed values without `@enum`, casts, empty lists [TypeScript 7]; chapter `JsDocTypes.md`
 - `Narrowing.ts`: `unknown` against `any`, `typeof`, `in`, unions with a kind, `never` for a forgotten case, guards that lie, `as` and `!`, callbacks, what strict finds [TypeScript 7]; chapter `Narrowing.md`
 - `Declarations.md`: what a `.d.ts` is, making it from JSDoc, `types` in `exports`, `.d.mts` and `.d.cts`, a declaration that lies, `@types`, what gets into the package [TypeScript 7]
+- `Migration.md`: from JavaScript to TypeScript in small steps: check, JSDoc, renaming file by file, strict options in order, counting `@ts-expect-error`, when not to migrate [TypeScript 7]
 
 ### 12-Third-Party
 

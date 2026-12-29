@@ -84,6 +84,7 @@ repair changes two lines. In a real project it would come first.
 ## Related files
 
 - [LegacyTests.js](LegacyTests.js): one function before and after, with the same list
+- [Migration.md](../11-TypeScript-Interop/Migration.md): the same small steps on the way to TypeScript
 - [Coverage.md](Coverage.md): changing the code on purpose
 - [Assertions.js](Assertions.js): snapshots
 - [DesignPatterns.md](../03-Functions-and-Patterns/DesignPatterns.md): giving a part from outside

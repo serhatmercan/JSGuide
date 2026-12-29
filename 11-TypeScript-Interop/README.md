@@ -9,6 +9,7 @@ Types for people who write JavaScript: checking without a build, running `.ts` i
 | [JsDocTypes.js](JsDocTypes.js) | `@ts-check`, `@param`, `@typedef`, `@import`, `@template`, `@satisfies` against `@type`, fixed values without `@enum`, casts, empty lists | Node.js | TypeScript 7 | [JsDocTypes.md](JsDocTypes.md) |
 | [Narrowing.ts](Narrowing.ts) | `unknown` against `any`, `typeof`, `in`, unions with a kind, `never` for a forgotten case, guards that lie, `as` and `!`, callbacks, what strict finds | Node.js | TypeScript 7 | [Narrowing.md](Narrowing.md) |
 | [Declarations.md](Declarations.md) | what a `.d.ts` is, making it from JSDoc, `types` in `exports`, `.d.mts` and `.d.cts`, a declaration that lies, `@types`, what gets into the package | — | TypeScript 7 | — |
+| [Migration.md](Migration.md) | from JavaScript to TypeScript in small steps: check, JSDoc, renaming file by file, strict options in order, counting `@ts-expect-error`, when not to migrate | — | TypeScript 7 | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `—` marks a topic with only a chapter.
 - **Version:** the feature or version to watch, `—` if there is none.

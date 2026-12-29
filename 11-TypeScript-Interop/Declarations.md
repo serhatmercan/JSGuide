@@ -116,6 +116,7 @@ let `tsc` check it, and run it.
 
 ## Related files
 
+- [Migration.md](Migration.md): a whole project in small steps
 - [JsDocTypes.md](JsDocTypes.md): the comments from which `tsc` makes the declaration
 - [PackageJSON.md](../10-Modules-and-Tooling/PackageJSON.md): `exports` and conditions
 - [Publishing.md](../10-Modules-and-Tooling/Publishing.md): `files`, versions and the check before a release

@@ -76,6 +76,7 @@ The release post also calls `{string!}` unsupported. Our test gave no error for 
 - [JsDocTypes.js](JsDocTypes.js): every tag of the table, with the errors that `tsc` reports
 - [Narrowing.md](Narrowing.md): `unknown`, unions and traps of a cast
 - [TypeStripping.md](TypeStripping.md): types in the code, still without a build
+- [Migration.md](Migration.md): from these comments to `.ts` files
 - [Declarations.md](Declarations.md): making a `.d.ts` from these comments
 - [RuntimeValidation.md](RuntimeValidation.md): the check that a cast does not do
 - [CodeQuality.md](../10-Modules-and-Tooling/CodeQuality.md): linter, formatter and type check in one order
