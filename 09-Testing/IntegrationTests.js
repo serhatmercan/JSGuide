@@ -176,6 +176,8 @@ await test("a savepoint in the code", (t) => {
 
 // Real Program: Start It, Read Its Port, Ask It, Stop It
 // NOTE: Wait for its line, not for a fixed time. The limit is only a safeguard.
+// NOTE: On Windows kill() is a hard stop, and the program cannot clean up. Elsewhere kill() sends SIGTERM, which the
+//       program can handle. So test a clean end on the system where it runs.
 const sProgram = `
     import http from "node:http";
     const oServer = http.createServer((oRequest, oResponse) => oResponse.end('{ "ID": 7 }'));
@@ -195,3 +197,5 @@ await test("answers as a program", async (t) => {
         await oExit;  // => [null, "SIGTERM"]
     }
 });
+
+// More: Process.md in 06-Node for signals and a clean end
