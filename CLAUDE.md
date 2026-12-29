@@ -132,6 +132,13 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
 - Every file has its own copy of the helper, like `runFiles()` in `10`, so that it can be read and run alone.
   Keep the copies identical.
 
+## Type errors in examples (folder 11)
+- The line above an expected type error is `// @ts-expect-error TS2322 (a text is not a number)`: the code of the
+  error, then the reason in parentheses. No arrow: the runner compares only what Node.js does with the line.
+- Before a commit, check every `.ts` file and every file with `// @ts-check` with `tsc` outside of the repository, with
+  the options in `TypeStripping.md`: with the comments no error, without them exactly the named errors. The chapter
+  names the TypeScript version under `## Version`.
+
 ## Browser example runner
 - `python tools/run_browser_examples.py` does the same in Chrome and Edge for
   the browser files listed under `PAGES` in `tools/browser_pages.mjs`. It must
@@ -176,6 +183,8 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   documentation of a tool that the chapter names may also be sources: link them, never copy them.
 - A primary source by the original author of a claim (a paper or slides, such as
   Norvig 1996) may be linked like the other allowed sources: link it, never copy it.
+- For folder 11, the TypeScript blog (`devblogs.microsoft.com/typescript`) may also be a source, only for what a version
+  changed: link it, never copy it.
 - Mark advice without a primary source as team advice.
 
 ## Links
