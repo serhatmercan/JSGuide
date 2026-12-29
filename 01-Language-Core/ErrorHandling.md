@@ -37,7 +37,7 @@ try {
 ```
 
 The second argument is an options object. `new Error(sText, oError)` runs, but drops the reason. A `cause` can be any
-value, also an object with a code and details. Node.js prints the whole chain in a log.
+value, also an object with a code and details. `console.error()` in Node.js shows the first three errors of a chain.
 
 **`finally`** runs in every case, also after `return` and `throw`. What leaves the `finally` block wins:
 
@@ -116,7 +116,7 @@ each with Node.js 24.24 and 26.15 on one computer. The call that does not fail i
 | create an error, throw and catch it | 300 to 590 |
 | the same, and read `stack` | 1,150 to 2,500 |
 
-So `try` costs nothing worth a thought. The price of an error is its stack: taking it, and even more turning it into
+The table has no row without `try`. The price of an error is its stack: taking it, and even more turning it into
 text. A new error took 2 to 4 microseconds. That matters only if a loop fails thousands of times, for example when it
 checks a million rows. Return a value there. Do not share one error object to save time, its stack shows the wrong
 place.
