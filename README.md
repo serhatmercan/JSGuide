@@ -4,15 +4,15 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **125 example files**, about 21,900 lines of JavaScript, in 11 of 12 planned folders
+- **126 example files**, about 22,000 lines of JavaScript, in 11 of 12 planned folders
   ([Topics Covered](#topics-covered)). **Chapters:** 78.
-- **What runs where:** 92 files run to the end in Node.js, 2 stop there as expected, and 31 need
+- **What runs where:** 93 files run to the end in Node.js, 2 stop there as expected, and 31 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
   compares their `// =>` comments with the real results. `python tools/run_browser_examples.py`
   does the same for 24 of the 31 browser files in Chrome and Edge
   ([Running Examples](#running-examples)).
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (24.8 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (24.9 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -65,7 +65,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [06-Node](06-Node/README.md) | processes, events, the event loop, files, streams, buffers, HTTP servers, HTTP clients, worker threads, child processes, SQLite, command line, request context, diagnostics | 14 |
 | [07-Security](07-Security/README.md) | cross-site scripting, Content Security Policy, framing, CORS, CSRF, token storage, prototype pollution, injection, URL validation, slow regular expressions, passwords, supply chain, Web Crypto, Node.js permissions | 14 |
 | [08-Performance-and-Memory](08-Performance-and-Memory/README.md) | measuring, benchmarking, profiling, engine basics, memory leaks, weak references, long tasks, layout, Web Vitals, HTTP caching, resource loading, long lists, complexity | 13 |
-| [09-Testing](09-Testing/README.md) | test design, the test runner of Node.js | 2 |
+| [09-Testing](09-Testing/README.md) | test design, the test runner of Node.js, assertions and snapshots | 3 |
 | [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, live bindings, cycles, `import()`, CommonJS, `package.json` with `exports` and `imports`, import maps, dependencies and the lock file, bundling, import attributes, source maps, code quality, workspaces, publishing | 12 |
 | 11-TypeScript-Interop | JSDoc types, type stripping, runtime validation | *planned* |
 | [12-Third-Party](12-Third-Party/README.md) | Axios, jQuery, Google Maps *(third-party)* | 3 |

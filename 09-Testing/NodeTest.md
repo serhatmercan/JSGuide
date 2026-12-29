@@ -98,6 +98,7 @@ imports changes; in our test a change of `price.js` started only the test file t
 ## Related files
 
 - [NodeTest.js](NodeTest.js): every case of the first table
+- [Assertions.js](Assertions.js): comparing values and errors, snapshots
 - [TestDesign.md](TestDesign.md): what is worth a test
 - [ESModules.md](../10-Modules-and-Tooling/ESModules.md): one instance of a module for each process
 - [Process.md](../06-Node/Process.md): exit codes

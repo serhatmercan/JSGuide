@@ -6,6 +6,7 @@ What to test, and how with the tools that belong to Node.js.
 |---|---|---|---|---|
 | [TestDesign.md](TestDesign.md) | what is worth a test, behaviour instead of steps, names, one reason to fail, values at the limits, kinds of tests and their price, stub, spy, fake and mock, deleting a test | — | — | — |
 | [NodeTest.js](NodeTest.js) | `test`, `describe`, hooks and their order, subtests, `skip`, `todo`, `only`, name filter, files as processes, time limits, exit codes, `run()`, a known bug | Node.js | `await test()`, Node.js 24.3 | [NodeTest.md](NodeTest.md) |
+| [Assertions.js](Assertions.js) | strict against loose, `equal`, `deepEqual`, `partialDeepStrictEqual`, prototypes, `NaN` and `-0`, `throws` and `rejects` with a check, `match`, own messages, snapshots | Node.js | — | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `—` marks a topic with only a chapter.
 - **Version:** the feature or Node.js version to watch, `—` if there is none.

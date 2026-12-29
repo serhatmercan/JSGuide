@@ -214,3 +214,5 @@ const getKnownBug = (sCheck) => (test.expectFailure
 const runKnownBug = (sCheck) => runTests(getKnownBug(sCheck)).replace(" # EXPECTED FAILURE", "");
 runKnownBug(`assert.equal((1.005).toFixed(2), "1.01")`);  // => ok: rounds half a cent, exit code 0
 runKnownBug(`assert.equal((1.5).toFixed(0), "2")`);       // => not ok: rounds half a cent, exit code 1
+
+// More: ./Assertions.js for the comparisons
