@@ -42,6 +42,12 @@ getErrorName(import("data:application/json,{Mode:1}", { with: { type: "json" } }
 // A Type That Does Not Exist
 getErrorName(import(S_USER, { with: { type: "yaml" } }));  // => "TypeError"
 
+// Old Form: assert Is a SyntaxError
+// NOTE: Older articles and AI assistants may still write it. import() ignores the old word: the attribute is missing.
+const sOldForm = 'import oData from "data:application/json,{}" assert { type: "json" };';
+getErrorName(import(`data:text/javascript,${encodeURIComponent(sOldForm)}`));  // => "SyntaxError"
+getErrorName(import(S_USER, { assert: { type: "json" } }));                     // => "TypeError"
+
 // Against JSON.parse(): Read Again, Change Values, Handle a Missing File
 // NOTE: The import loads once and keeps the object until the program ends. It has no reviver, and a missing file stops
 //       a static import. So take it for data that belongs to the program, and one of these for data that changes:
