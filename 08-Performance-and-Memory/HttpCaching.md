@@ -129,4 +129,4 @@ server.
 - [HttpServer.md](../06-Node/HttpServer.md): the server that sends the headers
 - [ResourceLoading.md](ResourceLoading.md): the order of the requests that remain
 - [ServiceWorker.md](../05-Browser-Platform/ServiceWorker.md): a cache that your code controls
-- Planned: Bundling (hashed names from a build)
+- [Bundling.md](../10-Modules-and-Tooling/Bundling.md): hashed names from a build

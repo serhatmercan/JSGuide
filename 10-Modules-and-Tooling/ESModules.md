@@ -126,4 +126,4 @@ parser; when they run, and how to avoid a chain of requests, is in
 - [ResourceLoading.js](../08-Performance-and-Memory/ResourceLoading.js): a loader for `import()` that asks only once
 - [CommonJS.md](CommonJS.md): the older system, and how both work together
 - [PackageJSON.md](PackageJSON.md): how Node.js finds a package and the format of a file
-- Planned: Bundling
+- [Bundling.md](Bundling.md): what a build does with the graph

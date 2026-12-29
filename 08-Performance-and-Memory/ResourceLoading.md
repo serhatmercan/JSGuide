@@ -140,4 +140,4 @@ style sheet and the first script needed 300 ms, the other files 30 to 100 ms:
 - [ESModules.md](../10-Modules-and-Tooling/ESModules.md): order, and what happens when `import()` fails
 - [Observers.js](../05-Browser-Platform/Observers.js): loading before an element comes into view
 - [ServiceWorker.md](../05-Browser-Platform/ServiceWorker.md): answers without a network
-- Planned: Bundling (code splitting)
+- [Bundling.md](../10-Modules-and-Tooling/Bundling.md): code splitting

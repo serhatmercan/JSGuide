@@ -164,6 +164,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `PackageJSON.js`: `type` and file endings, `exports`, conditions, `imports` with `#`, self-reference, `engines`, `node --run`; chapter `PackageJSON.md`
 - `ImportMaps.js`: names for modules in a page without a build, folders, `scopes`, a second map, `integrity`, wrong content type, limits [multiple import maps; `integrity` in a map]
 - `Dependencies.md`: semver ranges, four kinds of dependencies, lock file, `npm install` and `npm ci`, duplicates, `overrides`, updates, choosing a package [npm 12]
+- `Bundling.md`: when a build pays off, tree shaking and what stops it, `sideEffects`, code splitting, hashed names, minified names, targets, libraries [Rollup 5.2.1, esbuild 0.28.2]
 
 ### 12-Third-Party
 
