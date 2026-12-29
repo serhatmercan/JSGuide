@@ -1,4 +1,5 @@
 // VERSION-DEPENDENT: createWritable, Baseline newly available (2025-09-15)
+// VERSION-DEPENDENT: ClipboardItem.supports, Baseline newly available (2025-03-31)
 
 // NOTE: A file from a user is data from outside. Name and type are only claims, and an SVG or HTML file is code when it
 // is opened in your origin: ./XSS.md in 07-Security.
@@ -258,8 +259,10 @@ async function pastePicture() {
     }
     return null;
 }
-ClipboardItem.supports("image/png");   // => true
-ClipboardItem.supports("image/jpeg");  // => false (turn it into a PNG first)
+// NOTE: Without supports() count on PNG only, every browser with ClipboardItem can write it.
+const canCopy = (sType) => ClipboardItem.supports?.(sType) ?? sType === "image/png";
+canCopy("image/png");   // => true
+canCopy("image/jpeg");  // => false (turn it into a PNG first)
 
 // Event "paste": Needs No Permission, Because the User Presses the Keys
 // NOTE: A copy from a spreadsheet can hold text and a picture of the cells together. Then the user wants the text.
