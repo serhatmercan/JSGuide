@@ -31,14 +31,17 @@ have an effect, so everything unclear stays:
 
 | In an imported file, not used | Rollup | esbuild |
 |---|---|---|
-| function, class without static members | removed | removed |
+| function; class without static members, also with `extends Error` or an own class | removed | removed |
+| `class Shape extends globalThis.Base {}` | removed | stays |
 | `const oCache = new Map()` | removed | removed |
 | `const oCache = create()`, `create` only returns `new Map()` | removed | stays |
 | `static iSides = 4` | removed | removed |
 | `static oMap = createMap()` | removed | stays |
 | `static { Shape.iSides = 4; }` | stays | stays |
 | `Shape.iSides = 4` after the class | removed | stays |
-| `Object.freeze({ a: 1 })`, unknown function, `console.log()` | stays | stays |
+| `const oSettings = Object.freeze({ a: 1 })` | removed | stays |
+| `const iFirst = oSettings.a`, only reading a member | removed | stays |
+| unknown function, `console.log()` | stays | stays |
 | `import * as oLib`, then `oLib.a()` | only `a` stays | only `a` stays |
 | `oLib[sName]`, or `oLib` passed on | everything stays | everything stays |
 | `export default { a, b }`, then `oLib.a()` | everything stays | everything stays |
@@ -99,8 +102,10 @@ it was: the method is missing in an old browser, and you need a polyfill. Rollup
 
 ## Common mistakes
 
-- **A constant that was not replaced.** `process.env.NODE_ENV` does not exist in a browser. esbuild replaces it with
-  `define`, Rollup needs a plugin, and without it the line stays and fails.
+- **A constant that was not replaced.** `process.env.API_URL` does not exist in a browser, so the line fails there. With
+  esbuild `define` replaces it, Rollup needs a plugin. Only `process.env.NODE_ENV` is special: for the platform
+  `browser`, its default, esbuild writes `"development"`, or `"production"` if everything is minified. For `node` and
+  `neutral` it leaves the name, and so does Rollup.
 - **A warning of Rollup that is not read.** Without a plugin `import "shop"` stays in the output, and the browser cannot
   resolve the name.
 - **`sideEffects: false` with a polyfill or a stylesheet in the package.** Test the built program, not only the source.
