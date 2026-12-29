@@ -105,7 +105,8 @@ The column "Runs in" in each folder README says where a file runs:
 |---|---|---|
 | the 23 files that the runner covers | `run_browser_examples.py` | by hand on 2026-12-29, every `// =>` comment compared |
 | `05-Browser-Platform/WebSocketAndSSE.js`, `12-Third-Party/jQuery.js` | by hand on 2026-12-29, every `// =>` comment compared | the same |
-| `LongLists.js`, `LongTasks.js` and `ResourceLoading.js` in `08-Performance-and-Memory`, all files marked `Node.js, browser` | run once by hand, only in Chrome | not tested |
+| `LongLists.js`, `LongTasks.js` and `ResourceLoading.js` in `08-Performance-and-Memory`, the other files marked `Node.js, browser` | run once by hand, only in Chrome | not tested |
+| `10-Modules-and-Tooling/Module.js` | by hand on 2026-12-29 as a module, every `// =>` comment compared | the same |
 | `12-Third-Party/Axios.js`, `12-Third-Party/GoogleMap.js` | syntax-checked only, not run | the same |
 
 "By hand" means: with scripts that are not part of this repository. Real clicks and keys, for example Escape, Tab, a middle click or a dropped file, were tested in this way in all three browsers on 2026-12-29, a dropped file only in Chrome and Edge. No file was tested in Safari. Opened by yourself, some files call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
