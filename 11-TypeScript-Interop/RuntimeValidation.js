@@ -107,6 +107,8 @@ aOdd.map((xValue) => Number.isSafeInteger(xValue));  // => [false, false, false,
 integer(1, 9)(NaN, "count");                         // => ["count: integer expected, got NaN"]
 
 // Form: Every Field Is Text, Also a Number, and an Empty Field Is ""
+// NOTE: readForm() takes the known fields by name, so it ignores an extra field, and get() takes the first of two with
+//       the same name. This is safe here: only the checked result is used, never the form itself.
 // NOTE: Number("") is 0, so an empty field would become a valid amount.
 ["", " ", "12abc", "0x10", "1e3"].map(Number);  // => [0, 0, NaN, 16, 1000]
 const toInteger = (xValue) => (typeof xValue === "string" && /^-?\d{1,15}$/.test(xValue) ? Number(xValue) : xValue);
@@ -123,6 +125,16 @@ readForm(createForm({ Count: "3", Name: "pen" }));  // => { Count: 3, Name: "pen
 getMessage(() => readForm(createForm({ Count: "", Name: "pen" })));
 // => form.Count: integer expected, got empty text
 getMessage(() => readForm(createForm({ Name: "pen" })));  // => form.Count: integer expected, got null
+readForm(createForm({ Count: "3", Name: "pen", Admin: "true" }));  // => { Count: 3, Name: "pen" }
+
+// Form: Refuse Extra and Double Fields
+const hasExactly = (oForm, aNames) => JSON.stringify([...oForm.keys()].sort()) === JSON.stringify([...aNames].sort());
+const oTwice = createForm({ Count: "3", Name: "pen" });
+oTwice.append("Count", "100");
+readForm(oTwice);                         // => { Count: 3, Name: "pen" }
+hasExactly(oTwice, ["Count", "Name"]);    // => false
+hasExactly(createForm({ Count: "3", Name: "pen", Admin: "true" }), ["Count", "Name"]);  // => false
+hasExactly(createForm({ Name: "pen", Count: "3" }), ["Count", "Name"]);                 // => true
 
 // Environment: Read Each Variable by Its Name, Once, at the Start
 // NOTE: Every value is text, so "false" is true in a condition. Never print or copy the whole process.env: it holds
