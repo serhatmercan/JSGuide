@@ -197,6 +197,72 @@ async function runAfterError() {
 }
 runAfterError();  // => next task runs
 
+// Retry: The Longest Pause Doubles After Each Failure, and the Real One Is Random
+// NOTE: Without the random part, all clients that failed together come back together.
+const getPause = (iFailures, fRandom = Math.random()) => Math.round(fRandom * Math.min(30_000, 100 * 2 ** iFailures));
+[1, 2, 3, 9].map(iFailures => getPause(iFailures, 1));    // => [200, 400, 800, 30000]
+[0, 0.25, 0.5].map(fRandom => getPause(3, fRandom));      // => [0, 200, 400]
+
+// Retry: A Last Attempt, a Signal, and Only What Is Temporary and May Run Twice
+// NOTE: After a lost answer nobody knows if the other side has done the work. Reading may run twice. A payment may not,
+//       unless you send a key by which the server recognises the second call. So the caller must say SafeToRepeat.
+const waitOrStop = (iDelay, oSignal) => new Promise((resolve, reject) => {
+    oSignal?.throwIfAborted();
+    const stop = () => {
+        clearTimeout(oTimer);
+        reject(oSignal.reason);
+    };
+    const oTimer = setTimeout(() => {
+        oSignal?.removeEventListener("abort", stop);
+        resolve();
+    }, iDelay);
+    oSignal?.addEventListener("abort", stop, { once: true });
+});
+
+async function retry(work, oOptions = {}) {
+    const { SafeToRepeat: bSafe = false, Attempts: iAttempts = 4, signal: oSignal } = oOptions;
+    const { isTemporary = () => false, getDelay = getPause } = oOptions;
+    for (let iAttempt = 1; ; iAttempt++) {
+        oSignal?.throwIfAborted();
+        try {
+            return await work(oSignal);
+        } catch (oError) {
+            oSignal?.throwIfAborted();  // the caller has left: its reason counts, not the error
+            if (!bSafe || iAttempt >= iAttempts || !isTemporary(oError)) {
+                throw oError;
+            }
+        }
+        await waitOrStop(getDelay(iAttempt), oSignal);
+    }
+}
+
+// Helper: A Server That Is Busy for the First Calls
+async function callBusyServer(iFailures, oOptions) {
+    let iCalls = 0;
+    const load = async () => {
+        if (++iCalls <= iFailures) {
+            throw Object.assign(new Error(`busy ${iCalls}`), { Status: 503 });
+        }
+        return "loaded";
+    };
+    const isTemporary = (oError) => oError.Status === 503;
+    const sResult = await retry(load, { SafeToRepeat: true, isTemporary, getDelay: () => 1, ...oOptions })
+        .catch(oError => oError.message);
+    return `${sResult}, calls: ${iCalls}`;
+}
+callBusyServer(2);                                // => loaded, calls: 3
+callBusyServer(9);                                // => busy 4, calls: 4 (the last attempt, the caller gets its error)
+callBusyServer(2, { SafeToRepeat: false });       // => busy 1, calls: 1
+callBusyServer(2, { isTemporary: () => false });  // => busy 1, calls: 1 (a wrong password stays wrong)
+
+// Retry: The Signal Ends the Pause Too
+const oLeave = new AbortController();
+const leaveInPause = () => {
+    setImmediate(() => oLeave.abort(new Error("left")));
+    return 60_000;
+};
+callBusyServer(9, { signal: oLeave.signal, getDelay: leaveInPause });  // => left, calls: 1
+
 // Limit 1: Protect a Read-Change-Write Across await
 function createAccount() {
     let iBalance = 100;

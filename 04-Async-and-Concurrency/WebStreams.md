@@ -32,8 +32,8 @@ await oResponse.body
 ```
 
 Each stream has a queue and a *high water mark*. The difference between the two is `desiredSize`. While it is above
-zero, the stream calls `pull()`; at zero or below it stops asking. Through a pipe this signal travels from the slow end
-to the source. That is *backpressure*, and it keeps the memory small.
+zero, the stream calls `pull()`. At zero or below it asks only if a reader is waiting already. Through a pipe this
+signal travels from the slow end to the source. That is *backpressure*, and it keeps the memory small.
 
 Defaults: a queue counts chunks and its high water mark is 1. The readable side of a `TransformStream` has 0.
 

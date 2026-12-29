@@ -27,7 +27,8 @@ ways:
 ## How it works
 
 `aCells[0]++` is three steps: read, add, write. Two threads can both read 5 and both write 6. `Atomics.add` does the
-three steps as one. The returned value of these functions is always the old one.
+three steps as one. It returns the old value, like the other functions that change a cell. Only `Atomics.store()`
+returns the new one.
 
 To hand over data, write the data first and then a flag:
 

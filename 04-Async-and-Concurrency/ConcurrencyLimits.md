@@ -44,6 +44,20 @@ worker asks for it.
 The limiter keeps a counter and a queue of `resolve` functions. The end of a task must wake the next caller
 in `finally`, or one error blocks a slot for good.
 
+**Retry with backoff.** A busy server needs less work, not more. `retry()` in the example waits after each failure, and
+four things belong to it:
+
+| Part | Why |
+|---|---|
+| a random pause up to a limit that doubles | clients that failed together do not come back together |
+| a last attempt | then the caller gets the error, and nobody waits for ever |
+| an `AbortSignal`, also during the pause | no work for a caller who has left |
+| only temporary errors, only what may run twice | a wrong password stays wrong, a payment could be made twice |
+
+In HTTP, `GET`, `HEAD`, `PUT` and `DELETE` are *idempotent*: twice has the same effect as once. A `POST` is safe only if
+the server recognises the second one, for example by a key that you send. If an answer has the header `Retry-After`,
+wait at least that long. After a lost connection, RFC 9110 advises against more than one automatic repeat.
+
 ## Trade-offs
 
 - **Batches or pool:** batches are three lines, but every batch lasts as long as its slowest task. A pool keeps all
@@ -57,6 +71,8 @@ in `finally`, or one error blocks a slot for good.
   each create a limit of 5 run 50 tasks together.
 - **Concurrency or rate:** "5 at the same time" is not "5 per second". With short tasks a pool of 5 can still
   send hundreds of requests per second; a rate limit of a server also needs a clock.
+- **Retry around the limiter or inside:** `retry(() => run(load))` gives the slot back during the pause.
+  `run(() => retry(load))` keeps it, so everything slows down, which a busy server may need *(team advice)*.
 - **The number itself:** measure it. Too low wastes time; too high moves the queue to a place you do not see,
   such as the thread pool of Node.js (4 threads by default, used by `fs`, `zlib` and `dns.lookup()`).
 
@@ -74,6 +90,8 @@ in `finally`, or one error blocks a slot for good.
   all slots do that, nothing moves again, and there is no error.
 - **A limiter as protection across processes.** It lives in one JavaScript thread. Two tabs, workers or servers need
   Web Locks, `Atomics` ([SharedMemory.md](SharedMemory.md)) or a lock in the database.
+- **Retries in several layers.** Three attempts each in the page, the service and the database driver can become 27
+  calls. Choose one layer *(team advice)*.
 - **A thousand tasks in the queue of a limiter.** The tasks are limited, but their closures and data are all in
   memory. For large inputs let a pool read from an iterator.
 
@@ -98,6 +116,8 @@ A standard semaphore is a proposal at stage 1 ("Concurrency Control", 2026-12-23
 - Node.js: [`readable.map()`](https://nodejs.org/api/stream.html#readablemapfn-options),
   [`UV_THREADPOOL_SIZE`](https://nodejs.org/api/cli.html#uv_threadpool_sizesize),
   [`worker_threads.locks`](https://nodejs.org/api/worker_threads.html#worker_threadslocks)
+- IETF: RFC 9110, [idempotent methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) and
+  [`Retry-After`](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3)
 - TC39: [Concurrency Control](https://github.com/tc39/proposal-concurrency-control)
 
 ## Related files
@@ -106,3 +126,4 @@ A standard semaphore is a proposal at stage 1 ("Concurrency Control", 2026-12-23
 - [Cancellation.md](Cancellation.md): the signal that stops the pool
 - [AsyncIteration.md](AsyncIteration.md): the async generator that a pool can read from
 - [AsyncErrors.md](AsyncErrors.md): handle the error of one item
+- [HttpClient.js](../06-Node/HttpClient.js): one repeat after a reset of a reused connection

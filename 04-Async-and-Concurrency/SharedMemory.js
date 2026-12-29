@@ -80,13 +80,14 @@ async function countInTwoWorkers(count) {
 countInTwoWorkers(countPlain);   // => e.g. 1067743 (updates are lost)
 countInTwoWorkers(countAtomic);  // => 2000000
 
-// Atomics: The Return Value Is the Old Value
+// Atomics: The Return Value Is the Old Value, Except for store
 const aCells = new Int32Array(new SharedArrayBuffer(8));
 Atomics.add(aCells, 0, 5);                 // => 0
 Atomics.exchange(aCells, 0, 7);            // => 5
 Atomics.compareExchange(aCells, 0, 7, 8);  // => 7 (as expected, 8 is written)
 Atomics.compareExchange(aCells, 0, 7, 9);  // => 8 (not 7, nothing is written)
 Atomics.load(aCells, 0);                   // => 8
+Atomics.store(aCells, 0, 3);               // => 3 (the new value)
 
 // Compare Exchange: Build an Own Atomic Operation w/ a Retry Loop
 function storeMax(aNumbers, iIndex, iValue) {

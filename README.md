@@ -4,7 +4,7 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **137 example files**, about 23,900 lines of JavaScript, in 12 folders
+- **137 example files**, about 24,000 lines of JavaScript, in 12 folders
   ([Topics Covered](#topics-covered)). **Chapters:** 89.
 - **What runs where:** 104 files run to the end in Node.js, 2 stop there as expected, and 31 need
   a browser ([Running Examples](#running-examples)).
@@ -60,7 +60,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [01-Language-Core](01-Language-Core/README.md) | values, conditions, loops, error handling, scope, closures, strict mode, `this`, type coercion, resource management, destructuring, operators, template literals | 13 |
 | [02-Data-and-Collections](02-Data-and-Collections/README.md) | arrays, objects, `Map`, `Set`, strings, numbers, dates, regular expressions, property descriptors, copying array methods, sorting, cloning, JSON, floating point and `BigInt`, Unicode, advanced patterns, `Intl`, `Temporal`, typed arrays | 20 |
 | [03-Functions-and-Patterns](03-Functions-and-Patterns/README.md) | functions, `this`, prototypes, classes, private members, memoization, debounce and throttle, symbols, iterators, generators, proxies, design patterns, recursion, function design | 15 |
-| [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | event loop, promises and combinators, `async` / `await`, errors, cancellation, concurrency limits, async iteration, web streams, shared memory, timers | 10 |
+| [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | event loop, promises and combinators, `async` / `await`, errors, cancellation, concurrency limits, retries with backoff, async iteration, web streams, shared memory, timers | 10 |
 | [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events and delegation, observers, storage, `fetch` and its options, page lifecycle, workers, messages and locks between tabs, service workers, live connections, web components, a database, files, forms, changing the page, routes, dialogs | 21 |
 | [06-Node](06-Node/README.md) | processes, events, the event loop, files, streams, buffers, HTTP servers, HTTP clients, worker threads, child processes, SQLite, command line, request context, diagnostics | 14 |
 | [07-Security](07-Security/README.md) | cross-site scripting, Content Security Policy, framing, CORS, CSRF, token storage, prototype pollution, injection, URL validation, slow regular expressions, passwords, supply chain, Web Crypto, Node.js permissions | 14 |
