@@ -12,6 +12,7 @@ How JavaScript files are connected: ES modules, CommonJS and packages.
 | [Dependencies.md](Dependencies.md) | semver ranges, four kinds of dependencies, lock file, `npm install` and `npm ci`, duplicates, `overrides`, updates, choosing a package | — | npm 12 | — |
 | [Bundling.md](Bundling.md) | when a build pays off, tree shaking and what stops it, `sideEffects`, code splitting, hashed names, minified names, targets, libraries | — | Rollup 5.2.1, esbuild 0.28.2 | — |
 | [ImportAttributes.js](ImportAttributes.js) | JSON modules `with { type: "json" }`, why the attribute is a must, one shared object, wrong type, against `JSON.parse()` and `fetch()`, state of CSS and text modules and `import defer` | Node.js, browser | JSON modules, ES2025 | — |
+| [SourceMaps.js](SourceMaps.js) | what a map contains, `findEntry()`, `findSourceMap()`, `--enable-source-maps`, hidden maps, `sourcesContent` | Node.js | — | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
@@ -20,7 +21,7 @@ How JavaScript files are connected: ES modules, CommonJS and packages.
 
 `Module.js` is an ES module. Node.js detects the module syntax; in a page, load it with `<script type="module">`.
 
-Topics with several files write them as text into a temporary folder, start Node.js there with `runFiles()`, and remove the
-folder at the end.
+Topics with several files write them as text into a temporary folder, start Node.js there with a helper such as
+`runFiles()`, and remove the folder at the end.
 
 Back to the [overview](../README.md#topics-covered).

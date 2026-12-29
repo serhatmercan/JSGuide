@@ -87,7 +87,8 @@ pages read for this chapter do not describe the step; verify in your version of 
   uncaught error the file was there, after a kill from outside it was not (Windows 11, Node.js 24 and 26).
 - **`--heap-prof` against frequent collections.** In a test with 3 million short-lived objects, the function that created
   them was missing from the profile. It shows what is still in use at the end. For short-lived objects use `--trace-gc`.
-- **Built code without source maps.** The profile then shows functions named `a` and `t`.
+- **Built code without source maps.** The profile then shows functions named `a` and `t`, see
+  [SourceMaps.js](../10-Modules-and-Tooling/SourceMaps.js).
 - **A fast laptop as the measure for phones.** The Performance panel can slow the CPU down. It is still only a hint.
 - **The console holds objects.** What you logged or expanded in DevTools stays in memory. Clear the console first.
 

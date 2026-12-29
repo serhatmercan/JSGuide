@@ -166,6 +166,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Dependencies.md`: semver ranges, four kinds of dependencies, lock file, `npm install` and `npm ci`, duplicates, `overrides`, updates, choosing a package [npm 12]
 - `Bundling.md`: when a build pays off, tree shaking and what stops it, `sideEffects`, code splitting, hashed names, minified names, targets, libraries [Rollup 5.2.1, esbuild 0.28.2]
 - `ImportAttributes.js`: JSON modules `with { type: "json" }`, why the attribute is a must, one shared object, wrong type, against `JSON.parse()` and `fetch()`, state of CSS and text modules and `import defer` [JSON modules, ES2025]
+- `SourceMaps.js`: what a map contains, `findEntry()`, `findSourceMap()`, `--enable-source-maps`, hidden maps, `sourcesContent`
 
 ### 12-Third-Party
 

@@ -126,5 +126,6 @@ During a report no other request gets an answer. The options make it safer, not 
 
 - [Process.md](Process.md): `uncaughtException` and the end of a process
 - [AsyncContext.md](AsyncContext.md): the request ID that belongs to each message
+- [SourceMaps.js](../10-Modules-and-Tooling/SourceMaps.js): stacks of built code that name the source
 - [EventEmitter.js](EventEmitter.js): the warning about too many listeners
 - [MemoryLeaks.md](../08-Performance-and-Memory/MemoryLeaks.md): heap snapshots, when the report shows too much memory

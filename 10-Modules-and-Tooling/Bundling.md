@@ -105,7 +105,7 @@ it was: the method is missing in an old browser, and you need a polyfill. Rollup
   resolve the name.
 - **`sideEffects: false` with a polyfill or a stylesheet in the package.** Test the built program, not only the source.
 - **Secrets in the code.** A bundle hides nothing, and a replaced constant is in the file for everybody.
-- **Source maps open on the server without a decision.** Planned: SourceMaps.
+- **Source maps open on the server without a decision.** They show your source, see [SourceMaps.js](SourceMaps.js).
 
 ## Version
 
