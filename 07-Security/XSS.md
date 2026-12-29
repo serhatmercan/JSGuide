@@ -79,10 +79,14 @@ Each context has its own rules, so there is no single function that makes a valu
 
 ## Sources
 
-- HTML Standard: [HTML parsing and insertion methods](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#html-parsing-methods),
-  [HTML sanitization](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#html-sanitization) (introduction and [constants](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#sanitization-constants)),
+- HTML Standard:
+  [HTML parsing and insertion methods](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#html-parsing-methods),
+  [HTML sanitization](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#html-sanitization)
+  (introduction and
+  [constants](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#sanitization-constants)),
   [security considerations of the sanitizer](https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#sanitizer-security-considerations)
-- W3C, Trusted Types: [introduction](https://w3c.github.io/trusted-types/dist/spec/#introduction), [framework](https://w3c.github.io/trusted-types/dist/spec/#framework),
+- W3C, Trusted Types: [introduction](https://w3c.github.io/trusted-types/dist/spec/#introduction),
+  [framework](https://w3c.github.io/trusted-types/dist/spec/#framework),
   [integration with CSP](https://w3c.github.io/trusted-types/dist/spec/#integration-with-content-security-policy),
   [security](https://w3c.github.io/trusted-types/dist/spec/#security-considerations)
 - MDN: [Cross-site scripting](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS),
@@ -91,7 +95,8 @@ Each context has its own rules, so there is no single function that makes a valu
   [`setHTML()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTML),
   [`innerHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML)
 - web.dev: [Trusted Types](https://web.dev/articles/trusted-types)
-- OWASP (read 2026-12-23): [Cross Site Scripting Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html),
+- OWASP (read 2026-12-23):
+  [Cross Site Scripting Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html),
   [DOM based XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html)
 
 ## Related files

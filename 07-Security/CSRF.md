@@ -30,8 +30,8 @@ An API that reads a token only from the `Authorization` header does not have thi
 
 No defence in this table stops [XSS](XSS.md). A script in your own page sends requests that look right in every way.
 
-`SameSite` compares *sites*, not origins. `a.shop.example` and `b.shop.example` are one site. This is what Chrome 159 sent
-to a server on `127.0.0.1` (own test, 2026-12-23):
+`SameSite` compares *sites*, not origins. `a.shop.example` and `b.shop.example` are one site. This is what Chrome 159
+sent to a server on `127.0.0.1` (own test, 2026-12-23):
 
 | Request | `Sec-Fetch-Site` | Cookies that were sent |
 |---|---|---|
@@ -46,8 +46,9 @@ default may still send a new cookie with a `POST` for about two minutes.
 
 ## Trade-offs
 
-- **Fetch Metadata or token:** the header needs a few lines on the server and no change in the page. It arrives only over
-  HTTPS or on the local computer, and a proxy may remove it. A token works everywhere, but every form must carry it.
+- **Fetch Metadata or token:** the header needs a few lines on the server and no change in the page. It arrives only
+  over HTTPS or on the local computer, and a proxy may remove it. A token works everywhere, but every form must carry
+  it.
 - **Token in the session or signed token:** a stored token is simple if you have sessions on the server. A signed token
   needs no storage, but it must contain the session, or a token of one user works for another.
 - **New token per request or per session:** per request breaks the back button and a second tab. Per session is enough
@@ -81,13 +82,15 @@ default may still send a new cookie with a `POST` for about two minutes.
 ## Sources
 
 - W3C: [Fetch Metadata Request Headers](https://w3c.github.io/webappsec-fetch-metadata/)
-- IETF draft (RFC 6265bis): [`SameSite`](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-22#section-5.6.7),
+- IETF draft (RFC 6265bis):
+  [`SameSite`](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-22#section-5.6.7),
   [security considerations](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-22#section-8)
 - MDN: [Cross-site request forgery](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF),
   [`Sec-Fetch-Site`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site)
 - web.dev: [Fetch Metadata](https://web.dev/articles/fetch-metadata),
   [SameSite cookies explained](https://web.dev/articles/samesite-cookies-explained)
-- OWASP (read 2026-12-23): [Cross-Site Request Forgery Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+- OWASP (read 2026-12-23):
+  [Cross-Site Request Forgery Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 
 ## Related files
 

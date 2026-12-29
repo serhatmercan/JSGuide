@@ -106,8 +106,16 @@ Speed is no reason against private members. V8 had a slower way for them before 
 
 ## Sources
 
-- ECMAScript: [class definitions](https://tc39.es/ecma262/#sec-class-definitions) (ClassDefinitionEvaluation), [InitializeInstanceElements](https://tc39.es/ecma262/#sec-initializeinstanceelements), [DefineField](https://tc39.es/ecma262/#sec-definefield), [PrivateFieldAdd](https://tc39.es/ecma262/#sec-privatefieldadd)
-- MDN: [Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes), [private elements](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements), [public class fields](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Public_class_fields), [static blocks](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Static_initialization_blocks), [`extends`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends) (built-ins, mix-ins, avoiding inheritance)
+- ECMAScript: [class definitions](https://tc39.es/ecma262/#sec-class-definitions) (ClassDefinitionEvaluation),
+  [InitializeInstanceElements](https://tc39.es/ecma262/#sec-initializeinstanceelements),
+  [DefineField](https://tc39.es/ecma262/#sec-definefield),
+  [PrivateFieldAdd](https://tc39.es/ecma262/#sec-privatefieldadd)
+- MDN: [Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
+  [private elements](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements),
+  [public class fields](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Public_class_fields),
+  [static blocks](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Static_initialization_blocks),
+  [`extends`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends) (built-ins, mix-ins,
+  avoiding inheritance)
 - V8: [Faster initialization of new class features](https://v8.dev/blog/faster-class-features)
 
 ## Related files

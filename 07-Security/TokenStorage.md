@@ -46,10 +46,10 @@ the token leaves the page and works on another computer until it expires. That i
 - **Session ID or signed token:** a session ID needs a lookup for each request and can be ended at once. A signed token
   needs no lookup, but it stays valid until it expires, unless you keep a list of blocked tokens. Then you have
   the lookup again.
-- **Cookie or `Authorization` header:** a cookie can be hidden from scripts but needs a [CSRF](CSRF.md) defence. A header
-  needs none, but the script must hold the token.
-- **Tokens in the browser or in a backend for the page:** the backend (*backend for frontend*) keeps the OAuth tokens and
-  gives the browser only a session cookie. It is one more service, and the safest form for important data.
+- **Cookie or `Authorization` header:** a cookie can be hidden from scripts but needs a [CSRF](CSRF.md) defence. A
+  header needs none, but the script must hold the token.
+- **Tokens in the browser or in a backend for the page:** the backend (*backend for frontend*) keeps the OAuth tokens
+  and gives the browser only a session cookie. It is one more service, and the safest form for important data.
 - **Short or long life:** short limits the damage, long is comfortable. Usual is a limit without activity plus an
   absolute limit, both checked on the server.
 - **Passkeys instead of passwords:** the browser uses a passkey only for the website it belongs to, so it cannot be
@@ -84,7 +84,8 @@ the token leaves the page and works on another computer until it expires. That i
 
 ## Sources
 
-- IETF draft (RFC 6265bis): [cookie attributes and prefixes](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-22#section-4.1.2),
+- IETF draft (RFC 6265bis):
+  [cookie attributes and prefixes](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-22#section-4.1.2),
   [security considerations](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-22#section-8)
 - IETF draft, OAuth 2.0 for browser-based applications:
   [backend for frontend](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-browser-based-apps-26#section-6.1),
@@ -98,7 +99,8 @@ the token leaves the page and works on another computer until it expires. That i
 - MDN: [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies),
   [`Set-Cookie`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie),
   [`localStorage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
-- OWASP (read 2026-12-23): [Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html),
+- OWASP (read 2026-12-23):
+  [Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html),
   [HTML5 Security](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html)
 
 ## Related files
