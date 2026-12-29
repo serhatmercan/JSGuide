@@ -49,6 +49,7 @@ function sayHello() {
 }
 
 // Nodes
+// More: ./DOMUpdates.js, also templates, copies, moves and lists that keep focus and input
 const oParagraph = document.createElement("p");
 const oNode = document.createTextNode("This is a new paragraph");
 const oChild = document.getElementById("Demo");

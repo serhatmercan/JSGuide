@@ -128,6 +128,7 @@ class ShopSwitch extends HTMLElement {
 
 - [EventModel.md](EventModel.md): `target`, `composed` and the way of an event
 - [XSS.md](../07-Security/XSS.md): data in the page without markup
+- [DOMUpdates.js](DOMUpdates.js): templates, copies and what a move loses
 - [ClassFeatures.md](../03-Functions-and-Patterns/ClassFeatures.md): private members and static fields
 - [Observers.js](Observers.js): observers that also need an end
 - [Framing.md](../07-Security/Framing.md): a real border for foreign code
