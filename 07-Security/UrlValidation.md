@@ -112,7 +112,8 @@ address. The URL parser changes numbers to the normal form, so look at `hostname
   [`agent.createConnection()`](https://nodejs.org/api/http.html#agentcreateconnectionoptions-callback),
   [`tls.connect()`](https://nodejs.org/api/tls.html#tlsconnectoptions-callback),
   [WHATWG URL API](https://nodejs.org/api/url.html#the-whatwg-url-api)
-- OWASP (read 2026-12-25): [Server-Side Request Forgery Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html),
+- OWASP (read 2026-12-25):
+  [Server-Side Request Forgery Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html),
   [Unvalidated Redirects and Forwards](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)
 
 ## Related files
