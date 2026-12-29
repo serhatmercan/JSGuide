@@ -126,6 +126,7 @@ it was: the method is missing in an old browser, and you need a polyfill. Rollup
 
 ## Related files
 
+- [TypeStripping.md](../11-TypeScript-Interop/TypeStripping.md): TypeScript in Node.js without a build
 - [ESModules.md](ESModules.md): `import()`, barrel files and order
 - [ResourceLoading.md](../08-Performance-and-Memory/ResourceLoading.md): `modulepreload` and what blocks the page
 - [CommonJS.md](CommonJS.md): why the exports of CommonJS are only known at run time

@@ -185,6 +185,10 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Workspaces.md`: several packages in one repository, links, one lock file, imports that are not declared, own names and the public registry, scripts and their order [npm 11.6]
 - `Publishing.md`: what gets into a package, breaking changes that are often missed, pre-releases and tags, deprecating, limits of unpublish, a list before a release [npm 11.6]
 
+### 11-TypeScript-Interop
+
+- `TypeStripping.ts`: what Node.js removes, no type check, line and column, `private`, syntax that does not run and what to write instead, imports with `.ts`, `import type`, `tsconfig.json`, packages [stable since Node.js 24.12]; chapter `TypeStripping.md`
+
 ### 12-Third-Party
 
 - `Axios.js`: HTTP requests with the Axios library *(third-party)*

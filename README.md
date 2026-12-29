@@ -4,15 +4,15 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **133 example files**, about 23,400 lines of JavaScript, in 11 of 12 planned folders
-  ([Topics Covered](#topics-covered)). **Chapters:** 83.
-- **What runs where:** 100 files run to the end in Node.js, 2 stop there as expected, and 31 need
+- **134 example files**, about 23,500 lines of JavaScript, in 12 folders
+  ([Topics Covered](#topics-covered)). **Chapters:** 84.
+- **What runs where:** 101 files run to the end in Node.js, 2 stop there as expected, and 31 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
   compares their `// =>` comments with the real results. `python tools/run_browser_examples.py`
   does the same for 24 of the 31 browser files in Chrome and Edge
   ([Running Examples](#running-examples)).
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (26.6 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (26.9 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -67,17 +67,17 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [08-Performance-and-Memory](08-Performance-and-Memory/README.md) | measuring, benchmarking, profiling, engine basics, memory leaks, weak references, long tasks, layout, Web Vitals, HTTP caching, resource loading, long lists, complexity | 13 |
 | [09-Testing](09-Testing/README.md) | test design, the test runner of Node.js, assertions and snapshots, mocks, async tests, unstable tests, tests with server, files and database, coverage, property tests, tests in a browser, old code without tests | 11 |
 | [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, live bindings, cycles, `import()`, CommonJS, `package.json` with `exports` and `imports`, import maps, dependencies and the lock file, bundling, import attributes, source maps, code quality, workspaces, publishing | 12 |
-| 11-TypeScript-Interop | JSDoc types, type stripping, runtime validation | *planned* |
+| [11-TypeScript-Interop](11-TypeScript-Interop/README.md) | running `.ts` files in Node.js | 1 |
 | [12-Third-Party](12-Third-Party/README.md) | Axios, jQuery, Google Maps *(third-party)* | 3 |
 
-**Files** is the number of rows in the table of the folder's `README.md`, which lists every file. Folders marked *planned* do not exist yet.
+**Files** is the number of rows in the table of the folder's `README.md`, which lists every file.
 
 ## Learning Path
 
 1. Start with `01-Language-Core`, `02-Data-and-Collections` and `03-Functions-and-Patterns`, in this order.
 2. Continue with `04-Async-and-Concurrency` and `10-Modules-and-Tooling`; the later areas build on them.
 3. Choose your platform: `05-Browser-Platform`, or `06-Node`.
-4. Go deeper with `07-Security` and `08-Performance-and-Memory`, then `09-Testing` and `11-TypeScript-Interop` *(planned)*.
+4. Go deeper with `07-Security` and `08-Performance-and-Memory`, then `09-Testing` and `11-TypeScript-Interop`.
 5. Use `12-Third-Party` only when a project already uses one of the libraries.
 
 Experienced developers can skip the path and go to a folder directly.
