@@ -17,7 +17,8 @@ Nothing is checked, and nothing is built. The check is a step of its own, in the
 |---|---|
 | `: number`, `as Order`, `value!`, `<T>`, `interface`, `type`, `satisfies` | replaced by spaces |
 | `private`, `readonly`, `abstract` | replaced by spaces: a private field is a normal field |
-| `import type`, `import { type Order }` | removed |
+| `import type` | removed |
+| `import { type Order }` | only the name is removed: the empty import still loads and runs the file |
 | `enum`, parameter properties, a `namespace` with code, `<number>value`, `import x = require()` | `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX` |
 | decorators | a syntax error, as in JavaScript |
 
