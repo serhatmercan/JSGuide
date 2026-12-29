@@ -8,6 +8,7 @@ What to test, and how with the tools that belong to Node.js.
 | [NodeTest.js](NodeTest.js) | `test`, `describe`, hooks and their order, subtests, `skip`, `todo`, `only`, name filter, files as processes, time limits, exit codes, `run()`, a known bug | Node.js | `await test()`, Node.js 24.3 | [NodeTest.md](NodeTest.md) |
 | [Assertions.js](Assertions.js) | strict against loose, `equal`, `deepEqual`, `partialDeepStrictEqual`, prototypes, `NaN` and `-0`, `throws` and `rejects` with a check, `match`, own messages, snapshots | Node.js | — | — |
 | [Mocking.js](Mocking.js) | injecting first, `mock.fn`, `mock.method`, who restores what, the clock and `Date`, `fetch`, `mock.property`, `mock.module`, the same checks for fake and real part | Node.js | `mock.property()`, Node.js 24.3 | [Mocking.md](Mocking.md) |
+| [AsyncTesting.js](AsyncTesting.js) | forgotten `await`, `t.plan`, events with a time limit, `t.waitFor`, `t.signal`, cancellation, the clock with promises, order without sleeping, open servers, `--test-force-exit` | Node.js | `await test()`, Node.js 24.3 | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `—` marks a topic with only a chapter.
 - **Version:** the feature or Node.js version to watch, `—` if there is none.

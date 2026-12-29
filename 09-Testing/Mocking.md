@@ -89,6 +89,7 @@ calculation needs no mock.
 ## Related files
 
 - [Mocking.js](Mocking.js): every case of this chapter
+- [AsyncTesting.js](AsyncTesting.js): the clock together with promises
 - [TestDesign.md](TestDesign.md): the names of the test doubles, behaviour instead of steps
 - [DesignPatterns.md](../03-Functions-and-Patterns/DesignPatterns.md): injection with a default value
 - [HigherOrderFunctions.md](../03-Functions-and-Patterns/HigherOrderFunctions.md): time as a parameter
