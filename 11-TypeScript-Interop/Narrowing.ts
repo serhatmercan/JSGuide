@@ -39,7 +39,7 @@ const getID = (xValue: unknown): number | undefined => {
 };
 [getID({ ID: 7 }), getID({ ID: "7" }), getID(null)];  // => [7, undefined, undefined]
 
-// Trap: A Check with && Loses 0 and ""
+// Trap: A Check without a Comparison Loses 0
 const showWrong = (iCount?: number): string => (iCount ? `${iCount} items` : "unknown");
 const show = (iCount?: number): string => (iCount === undefined ? "unknown" : `${iCount} items`);
 [showWrong(0), show(0)];  // => ["unknown", "0 items"]
