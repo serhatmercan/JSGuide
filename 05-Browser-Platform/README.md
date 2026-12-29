@@ -24,7 +24,7 @@ DOM, browser objects, events, storage and HTTP requests.
 | [Forms.js](Forms.js) | what `FormData` leaves out, several values, files, the pressed button, `requestSubmit()`, the checks and their gaps, own messages for screen readers, dates and numbers, `reset()`, a double submit | Browser | — | — |
 | [DOMUpdates.js](DOMUpdates.js) | live and static lists, attribute against property, `dataset`, `<template>` and fragments, `replaceChildren`, `closest`, `textContent` against `innerText`, copies, what a move loses, a list that is updated by key | Browser | — | — |
 | [Navigation.js](Navigation.js) | `URL` and `URLSearchParams`, `pushState` and `popstate`, scroll position, hash, links that a router must leave alone, `URLPattern` and a route table, Navigation API with `intercept`, `signal` and entries, title and focus after a change | Browser | Navigation API, `URLPattern` | — |
-| [UIPrimitives.js](UIPrimitives.js) | `<dialog>`: focus, Escape, closing, a question as a promise; popover, `command`, `inert`, top layer, view transitions with a fallback | Browser | popover, `command`, `closedby`, view transitions | — |
+| [UIPrimitives.js](UIPrimitives.js) | `<dialog>`: focus, Escape, closing, a question as a promise; popover, `command`, `inert`, top layer, view transitions with a fallback | Browser | popover, `requestClose`, `command`, `closedby`, view transitions | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.

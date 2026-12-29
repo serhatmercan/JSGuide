@@ -1,4 +1,5 @@
 // VERSION-DEPENDENT: popover, Baseline newly available (2025-01-27)
+// VERSION-DEPENDENT: requestClose, Baseline newly available (2025-05-27)
 // VERSION-DEPENDENT: view transitions, Baseline newly available (2025-10-14)
 // VERSION-DEPENDENT: command, Baseline newly available (2025-12-12)
 // VERSION-DEPENDENT: closedby, Baseline newly available (2026-12-14)
@@ -25,6 +26,16 @@ const waitFor = (oTarget, sEvent) => new Promise((resolve) => {
 });
 
 // DIALOG
+
+// Helper: Close Like the Escape Key, "cancel" Can Stop It
+// NOTE: Older browsers have no requestClose(). There this function sends "cancel" itself.
+function askToClose(oDialog) {
+    if (typeof oDialog.requestClose === "function") {
+        oDialog.requestClose();
+    } else if (oDialog.dispatchEvent(new Event("cancel", { cancelable: true }))) {
+        oDialog.close();
+    }
+}
 
 // Question: A Promise Instead of confirm
 // NOTE: aria-labelledby gives the dialog its name for screen readers. autofocus is on the button that does no harm. A
@@ -56,7 +67,7 @@ async function showAnswers() {
     const bFirst = await oFirst;
     const bFocusBack = document.activeElement === oOpener;  // the browser gives the focus back
     const oSecond = askUser("Delete order 8?");
-    oQuestion.requestClose();  // does the same as the Escape key
+    askToClose(oQuestion);  // does the same as the Escape key
     return [sFocus, bFirst, bFocusBack, await oSecond];
 }
 runNext(showAnswers);  // => ["Cancel", true, true, false]
@@ -97,21 +108,23 @@ runNext(() => showTwice("showModal"));  // => no error (it is modal already)
 // NOTE: "cancel" comes for Escape, requestClose() and a click beside the dialog, but not for close(). You cannot lock
 // the user in: preventDefault() stops Escape only if the user has clicked or typed since the last time. Otherwise the
 // dialog closes anyway, so keep a text that must not get lost.
-function closeWithInput() {
+function closeWithInput(bOldBrowser) {
     const oDialog = createBox(`<dialog aria-label="Edit"><input></dialog>`).firstElementChild;
+    if (bOldBrowser) oDialog.requestClose = undefined;
     const oInput = oDialog.firstElementChild;
     oDialog.addEventListener("cancel", (oEvent) => {
         if (oInput.value !== "") oEvent.preventDefault();  // show "Discard the text?" here
     });
     oDialog.showModal();
     oInput.value = "typed";
-    oDialog.requestClose();
+    askToClose(oDialog);
     const bStillOpen = oDialog.open;
     oInput.value = "";
-    oDialog.requestClose();
+    askToClose(oDialog);
     return [bStillOpen, oDialog.open];
 }
-runNext(closeWithInput);  // => [true, false]
+runNext(() => closeWithInput(false));  // => [true, false]
+runNext(() => closeWithInput(true));   // => [true, false] (the way for older browsers)
 
 // Light Dismiss: closedby Says What May Close the Dialog
 // NOTE: "any": Escape and a click beside it. "closerequest": only Escape, as with showModal() and no attribute. "none":
@@ -134,7 +147,7 @@ function openTwo() {
     oUpper.showModal();
     oLower.firstElementChild.focus();
     const bLowerLocked = document.activeElement !== oLower.firstElementChild;
-    oUpper.requestClose();
+    askToClose(oUpper);
     const aOpen = [oLower.open, oUpper.open];
     oLower.close();
     return [bLowerLocked, ...aOpen];

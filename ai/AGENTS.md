@@ -104,7 +104,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `Forms.js`: what `FormData` leaves out, several values, files, the pressed button, `requestSubmit()`, the checks and their gaps, own messages for screen readers, dates and numbers, `reset()`, a double submit
 - `DOMUpdates.js`: live and static lists, attribute against property, `dataset`, `<template>` and fragments, `replaceChildren`, `closest`, `textContent` against `innerText`, copies, what a move loses, a list that is updated by key
 - `Navigation.js`: `URL` and `URLSearchParams`, `pushState` and `popstate`, scroll position, hash, links that a router must leave alone, `URLPattern` and a route table, Navigation API with `intercept`, `signal` and entries, title and focus after a change [Navigation API, `URLPattern`]
-- `UIPrimitives.js`: `<dialog>`: focus, Escape, closing, a question as a promise; popover, `command`, `inert`, top layer, view transitions with a fallback [popover, `command`, `closedby`, view transitions]
+- `UIPrimitives.js`: `<dialog>`: focus, Escape, closing, a question as a promise; popover, `command`, `inert`, top layer, view transitions with a fallback [popover, `requestClose`, `command`, `closedby`, view transitions]
 
 ### 06-Node
 
