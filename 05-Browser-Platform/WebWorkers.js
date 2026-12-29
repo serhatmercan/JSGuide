@@ -42,12 +42,20 @@ addInWorker([1, 2, 3]);  // => 6
 
 // Requests: One Answer per Request, Found by Its ID
 // NOTE: Answers can come in another order. The page waits forever if nobody rejects the open calls after an error or at
-// the end, so this class does both.
+// the end, so this class does both. A call after the end is rejected at once: a terminated worker takes the message
+// without an error and never answers.
 class WorkerClient {
     #oWorker;
     #oOpen = new Map();
     #iLastID = 0;
+    #sClosedReason = null;
 
+    get isClosed() {
+        return this.#sClosedReason !== null;
+    }
+    get openCalls() {
+        return this.#oOpen.size;
+    }
     constructor(oWorker) {
         this.#oWorker = oWorker;
         oWorker.addEventListener("message", ({ data: oAnswer }) => {
@@ -61,14 +69,17 @@ class WorkerClient {
             this.close("worker failed");
         });
     }
-    call(sTask, xData, aTransfer = []) {
+    async call(sTask, xData, aTransfer = []) {
+        if (this.isClosed) throw new Error(this.#sClosedReason);
         const oCall = Promise.withResolvers();
         this.#iLastID += 1;
+        // NOTE: First send, then remember. If postMessage() throws, no open call stays behind.
         this.#oWorker.postMessage({ ID: this.#iLastID, Task: sTask, Data: xData }, aTransfer);
         this.#oOpen.set(this.#iLastID, oCall);
         return oCall.promise;
     }
     close(sReason = "worker closed") {
+        this.#sClosedReason ??= sReason;
         this.#oWorker.terminate();
         this.#oOpen.forEach((oCall) => oCall.reject(new Error(sReason)));
         this.#oOpen.clear();
@@ -78,7 +89,8 @@ function runTasks() {
     const oTasks = {
         double: (iNumber) => iNumber * 2,
         wait: (iMilliseconds) => new Promise((resolve) => setTimeout(resolve, iMilliseconds, iMilliseconds)),
-        parse: (sText) => JSON.parse(sText).Text
+        parse: (sText) => JSON.parse(sText).Text,
+        crash: () => new Promise(() => setTimeout(() => { throw new Error("no memory"); }))  // outside of the try below
     };
     self.addEventListener("message", async ({ data: { ID: iID, Task: sTask, Data: xData } }) => {
         try {
@@ -103,6 +115,17 @@ async function showCalls() {
     return aOrder;
 }
 showCalls();  // => [42, "SyntaxError", 200, "worker closed"]
+
+// Requests: What Cannot Be Sent, and a Call after the End
+async function showRejectedCalls() {
+    const oClient = new WorkerClient(createWorker(runTasks));
+    const sNotSent = await oClient.call("double", () => 21).catch((oError) => oError.name);  // a function has no copy
+    const iOpen = oClient.openCalls;
+    oClient.close();
+    const sTooLate = await oClient.call("double", 21).catch((oError) => oError.message);
+    return [sNotSent, iOpen, sTooLate];
+}
+showRejectedCalls();  // => ["DataCloneError", 0, "worker closed"]
 
 // Data: A Copy Stays, a Transfer Leaves an Empty Buffer Behind
 // NOTE: What a copy keeps: ./Cloning.js in 02-Data-and-Collections. Memory for both sides: ./SharedMemory.md in
@@ -213,13 +236,28 @@ listMessages(workLong, true);      // => ["start"]
 
 // Trap: A Worker per Click, and None of Them Ends
 // NOTE: Each one has its own thread and memory. Do not count on the browser to end them. Keep one and use it again, or
-// a few in a pool: ./WorkerThreads.md in 06-Node.
+// a few in a pool: ./WorkerThreads.md in 06-Node. After a close or a failure the next caller gets a new one.
 const getClient = (() => {
     let oClient;
-    return () => (oClient ??= new WorkerClient(createWorker(runTasks)));
+    return () => {
+        if (!oClient || oClient.isClosed) oClient = new WorkerClient(createWorker(runTasks));
+        return oClient;
+    };
 })();
 getClient() === getClient();  // => true
-getClient().call("double", 4).finally(() => getClient().close());  // => 8
+
+async function useAgain() {
+    const oFirst = getClient();
+    const sFailed = await oFirst.call("crash").catch((oError) => oError.message);
+    const sTooLate = await oFirst.call("double", 4).catch((oError) => oError.message);
+    const oSecond = getClient();
+    const iResult = await oSecond.call("double", 4);
+    oSecond.close();
+    const oThird = getClient();
+    oThird.close();
+    return [sFailed, sTooLate, oSecond === oFirst, iResult, oThird === oSecond];
+}
+useAgain();  // => ["worker failed", "worker failed", false, 8, false]
 
 // Shared Worker: One for All Tabs of the Same Origin
 // NOTE: Each connection has its own port. The address and the name decide which worker it is, so this Blob URL has to

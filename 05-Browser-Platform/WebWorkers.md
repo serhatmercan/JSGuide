@@ -27,7 +27,8 @@ oWorker.postMessage({ ID: 1, Task: "report", Data: oBuffer }, [oBuffer]);  // th
 ```
 
 **Messages have no answer by themselves.** Give each request an ID and keep a `Map` of open promises. Reject all of them
-when the worker fails or ends, otherwise the page waits forever.
+when the worker fails or ends, otherwise the page waits forever. For the same reason refuse a call after that: a
+terminated worker takes the message without an error, and nobody answers.
 
 **What arrives.** A copy is made as with `structuredClone()`. Objects in the transfer list move, and an `ArrayBuffer` is
 empty afterwards.
