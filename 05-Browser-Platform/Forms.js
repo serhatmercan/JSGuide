@@ -219,7 +219,7 @@ function showMessages(oForm) {
     const getFields = () => [...oForm.elements].filter((oField) => oField.hasAttribute("aria-describedby"));
 
     oForm.addEventListener("submit", (oEvent) => {
-        if (oForm.checkValidity()) return;
+        if (oEvent.submitter?.formNoValidate || oForm.checkValidity()) return;  // "Delete" needs no valid fields
         oEvent.preventDefault();
         oEvent.stopImmediatePropagation();  // the listeners that send come after this one
         getFields().forEach(show);
@@ -240,19 +240,23 @@ const oUserForm = createForm(`
     <label for="user-mail">Mail</label>
     <input id="user-mail" name="Mail" type="email" value="anna" aria-describedby="user-mail-message">
     <p id="user-mail-message"></p>
-    <button>Save</button>`);
-let iSaved = 0;
+    <button>Save</button>
+    <button name="Action" value="delete" formnovalidate>Delete</button>`);
+let iSent = 0;
 showMessages(oUserForm);
 oUserForm.addEventListener("submit", (oEvent) => {
     oEvent.preventDefault();
-    iSaved += 1;
+    iSent += 1;
 });
 const { Name: oName, Mail: oMail } = oUserForm.elements;
 const getState = () => [oName, oMail].map((oField) => oField.getAttribute("aria-invalid"));
 
 oUserForm.requestSubmit();
-[iSaved, getState(), document.activeElement === oName];     // => [0, ["true", "true"], true]
+[iSent, getState(), document.activeElement === oName];      // => [0, ["true", "true"], true]
 document.getElementById("user-name-message").textContent;  // => e.g. Please fill out this field.
+
+oUserForm.elements.Action.click();
+iSent;  // => 1 (formnovalidate: "Delete" was sent, although the fields are wrong)
 
 oName.value = "Anna";
 oName.dispatchEvent(new InputEvent("input", { bubbles: true }));  // as if the user typed
@@ -261,7 +265,7 @@ document.getElementById("user-name-message").textContent;  // => ""
 
 oMail.value = "anna@shop.example";
 oUserForm.requestSubmit();
-iSaved;  // => 1
+iSent;  // => 2
 
 // CSS: :user-invalid Waits for the User, :invalid Is True from the Start
 function compareSelectors() {
