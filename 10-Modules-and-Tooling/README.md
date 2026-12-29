@@ -4,7 +4,7 @@ ES modules.
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
-| [Module.js](Module.js) | ES module `import` / `export`, dynamic `import()`, `globalThis` | Node.js | ES2020 | — |
+| [Module.js](Module.js) | short syntax: named, renamed, namespace and default `import` and `export`, `import()`, `globalThis` | Node.js, browser | ES2020 | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
