@@ -6,7 +6,7 @@ GET    /api/orders        200  [{ "ID": 1, "Text": "Tea" }, { "ID": 2, "Text": "
 GET    /api/orders/99     404  { "Message": "No such order" }
 GET    /api/orders/bad    502  <h1>Bad Gateway</h1>, as text/html
 GET    /api/orders/empty  500  null, as application/json
-DELETE /api/orders/1    204
+DELETE /api/orders/1      204
 GET    /api/old           302  Location: /api/orders
 GET    /api/slow          200  "done", after 2 seconds
 GET    /api/report        200  100,000 bytes in several parts, with Content-Length
