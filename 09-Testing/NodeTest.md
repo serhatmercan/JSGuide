@@ -80,6 +80,8 @@ imports changes; in our test a change of `price.js` started only the test file t
 - **A wrong folder or file name in the pipeline.** A pattern that fits nothing is green, also with a limit for coverage.
   Count the tests: the last examples about files in [NodeTest.js](NodeTest.js) use a small reporter that sets the exit
   code when there are fewer tests than expected.
+- **The name of a folder.** `node --test unit/` is red in Node.js 24.24 and runs the tests of the folder in 26.15 *(own
+  test)*. The pattern `node --test "unit/**/*.test.js"` works in both.
 - **A time limit against a loop.** The limit is a timer in the same thread, and a loop blocks it. A slow loop passes.
   A loop that never ends keeps the whole run waiting: with `timeout`, `--test-timeout`, `--test-force-exit` and
   `--test-isolation=none` *(own tests)*. The parent process does not stop the file. Only a limit from outside does,
