@@ -11,7 +11,7 @@ Personal Notes, Practical Examples & JavaScript Reference
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
   compares their `// =>` comments with the real results. Most browser files were run in a real
   browser, too ([Running Examples](#running-examples)).
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (23.1 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (22.2 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).

@@ -8,27 +8,27 @@ The rows go from the first steps (`DOM.js` to `Http.js`) to the page (`EventMode
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
-| [DOM.js](DOM.js) | selecting, creating and changing DOM elements | Browser | — | — |
-| [BOM.js](BOM.js) | `screen`, `window`, `location`, `history`, `navigator`, clipboard, pop-ups, timers | Browser | — | — |
-| [Event.js](Event.js) | adding and removing event listeners, what `removeEventListener` needs, `onclick` | Browser | — | — |
-| [Storage.js](Storage.js) | `localStorage` and its limit, `sessionStorage`, cookies and their attributes, IndexedDB | Browser | — | — |
+| [DOM.js](DOM.js) | selecting, creating and changing elements | Browser | — | — |
+| [BOM.js](BOM.js) | `window`, `screen`, `location`, `history`, `navigator`, clipboard, pop-ups, timers | Browser | — | — |
+| [Event.js](Event.js) | `addEventListener`, `removeEventListener`, `onclick` | Browser | — | — |
+| [Storage.js](Storage.js) | `localStorage`, `sessionStorage`, cookies, first steps with IndexedDB | Browser | — | — |
 | [AJAX.js](AJAX.js) | `XMLHttpRequest` (legacy), `fetch` | Browser | — | — |
-| [Http.js](Http.js) | GET, POST and DELETE requests with `fetch`, an error status, an empty answer, no answer | Browser | — | — |
-| [EventModel.js](EventModel.js) | the way of an event, `target` against `currentTarget`, delegation, `once`, `signal`, `passive`, three ways to stop, `CustomEvent`, `composed`, an error in a listener, a real click against `click()` | Browser | — | [EventModel.md](EventModel.md) |
-| [DOMUpdates.js](DOMUpdates.js) | live and static lists, attribute against property, `dataset`, `<template>` and fragments, `replaceChildren`, `closest`, `textContent` against `innerText`, copies, what a move loses, a list that is updated by key | Browser | — | — |
-| [Observers.js](Observers.js) | `IntersectionObserver`, `ResizeObserver` and its loop warning, `MutationObserver` and `takeRecords`, `matchMedia`, what keeps an observer alive | Browser | — | — |
-| [Forms.js](Forms.js) | what `FormData` leaves out, several values, files, the pressed button, `requestSubmit()`, the checks and their gaps, own messages for screen readers, dates and numbers, `reset()`, a double submit | Browser | — | — |
-| [UIPrimitives.js](UIPrimitives.js) | `<dialog>`: focus, Escape, closing, a question as a promise; popover, `command`, `inert`, top layer, view transitions with a fallback | Browser | popover, `requestClose`, `command`, `closedby`, view transitions | — |
-| [WebComponents.js](WebComponents.js) | names, life cycle and moving, clean-up, attribute and property, late definition, shadow DOM, slots, styles from outside, events, focus, a form field with `ElementInternals` | Browser | — | [WebComponents.md](WebComponents.md) |
-| [Navigation.js](Navigation.js) | `URL` and `URLSearchParams`, `pushState` and `popstate`, scroll position, hash, links that a router must leave alone, `URLPattern` and a route table, Navigation API with `intercept`, `signal` and entries, title and focus after a change | Browser | Navigation API, `URLPattern` | — |
-| [FetchAdvanced.js](FetchAdvanced.js) | status and body errors, `clone()`, progress, a time limit with an own abort, `credentials`, `mode`, `cache`, `redirect`, `keepalive`, `Headers`, `Request`, `FormData` | Browser | `keepalive` | [FetchAdvanced.md](FetchAdvanced.md) |
-| [WebSocketAndSSE.js](WebSocketAndSSE.js) | `EventSource`: names, IDs, connecting again and its end, the limit of six connections; `WebSocket`: states, close codes, queue, sign of life, growing pauses, `bufferedAmount`, binary data | Browser | — | — |
-| [ServiceWorker.js](ServiceWorker.js) | scope, install, waiting and activate, `skipWaiting` or a question to the user, three strategies, an offline page, what must not be stored, how to get rid of one | Browser | — | [ServiceWorker.md](ServiceWorker.md) |
-| [IndexedDB.js](IndexedDB.js) | promises for a request and a transaction, upgrade step by step, a second tab, what "saved" means, a transaction that ends too early, errors, indexes, ranges, pages, cursor, keys and values, quota | Browser | — | [IndexedDB.md](IndexedDB.md) |
-| [Files.js](Files.js) | `Blob` and `File`, a large file in parts, object URLs, download, choosing and dropping, checking the first bytes, picture preview, clipboard, origin private file system, `FileReader` (legacy) | Browser | `createWritable`, `ClipboardItem.supports` | — |
-| [PageLifecycle.js](PageLifecycle.js) | visible and hidden, `pagehide`, `pageshow` and the back/forward cache, `unload`, `sendBeacon`, a draft, pausing while hidden, `beforeunload` | Browser | — | [PageLifecycle.md](PageLifecycle.md) |
-| [WebWorkers.js](WebWorkers.js) | messages, one answer per request, copy and transfer, module workers, errors and rejections, `terminate()` against `close()`, `SharedWorker` | Browser | `SharedWorker` | [WebWorkers.md](WebWorkers.md) |
-| [CrossContext.js](CrossContext.js) | `postMessage` with a check of origin, source and shape, `MessageChannel`, `BroadcastChannel`, Web Locks and a deadlock | Browser | — | — |
+| [Http.js](Http.js) | GET, POST and DELETE with `fetch`, error status, empty answer, no answer | Browser | — | — |
+| [EventModel.js](EventModel.js) | bubbling and capture, `target`, `currentTarget`, delegation, `once`, `signal`, `passive`, `stopPropagation`, `CustomEvent`, `composed` | Browser | — | [EventModel.md](EventModel.md) |
+| [DOMUpdates.js](DOMUpdates.js) | `NodeList`, attribute and property, `dataset`, `<template>`, `DocumentFragment`, `replaceChildren`, `closest`, `cloneNode`, `moveBefore`, list by key | Browser | — | — |
+| [Observers.js](Observers.js) | `IntersectionObserver`, `ResizeObserver`, `MutationObserver`, `takeRecords`, `matchMedia` | Browser | — | — |
+| [Forms.js](Forms.js) | `FormData`, `submitter`, `requestSubmit`, validation, `setCustomValidity`, error messages for screen readers, `valueAsDate`, double submit | Browser | — | — |
+| [UIPrimitives.js](UIPrimitives.js) | `<dialog>`, `showModal`, focus, Escape, popover, `command`, `inert`, top layer, `startViewTransition` | Browser | popover, `requestClose`, `command`, `closedby`, view transitions | — |
+| [WebComponents.js](WebComponents.js) | custom elements, life cycle, shadow DOM, slots, `::part`, events, focus, `ElementInternals` | Browser | — | [WebComponents.md](WebComponents.md) |
+| [Navigation.js](Navigation.js) | `URL`, `URLSearchParams`, `pushState`, `popstate`, hash, scroll position, `URLPattern`, routes, Navigation API, `intercept`, focus after a change | Browser | Navigation API, `URLPattern` | — |
+| [FetchAdvanced.js](FetchAdvanced.js) | error handling, `clone`, progress, `AbortSignal`, `credentials`, `mode`, `cache`, `redirect`, `keepalive`, `Headers`, `Request`, `FormData` | Browser | `keepalive` | [FetchAdvanced.md](FetchAdvanced.md) |
+| [WebSocketAndSSE.js](WebSocketAndSSE.js) | `EventSource`, `WebSocket`, reconnecting, close codes, heartbeat, `bufferedAmount`, binary data | Browser | — | — |
+| [ServiceWorker.js](ServiceWorker.js) | scope, install, activate, `skipWaiting`, cache strategies, offline page, update, removing one | Browser | — | [ServiceWorker.md](ServiceWorker.md) |
+| [IndexedDB.js](IndexedDB.js) | requests as promises, transactions, `onupgradeneeded`, indexes, `IDBKeyRange`, cursor, `durability`, quota, `persist` | Browser | — | [IndexedDB.md](IndexedDB.md) |
+| [Files.js](Files.js) | `Blob`, `File`, `slice`, object URLs, download, drag and drop, preview, clipboard, `ClipboardItem`, OPFS, `FileReader` (legacy) | Browser | `createWritable`, `ClipboardItem.supports` | — |
+| [PageLifecycle.js](PageLifecycle.js) | `visibilitychange`, `pagehide`, `pageshow`, back/forward cache, `sendBeacon`, `beforeunload`, `unload`, saving a draft | Browser | — | [PageLifecycle.md](PageLifecycle.md) |
+| [WebWorkers.js](WebWorkers.js) | `Worker`, `postMessage`, transfer, module workers, errors, `terminate`, `SharedWorker` | Browser | `SharedWorker` | [WebWorkers.md](WebWorkers.md) |
+| [CrossContext.js](CrossContext.js) | `postMessage` with a check of `origin`, `MessageChannel`, `BroadcastChannel`, Web Locks, deadlock | Browser | — | — |
 
 - **Runs in:** `Browser` means the file needs a page.
 - **Version:** the feature that is not widely available yet, `—` if there is none. The date is in the first lines of the

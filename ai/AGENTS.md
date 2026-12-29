@@ -84,27 +84,27 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 
 ### 05-Browser-Platform
 
-- `DOM.js`: selecting, creating and changing DOM elements
-- `BOM.js`: `screen`, `window`, `location`, `history`, `navigator`, clipboard, pop-ups, timers
-- `Event.js`: adding and removing event listeners, what `removeEventListener` needs, `onclick`
-- `Storage.js`: `localStorage` and its limit, `sessionStorage`, cookies and their attributes, IndexedDB
+- `DOM.js`: selecting, creating and changing elements
+- `BOM.js`: `window`, `screen`, `location`, `history`, `navigator`, clipboard, pop-ups, timers
+- `Event.js`: `addEventListener`, `removeEventListener`, `onclick`
+- `Storage.js`: `localStorage`, `sessionStorage`, cookies, first steps with IndexedDB
 - `AJAX.js`: `XMLHttpRequest` (legacy), `fetch`
-- `Http.js`: GET, POST and DELETE requests with `fetch`, an error status, an empty answer, no answer
-- `EventModel.js`: the way of an event, `target` against `currentTarget`, delegation, `once`, `signal`, `passive`, three ways to stop, `CustomEvent`, `composed`, an error in a listener, a real click against `click()`; chapter `EventModel.md`
-- `DOMUpdates.js`: live and static lists, attribute against property, `dataset`, `<template>` and fragments, `replaceChildren`, `closest`, `textContent` against `innerText`, copies, what a move loses, a list that is updated by key
-- `Observers.js`: `IntersectionObserver`, `ResizeObserver` and its loop warning, `MutationObserver` and `takeRecords`, `matchMedia`, what keeps an observer alive
-- `Forms.js`: what `FormData` leaves out, several values, files, the pressed button, `requestSubmit()`, the checks and their gaps, own messages for screen readers, dates and numbers, `reset()`, a double submit
-- `UIPrimitives.js`: `<dialog>`: focus, Escape, closing, a question as a promise; popover, `command`, `inert`, top layer, view transitions with a fallback [popover, `requestClose`, `command`, `closedby`, view transitions]
-- `WebComponents.js`: names, life cycle and moving, clean-up, attribute and property, late definition, shadow DOM, slots, styles from outside, events, focus, a form field with `ElementInternals`; chapter `WebComponents.md`
-- `Navigation.js`: `URL` and `URLSearchParams`, `pushState` and `popstate`, scroll position, hash, links that a router must leave alone, `URLPattern` and a route table, Navigation API with `intercept`, `signal` and entries, title and focus after a change [Navigation API, `URLPattern`]
-- `FetchAdvanced.js`: status and body errors, `clone()`, progress, a time limit with an own abort, `credentials`, `mode`, `cache`, `redirect`, `keepalive`, `Headers`, `Request`, `FormData` [`keepalive`]; chapter `FetchAdvanced.md`
-- `WebSocketAndSSE.js`: `EventSource`: names, IDs, connecting again and its end, the limit of six connections; `WebSocket`: states, close codes, queue, sign of life, growing pauses, `bufferedAmount`, binary data
-- `ServiceWorker.js`: scope, install, waiting and activate, `skipWaiting` or a question to the user, three strategies, an offline page, what must not be stored, how to get rid of one; chapter `ServiceWorker.md`
-- `IndexedDB.js`: promises for a request and a transaction, upgrade step by step, a second tab, what "saved" means, a transaction that ends too early, errors, indexes, ranges, pages, cursor, keys and values, quota; chapter `IndexedDB.md`
-- `Files.js`: `Blob` and `File`, a large file in parts, object URLs, download, choosing and dropping, checking the first bytes, picture preview, clipboard, origin private file system, `FileReader` (legacy) [`createWritable`, `ClipboardItem.supports`]
-- `PageLifecycle.js`: visible and hidden, `pagehide`, `pageshow` and the back/forward cache, `unload`, `sendBeacon`, a draft, pausing while hidden, `beforeunload`; chapter `PageLifecycle.md`
-- `WebWorkers.js`: messages, one answer per request, copy and transfer, module workers, errors and rejections, `terminate()` against `close()`, `SharedWorker` [`SharedWorker`]; chapter `WebWorkers.md`
-- `CrossContext.js`: `postMessage` with a check of origin, source and shape, `MessageChannel`, `BroadcastChannel`, Web Locks and a deadlock
+- `Http.js`: GET, POST and DELETE with `fetch`, error status, empty answer, no answer
+- `EventModel.js`: bubbling and capture, `target`, `currentTarget`, delegation, `once`, `signal`, `passive`, `stopPropagation`, `CustomEvent`, `composed`; chapter `EventModel.md`
+- `DOMUpdates.js`: `NodeList`, attribute and property, `dataset`, `<template>`, `DocumentFragment`, `replaceChildren`, `closest`, `cloneNode`, `moveBefore`, list by key
+- `Observers.js`: `IntersectionObserver`, `ResizeObserver`, `MutationObserver`, `takeRecords`, `matchMedia`
+- `Forms.js`: `FormData`, `submitter`, `requestSubmit`, validation, `setCustomValidity`, error messages for screen readers, `valueAsDate`, double submit
+- `UIPrimitives.js`: `<dialog>`, `showModal`, focus, Escape, popover, `command`, `inert`, top layer, `startViewTransition` [popover, `requestClose`, `command`, `closedby`, view transitions]
+- `WebComponents.js`: custom elements, life cycle, shadow DOM, slots, `::part`, events, focus, `ElementInternals`; chapter `WebComponents.md`
+- `Navigation.js`: `URL`, `URLSearchParams`, `pushState`, `popstate`, hash, scroll position, `URLPattern`, routes, Navigation API, `intercept`, focus after a change [Navigation API, `URLPattern`]
+- `FetchAdvanced.js`: error handling, `clone`, progress, `AbortSignal`, `credentials`, `mode`, `cache`, `redirect`, `keepalive`, `Headers`, `Request`, `FormData` [`keepalive`]; chapter `FetchAdvanced.md`
+- `WebSocketAndSSE.js`: `EventSource`, `WebSocket`, reconnecting, close codes, heartbeat, `bufferedAmount`, binary data
+- `ServiceWorker.js`: scope, install, activate, `skipWaiting`, cache strategies, offline page, update, removing one; chapter `ServiceWorker.md`
+- `IndexedDB.js`: requests as promises, transactions, `onupgradeneeded`, indexes, `IDBKeyRange`, cursor, `durability`, quota, `persist`; chapter `IndexedDB.md`
+- `Files.js`: `Blob`, `File`, `slice`, object URLs, download, drag and drop, preview, clipboard, `ClipboardItem`, OPFS, `FileReader` (legacy) [`createWritable`, `ClipboardItem.supports`]
+- `PageLifecycle.js`: `visibilitychange`, `pagehide`, `pageshow`, back/forward cache, `sendBeacon`, `beforeunload`, `unload`, saving a draft; chapter `PageLifecycle.md`
+- `WebWorkers.js`: `Worker`, `postMessage`, transfer, module workers, errors, `terminate`, `SharedWorker` [`SharedWorker`]; chapter `WebWorkers.md`
+- `CrossContext.js`: `postMessage` with a check of `origin`, `MessageChannel`, `BroadcastChannel`, Web Locks, deadlock
 
 ### 06-Node
 
