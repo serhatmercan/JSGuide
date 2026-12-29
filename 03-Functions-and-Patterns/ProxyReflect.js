@@ -69,7 +69,7 @@ getError(() => Object.defineProperty(oFrozen, "ID", { value: 2 })).split(":")[0]
 Reflect.ownKeys({ A: 1, [Symbol("b")]: 2 }).length;                                  // => 2
 
 // Validation: Refuse a Wrong Value at the Assignment
-// NOTE: Only for objects inside the program. For data from outside use a schema, see RuntimeValidation (planned, 11).
+// NOTE: Only for objects inside the program. For data from outside see RuntimeValidation.js in 11.
 function createChecked(oTarget, oRules) {
     return new Proxy(oTarget, {
         set(oObject, xKey, xValue, oReceiver) {

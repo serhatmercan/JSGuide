@@ -4,15 +4,15 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **134 example files**, about 23,500 lines of JavaScript, in 12 folders
-  ([Topics Covered](#topics-covered)). **Chapters:** 84.
-- **What runs where:** 101 files run to the end in Node.js, 2 stop there as expected, and 31 need
+- **135 example files**, about 23,700 lines of JavaScript, in 12 folders
+  ([Topics Covered](#topics-covered)). **Chapters:** 85.
+- **What runs where:** 102 files run to the end in Node.js, 2 stop there as expected, and 31 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
   compares their `// =>` comments with the real results. `python tools/run_browser_examples.py`
   does the same for 24 of the 31 browser files in Chrome and Edge
   ([Running Examples](#running-examples)).
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (26.9 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (27.1 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -67,7 +67,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [08-Performance-and-Memory](08-Performance-and-Memory/README.md) | measuring, benchmarking, profiling, engine basics, memory leaks, weak references, long tasks, layout, Web Vitals, HTTP caching, resource loading, long lists, complexity | 13 |
 | [09-Testing](09-Testing/README.md) | test design, the test runner of Node.js, assertions and snapshots, mocks, async tests, unstable tests, tests with server, files and database, coverage, property tests, tests in a browser, old code without tests | 11 |
 | [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, live bindings, cycles, `import()`, CommonJS, `package.json` with `exports` and `imports`, import maps, dependencies and the lock file, bundling, import attributes, source maps, code quality, workspaces, publishing | 12 |
-| [11-TypeScript-Interop](11-TypeScript-Interop/README.md) | running `.ts` files in Node.js | 1 |
+| [11-TypeScript-Interop](11-TypeScript-Interop/README.md) | running `.ts` files in Node.js, checking data from outside | 2 |
 | [12-Third-Party](12-Third-Party/README.md) | Axios, jQuery, Google Maps *(third-party)* | 3 |
 
 **Files** is the number of rows in the table of the folder's `README.md`, which lists every file.

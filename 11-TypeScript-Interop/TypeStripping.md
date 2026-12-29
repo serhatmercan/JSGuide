@@ -71,7 +71,7 @@ and the editor. These options make `tsc` report what Node.js could not run:
   (`ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`). Publish JavaScript and type declarations.
 - **`--experimental-transform-types` as a way out.** The flag exists in 24 and is gone in 26.0: there the start fails
   with "bad option" (own test).
-- **Types as protection from wrong input.** They are gone when the input arrives.
+- **Types as protection from wrong input.** See [RuntimeValidation.md](RuntimeValidation.md).
 
 ## Version
 
@@ -94,5 +94,6 @@ and the editor. These options make `tsc` report what Node.js could not run:
 ## Related files
 
 - [TypeStripping.ts](TypeStripping.ts): every case of this chapter
+- [RuntimeValidation.md](RuntimeValidation.md): checking data while the program runs
 - [PackageJSON.md](../10-Modules-and-Tooling/PackageJSON.md): `type`, and short names with `imports`
 - [Publishing.md](../10-Modules-and-Tooling/Publishing.md): what belongs into a package

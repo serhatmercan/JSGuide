@@ -154,7 +154,7 @@ Object.keys(oInput);                    // => ["__proto__"]
 oInput.Admin;                           // => undefined
 Object.assign({}, oInput).Admin;        // => true (the assignment has set the prototype)
 ({ ...oInput }).Admin;                  // => undefined
-// NOTE: Valid JSON is not yet valid data. Limits for input from outside are in 07, schemas in RuntimeValidation
-// (planned, 11).
+// NOTE: Valid JSON is not yet valid data. Limits for input from outside are in 07, a check of the fields in
+// ./RuntimeValidation.js in 11-TypeScript-Interop.
 
 // More: ./ImportAttributes.js in 10-Modules-and-Tooling (import a JSON file)

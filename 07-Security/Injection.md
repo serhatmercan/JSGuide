@@ -104,4 +104,4 @@ Look for this problem in every place where a string with outside data goes to:
 - [ChildProcess.js](../06-Node/ChildProcess.js): all ways to start a program
 - [ESModules.js](../10-Modules-and-Tooling/ESModules.js): `import()` with a name from a fixed list
 - [Sqlite.js](../06-Node/Sqlite.js): transactions, types and constraints
-- Planned: RuntimeValidation
+- [RuntimeValidation.md](../11-TypeScript-Interop/RuntimeValidation.md): the form of the input, no replacement for this

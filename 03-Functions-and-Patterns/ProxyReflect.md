@@ -53,7 +53,7 @@ to call the method on the target. Then calls inside the object are no longer cau
 | Need | Simple way | Proxy only if |
 |---|---|---|
 | check a value | setter or function | the names are not known before |
-| check data from outside | schema, RuntimeValidation (planned, `11`) | never |
+| check data from outside | [RuntimeValidation.md](../11-TypeScript-Interop/RuntimeValidation.md) | never |
 | read-only object | `Object.freeze()`, see [PropertyDescriptors.js](../02-Data-and-Collections/PropertyDescriptors.js) | the owner must still be able to write |
 | react to changes | a method `setName()` that notifies, or an event | any property at any depth counts |
 | default for missing keys | `??` or `Map` | an interface that you do not control |
@@ -120,4 +120,4 @@ For a form with 50 fields this is nothing. For a table with a million cells it i
 - [ThisBinding.md](ThisBinding.md): why the method gets the proxy as `this`
 - [WeakReferences.md](../08-Performance-and-Memory/WeakReferences.md): the `WeakMap` for nested proxies
 - [PropertyDescriptors.js](../02-Data-and-Collections/PropertyDescriptors.js): the attributes behind the invariants
-- Planned: RuntimeValidation in `11`
+- [RuntimeValidation.md](../11-TypeScript-Interop/RuntimeValidation.md): data from outside
