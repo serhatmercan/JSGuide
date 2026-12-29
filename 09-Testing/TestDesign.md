@@ -4,7 +4,7 @@
 
 A test is a second user of your code. It calls a function as a caller would and compares what comes back with what the
 rule says. This chapter is about the decisions before the first line: what gets a test, what its name says, and when a
-test costs more than it gives. How a test runs is a topic of its own.
+test costs more than it gives. How a test runs is in [NodeTest.md](NodeTest.md).
 
 ## When to use it
 
@@ -121,4 +121,5 @@ Nothing here depends on a version.
 - [FunctionDesign.md](../03-Functions-and-Patterns/FunctionDesign.md): side effects at the edge make a function testable
 - [DesignPatterns.md](../03-Functions-and-Patterns/DesignPatterns.md): giving a part from outside
 - [Complexity.md](../08-Performance-and-Memory/Complexity.md): why a test with ten rows says nothing about growth
-- Planned: NodeTest, Mocking
+- [NodeTest.md](NodeTest.md): how tests run, and what makes a run green by mistake
+- Planned: Mocking
