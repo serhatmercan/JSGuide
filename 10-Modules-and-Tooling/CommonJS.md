@@ -51,8 +51,12 @@ that needs it.
 Node.js finds the names by reading the text: `exports.iPrice = …` is found, `Object.assign()` or a loop is not. A
 named import is a copy from the moment of loading.
 
-**`createRequire(import.meta.url)`** gives an ES module its own `require()`, for example for a package that exists only
-in a form that `import` cannot load.
+**`createRequire(import.meta.url)`** gives an ES module its own `require()`. A CommonJS package does not need it:
+`import` loads that. The cases that remain are:
+
+- a native addon (a `.node` file), which `import` supports only as an experiment
+- a path without its ending, or one that names a folder
+- `require.resolve()` with its option `paths`; to find one file, `import.meta.resolve()` is enough
 
 ## Trade-offs
 
@@ -106,7 +110,8 @@ and `import` ignores `NODE_PATH`.
 - Node.js: [CommonJS modules](https://nodejs.org/api/modules.html), sections on the wrapper, caching, cycles and
   [loading ES modules with `require()`](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require)
 - Node.js: [interoperability with CommonJS](https://nodejs.org/api/esm.html#interoperability-with-commonjs),
-  [`createRequire()`](https://nodejs.org/api/module.html#modulecreaterequirefilename)
+  [`createRequire()`](https://nodejs.org/api/module.html#modulecreaterequirefilename),
+  [module resolution and loading](https://nodejs.org/api/packages.html#module-resolution-and-loading)
 - Node.js Learn: [publishing a package](https://nodejs.org/en/learn/modules/publishing-a-package) (both forms)
 
 ## Related files
