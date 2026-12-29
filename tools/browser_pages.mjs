@@ -83,6 +83,13 @@ function answerShop({ route: sRoute, count: iCount, isWorkerScript: bWorkerScrip
     }
 }
 
+// The second block comment of ImportMaps.js lists the files: address, spaces, text
+function answerFiles({ route: sRoute, source: sSource }) {
+    const [sAddress, sText] = sSource.split("/*")[2].split("*/")[0].split("\n").map((sLine) => sLine.split(/ {2,}/))
+        .find(([sFile]) => sRoute === `GET ${sFile}`) ?? [];
+    return sAddress && [200, sText, sAddress.endsWith(".js") ? "text/javascript" : TEXT];
+}
+
 export const PAGES = {
     "04-Async-and-Concurrency/Promise.js": { html: "<button>Go</button><p></p>", denied: ["geolocation"], prints: 3 },
     "05-Browser-Platform/AJAX.js": { answer: answerPosts },
@@ -113,7 +120,8 @@ export const PAGES = {
     "05-Browser-Platform/WebComponents.js": {},
     "05-Browser-Platform/WebWorkers.js": {},
     "07-Security/XSS.js": {},
-    "08-Performance-and-Memory/LayoutThrashing.js": {}
+    "08-Performance-and-Memory/LayoutThrashing.js": {},
+    "10-Modules-and-Tooling/ImportMaps.js": { html: firstBlockComment, answer: answerFiles }
 };
 
 export const NOT_COVERED = {

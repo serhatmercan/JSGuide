@@ -4,15 +4,15 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **121 example files**, about 21,400 lines of JavaScript, in 10 of 12 planned folders
+- **122 example files**, about 21,500 lines of JavaScript, in 10 of 12 planned folders
   ([Topics Covered](#topics-covered)). **Chapters:** 71.
-- **What runs where:** 89 files run to the end in Node.js, 2 stop there as expected, and 30 need
+- **What runs where:** 89 files run to the end in Node.js, 2 stop there as expected, and 31 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
   compares their `// =>` comments with the real results. `python tools/run_browser_examples.py`
-  does the same for 23 of the 30 browser files in Chrome and Edge
+  does the same for 24 of the 31 browser files in Chrome and Edge
   ([Running Examples](#running-examples)).
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (22.8 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (23.0 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -66,7 +66,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [07-Security](07-Security/README.md) | cross-site scripting, Content Security Policy, framing, CORS, CSRF, token storage, prototype pollution, injection, URL validation, slow regular expressions, passwords, supply chain, Web Crypto, Node.js permissions | 14 |
 | [08-Performance-and-Memory](08-Performance-and-Memory/README.md) | measuring, benchmarking, profiling, engine basics, memory leaks, weak references, long tasks, layout, Web Vitals, HTTP caching, resource loading, long lists, complexity | 13 |
 | 09-Testing | the Node.js test runner, mocks, test design | *planned* |
-| [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, live bindings, cycles, `import()`, CommonJS, `package.json` with `exports` and `imports`, later dependencies and bundling | 4 |
+| [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, live bindings, cycles, `import()`, CommonJS, `package.json` with `exports` and `imports`, import maps, later dependencies and bundling | 5 |
 | 11-TypeScript-Interop | JSDoc types, type stripping, runtime validation | *planned* |
 | [12-Third-Party](12-Third-Party/README.md) | Axios, jQuery, Google Maps *(third-party)* | 3 |
 
@@ -99,11 +99,12 @@ The column "Runs in" in each folder README says where a file runs:
 
 - **One file:** `node 02-Data-and-Collections/Array.js` from the repository root, or open a page that loads the browser file.
 - **All Node.js files:** `python tools/run_examples.py` runs them and compares every `// =>` comment with the real result, except samples marked `e.g.` It uses `node` from the PATH; the environment variable `JSGUIDE_NODE` can list several Node.js binaries instead, separated like PATH.
-- **Browser files:** `python tools/run_browser_examples.py` opens 23 of the 30 browser files in Chrome and Edge and compares their `// =>` comments in the same way. It needs Node.js 24 or later and the installed browsers, no package and no internet connection: a local server answers instead of the demo API. The environment variable `JSGUIDE_BROWSERS` can list the browser binaries, separated like PATH. The runner was tested only on Windows.
+- **Browser files:** `python tools/run_browser_examples.py` opens 24 of the 31 browser files in Chrome and Edge and compares their `// =>` comments in the same way. It needs Node.js 24 or later and the installed browsers, no package and no internet connection: a local server answers instead of the demo API. The environment variable `JSGUIDE_BROWSERS` can list the browser binaries, separated like PATH. The runner was tested only on Windows.
 
 | Files | Chrome 159 and Edge 159 | Firefox 162 |
 |---|---|---|
-| the 23 files that the runner covers | `run_browser_examples.py` | by hand on 2026-12-29, every `// =>` comment compared |
+| 23 of the 24 files that the runner covers | `run_browser_examples.py` | by hand on 2026-12-29, every `// =>` comment compared |
+| `10-Modules-and-Tooling/ImportMaps.js` | `run_browser_examples.py` | only single cases by hand on 2026-12-29: names, folders, scopes, a second map that adds a name, a missing name, a wrong content type |
 | `05-Browser-Platform/WebSocketAndSSE.js`, `12-Third-Party/jQuery.js` | by hand on 2026-12-29, every `// =>` comment compared | the same |
 | `LongLists.js`, `LongTasks.js` and `ResourceLoading.js` in `08-Performance-and-Memory`, the other files marked `Node.js, browser` | run once by hand, only in Chrome | not tested |
 | `10-Modules-and-Tooling/Module.js` | by hand on 2026-12-29 as a module, every `// =>` comment compared | the same |
