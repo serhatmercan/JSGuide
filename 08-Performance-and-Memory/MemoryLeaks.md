@@ -61,7 +61,7 @@ The row knows its parent, and the parent knows all its children.
 | `Map` without a limit | keys from a small, fixed set (languages, units) | grows forever when users choose the keys |
 | `Map` with a limit (LRU) | keys from outside | you have to choose the limit |
 | entries with a life time | data that gets old anyway | needs a check when reading, and a limit as well |
-| `WeakMap` | extra data for objects that others own | only objects as keys, no size, no list |
+| `WeakMap` | extra data for objects that others own | only objects and symbols as keys, no size, no list |
 
 - **Remove by hand or by signal.** One `AbortController` per view removes all its listeners in one call, but
   only those that were added with its signal.

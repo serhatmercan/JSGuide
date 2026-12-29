@@ -195,7 +195,8 @@ function withFile(sName, work) {
 withFile("a.txt", (oFile) => oFile.Name.length);  // => 5
 aSteps.join(", ");                                // => open a.txt, close a.txt
 
-// Primitive Values: Not Allowed, Because They Have No Identity
+// Texts and Numbers: Not Allowed, Because They Have No Identity
+// NOTE: A symbol has one and is allowed since ES2023, but not Symbol.for(): everybody can get that one again.
 function getWeakError(xValue) {
     try {
         new WeakRef(xValue);
@@ -204,5 +205,7 @@ function getWeakError(xValue) {
         return oError.name;
     }
 }
-getWeakError({});      // => none
-getWeakError("text");  // => TypeError
+getWeakError({});                // => none
+getWeakError("text");            // => TypeError
+getWeakError(Symbol("ID"));      // => none
+getWeakError(Symbol.for("ID"));  // => TypeError

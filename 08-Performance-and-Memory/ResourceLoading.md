@@ -28,7 +28,7 @@ Look at the network view of a real page first. Without a file that comes too lat
 | `<script src>` | yes | at once | as in the page |
 | `defer` | no | after the parser | as in the page |
 | `type="module"` | no | after the parser, with its imports | as in the page |
-| `async` | no, except while it runs | as soon as it is there | any |
+| `async`, also with `type="module"` | no, except while it runs | as soon as it is there | any |
 
 A script that you insert with JavaScript behaves like `async`, until you set `oScript.async = false`.
 
@@ -92,7 +92,8 @@ style sheet and the first script needed 300 ms, the other files 30 to 100 ms:
 - **Preload for a file that nobody uses soon.** Chrome writes a warning to the console about three seconds after the
   `load` event.
 - **Preload without `as`, or a font without `crossorigin`.** Nothing is loaded, or the file is loaded twice.
-- **Everything important.** If every picture has `high`, the order is the same as without the attribute.
+- **Everything important.** In our test over HTTP/1.1, `high` on every picture gave the same order as no
+  attribute at all.
 - **`src` before `loading` or `fetchPriority`** in a script. `src` starts the request, the settings come too late.
 - **Lazy pictures without `width` and `height`.** The page jumps when they arrive.
 - **Guessing addresses that change something.** A prefetch is a real `GET` request with cookies. Leave out `/logout` and
