@@ -4,15 +4,15 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **122 example files**, about 21,500 lines of JavaScript, in 10 of 12 planned folders
+- **123 example files**, about 21,500 lines of JavaScript, in 10 of 12 planned folders
   ([Topics Covered](#topics-covered)). **Chapters:** 73.
-- **What runs where:** 89 files run to the end in Node.js, 2 stop there as expected, and 31 need
+- **What runs where:** 90 files run to the end in Node.js, 2 stop there as expected, and 31 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
   compares their `// =>` comments with the real results. `python tools/run_browser_examples.py`
   does the same for 24 of the 31 browser files in Chrome and Edge
   ([Running Examples](#running-examples)).
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (23.4 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (23.7 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -66,7 +66,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [07-Security](07-Security/README.md) | cross-site scripting, Content Security Policy, framing, CORS, CSRF, token storage, prototype pollution, injection, URL validation, slow regular expressions, passwords, supply chain, Web Crypto, Node.js permissions | 14 |
 | [08-Performance-and-Memory](08-Performance-and-Memory/README.md) | measuring, benchmarking, profiling, engine basics, memory leaks, weak references, long tasks, layout, Web Vitals, HTTP caching, resource loading, long lists, complexity | 13 |
 | 09-Testing | the Node.js test runner, mocks, test design | *planned* |
-| [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, live bindings, cycles, `import()`, CommonJS, `package.json` with `exports` and `imports`, import maps, dependencies and the lock file, bundling | 7 |
+| [10-Modules-and-Tooling](10-Modules-and-Tooling/README.md) | ES modules, live bindings, cycles, `import()`, CommonJS, `package.json` with `exports` and `imports`, import maps, dependencies and the lock file, bundling, import attributes | 8 |
 | 11-TypeScript-Interop | JSDoc types, type stripping, runtime validation | *planned* |
 | [12-Third-Party](12-Third-Party/README.md) | Axios, jQuery, Google Maps *(third-party)* | 3 |
 
@@ -108,6 +108,7 @@ The column "Runs in" in each folder README says where a file runs:
 | `05-Browser-Platform/WebSocketAndSSE.js`, `12-Third-Party/jQuery.js` | by hand on 2026-12-29, every `// =>` comment compared | the same |
 | `LongLists.js`, `LongTasks.js` and `ResourceLoading.js` in `08-Performance-and-Memory`, the other files marked `Node.js, browser` | run once by hand, only in Chrome | not tested |
 | `10-Modules-and-Tooling/Module.js` | by hand on 2026-12-29 as a module, every `// =>` comment compared | the same |
+| `10-Modules-and-Tooling/ImportAttributes.js` | by hand on 2026-12-29 as a module, every `// =>` comment compared | only JSON with and without the attribute by hand on 2026-12-29 |
 | `12-Third-Party/Axios.js`, `12-Third-Party/GoogleMap.js` | syntax-checked only, not run | the same |
 
 "By hand" means: with scripts that are not part of this repository. Real clicks and keys, for example Escape, Tab, a middle click or a dropped file, were tested in this way in all three browsers on 2026-12-29, a dropped file only in Chrome and Edge. No file was tested in Safari. Opened by yourself, some files call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.

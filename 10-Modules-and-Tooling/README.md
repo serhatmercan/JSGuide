@@ -11,6 +11,7 @@ How JavaScript files are connected: ES modules, CommonJS and packages.
 | [ImportMaps.js](ImportMaps.js) | names for modules in a page without a build, folders, `scopes`, a second map, `integrity`, wrong content type, limits | Browser | multiple import maps; `integrity` in a map | — |
 | [Dependencies.md](Dependencies.md) | semver ranges, four kinds of dependencies, lock file, `npm install` and `npm ci`, duplicates, `overrides`, updates, choosing a package | — | npm 12 | — |
 | [Bundling.md](Bundling.md) | when a build pays off, tree shaking and what stops it, `sideEffects`, code splitting, hashed names, minified names, targets, libraries | — | Rollup 5.2.1, esbuild 0.28.2 | — |
+| [ImportAttributes.js](ImportAttributes.js) | JSON modules `with { type: "json" }`, why the attribute is a must, one shared object, wrong type, against `JSON.parse()` and `fetch()`, state of CSS and text modules and `import defer` | Node.js, browser | JSON modules, ES2025 | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
