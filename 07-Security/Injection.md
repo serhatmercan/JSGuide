@@ -26,7 +26,7 @@ Look for this problem in every place where a string with outside data goes to:
 |---|---|---|
 | Shell | `execFile()` with a list of arguments, no shell | an input that the program reads as an option |
 | Program options | `--` before the input, or a fixed list of values | harmful, but valid values; programs that do not know `--` |
-| File path | resolve, check with `path.relative()`, open the checked path | a link that is changed between the check and the opening |
+| File path | resolve links, check with `path.relative()`, open the resolved path | a folder on the way that is replaced between the check and the opening |
 | SQL value | placeholder `?` | a user who reads data of others with a valid ID: check the rights too |
 | SQL name, sort direction | choose from a fixed list | a listed column that this user may not see |
 | Query object | check the type (`typeof xID === "string"`) before the query | a text that is valid, but belongs to another user |
@@ -34,6 +34,10 @@ Look for this problem in every place where a string with outside data goes to:
 
 - **Shell:** `exec()` gives the whole text to `/bin/sh` or `cmd.exe`. `execFile()` starts the program directly and gives
   it the arguments as a list, so `&&` has no meaning.
+- **File path:** `realpath()` gives the path without links. Open exactly this path. If you check it and then open the
+  original one, a link that changes in between leads out again. One gap stays: a real folder on the way can be replaced
+  by a link in the same moment. The file functions of Node.js have no option "only below this folder", so nobody else
+  may write there *(own test)*.
 - **SQL:** `prepare()` compiles the statement before the value is there. The value can no longer become a condition.
 - **`node:vm`** separates global variables, not rights. An object that you pass in can lead back to your program. The
   Node.js documentation says not to use it for untrusted code.

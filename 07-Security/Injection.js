@@ -1,7 +1,7 @@
 // VERSION-DEPENDENT: node:sqlite, release candidate (stability 1.2); createTagStore, Node.js 24.9+
 
 import { exec, execFile } from "node:child_process";
-import { mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -60,11 +60,15 @@ isInside("/srv/files", "/srv/files-old/a.txt", path.posix);           // => fals
 isInside("/srv/files", "/srv/files/2026/a.txt", path.posix);          // => true
 isInside("C:\\srv\\files", "D:\\a.txt", path.win32);                  // => false
 
-// Path: Resolve Links First, Then Check, Then Open the Checked Path
+// Path: Resolve Links First, Then Check, Then Open the Same Resolved Path
+// NOTE: The first check refuses "../" before the disk is asked, the second one finds a link that leads out.
+// NOTE: One gap stays: after the check and before the opening, somebody who may write there can replace a folder on the
+//       way by a link. So nobody else may write into this folder.
 async function readInside(sBase, sName) {
     const sRoot = await realpath(sBase);
-    const sTarget = path.resolve(sRoot, sName);
-    if (!isInside(sRoot, sTarget) || !isInside(sRoot, await realpath(sTarget))) {
+    const sAsked = path.resolve(sRoot, sName);
+    const sTarget = isInside(sRoot, sAsked) ? await realpath(sAsked) : sAsked;
+    if (!isInside(sRoot, sTarget)) {
         throw new RangeError("Path is outside the folder");
     }
     return readFile(sTarget, "utf8");
@@ -81,6 +85,18 @@ async function withFolder(useFolder) {
 }
 withFolder((sFolder) => readInside(sFolder, "a.txt"));                                        // => Hello
 withFolder((sFolder) => readInside(sFolder, "../a.txt")).catch((oError) => oError.message);   // => Path is outside the folder
+
+// Path: A Link May Stay Inside, but Not Lead Out
+// NOTE: "junction" is for Windows, where a normal link needs more rights. Other systems ignore the word.
+const readThroughLink = (sLinkTo) => withFolder(async (sFolder) => {
+    const sPublic = path.join(sFolder, "public");
+    await mkdir(path.join(sPublic, "docs"), { recursive: true });
+    await writeFile(path.join(sPublic, "docs", "a.txt"), "Public");
+    await symlink(path.join(sFolder, sLinkTo), path.join(sPublic, "link"), "junction");
+    return readInside(sPublic, "link/a.txt");
+});
+readThroughLink("public/docs");                               // => Public
+readThroughLink(".").catch((oError) => oError.message);       // => Path is outside the folder
 
 // SQL: A Small Database in Memory
 // NOTE: node:sqlite is a release candidate (stability 1.2). Node.js 26.11 renamed DatabaseSync to Database
