@@ -10,6 +10,7 @@ What to test, and how with the tools that belong to Node.js.
 | [Mocking.js](Mocking.js) | injecting first, `mock.fn`, `mock.method`, who restores what, the clock and `Date`, `fetch`, `mock.property`, `mock.module`, the same checks for fake and real part | Node.js | `mock.property()`, Node.js 24.3 | [Mocking.md](Mocking.md) |
 | [AsyncTesting.js](AsyncTesting.js) | forgotten `await`, `t.plan`, events with a time limit, `t.waitFor`, `t.signal`, cancellation, the clock with promises, order without sleeping, open servers, `--test-force-exit` | Node.js | `await test()`, Node.js 24.3 | — |
 | [UnstableTests.js](UnstableTests.js) | order, random values, dates, time zone, language, fixed waits, folder names, ports, repeating until green | Node.js | — | [UnstableTests.md](UnstableTests.md) |
+| [IntegrationTests.js](IntegrationTests.js) | own server on port 0, wrong answers on purpose, no foreign network, a folder for each test, test data, SQLite in memory, rollback after each test, a program in a second process | Node.js | `await test()`, Node.js 24.3; `node:sqlite` release candidate | — |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `—` marks a topic with only a chapter.
 - **Version:** the feature or Node.js version to watch, `—` if there is none.

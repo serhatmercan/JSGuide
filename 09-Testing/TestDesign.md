@@ -126,4 +126,5 @@ Nothing here depends on a version.
 - [Complexity.md](../08-Performance-and-Memory/Complexity.md): why a test with ten rows says nothing about growth
 - [NodeTest.md](NodeTest.md): how tests run, and what makes a run green by mistake
 - [Mocking.md](Mocking.md): replacing a part, and when not to
+- [IntegrationTests.js](IntegrationTests.js): several parts with a real server, folder and database
 - [UnstableTests.md](UnstableTests.md): a test that passes only sometimes
