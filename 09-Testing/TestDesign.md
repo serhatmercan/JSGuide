@@ -74,7 +74,7 @@ first failed one, the others do not run.
 The test pyramid recommends many fast tests and few through the user interface, because those are slow and break easily.
 Its author adds the exception: if the high tests are fast, reliable and cheap to change, you need fewer low ones.
 
-**Test doubles** stand in for a real part. Planned: Mocking.
+**Test doubles** stand in for a real part. How to build them is in [Mocking.md](Mocking.md).
 
 - **Stub:** gives a fixed answer, for example always the same rate.
 - **Spy:** also writes down how it was called, and the test looks at that afterwards.
@@ -125,4 +125,4 @@ Nothing here depends on a version.
 - [DesignPatterns.md](../03-Functions-and-Patterns/DesignPatterns.md): giving a part from outside
 - [Complexity.md](../08-Performance-and-Memory/Complexity.md): why a test with ten rows says nothing about growth
 - [NodeTest.md](NodeTest.md): how tests run, and what makes a run green by mistake
-- Planned: Mocking
+- [Mocking.md](Mocking.md): replacing a part, and when not to

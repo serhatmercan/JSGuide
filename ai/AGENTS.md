@@ -161,6 +161,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `TestDesign.md`: what is worth a test, behaviour instead of steps, names, one reason to fail, values at the limits, kinds of tests and their price, stub, spy, fake and mock, deleting a test
 - `NodeTest.js`: `test`, `describe`, hooks and their order, subtests, `skip`, `todo`, `only`, name filter, files as processes, time limits, exit codes, `run()`, a known bug [`await test()`, Node.js 24.3]; chapter `NodeTest.md`
 - `Assertions.js`: strict against loose, `equal`, `deepEqual`, `partialDeepStrictEqual`, prototypes, `NaN` and `-0`, `throws` and `rejects` with a check, `match`, own messages, snapshots
+- `Mocking.js`: injecting first, `mock.fn`, `mock.method`, who restores what, the clock and `Date`, `fetch`, `mock.property`, `mock.module`, the same checks for fake and real part [`mock.property()`, Node.js 24.3]; chapter `Mocking.md`
 
 ### 10-Modules-and-Tooling
 

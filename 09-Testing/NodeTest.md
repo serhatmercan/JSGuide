@@ -112,4 +112,5 @@ imports changes; in our test a change of `price.js` started only the test file t
 - [ESModules.md](../10-Modules-and-Tooling/ESModules.md): one instance of a module for each process
 - [Process.md](../06-Node/Process.md): exit codes
 - [CodeQuality.md](../10-Modules-and-Tooling/CodeQuality.md): the order in the pipeline
-- Planned: Mocking, AsyncTesting, Coverage
+- [Mocking.md](Mocking.md): replacing functions, the clock and `fetch`
+- Planned: AsyncTesting, Coverage

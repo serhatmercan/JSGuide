@@ -105,4 +105,4 @@ second real case. Changing a function into a class later is a small step.
 - [ProxyReflect.md](ProxyReflect.md): observing without the help of the object
 - [FunctionDesign.md](FunctionDesign.md): parameters, results and side effects
 - [ESModules.md](../10-Modules-and-Tooling/ESModules.md): one instance of a module for the whole program
-- Planned: Mocking in `09` (test doubles for injected helpers)
+- [Mocking.md](../09-Testing/Mocking.md): test doubles for injected helpers

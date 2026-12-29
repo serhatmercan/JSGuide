@@ -127,3 +127,4 @@ parser; when they run, and how to avoid a chain of requests, is in
 - [CommonJS.md](CommonJS.md): the older system, and how both work together
 - [PackageJSON.md](PackageJSON.md): how Node.js finds a package and the format of a file
 - [Bundling.md](Bundling.md): what a build does with the graph
+- [Mocking.md](../09-Testing/Mocking.md): why a test cannot replace an export
