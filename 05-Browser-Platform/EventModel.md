@@ -106,6 +106,7 @@ An own event stays inside a shadow root unless it has `composed: true`. Outside,
 ## Related files
 
 - [Event.js](Event.js): adding and removing listeners
+- [WebComponents.md](WebComponents.md): events that leave a component
 - [EventEmitter.js](../06-Node/EventEmitter.js): events in Node.js, and `EventTarget` there
 - [HigherOrderFunctions.md](../03-Functions-and-Patterns/HigherOrderFunctions.md): fewer calls for input and scroll
   events

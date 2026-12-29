@@ -123,6 +123,7 @@ Speed is no reason against private members. V8 had a slower way for them before 
 - [Class.js](Class.js), [OOP.js](OOP.js): the basic syntax
 - [ThisBinding.md](ThisBinding.md): arrow functions as fields
 - [Prototypes.md](Prototypes.md): what `extends` connects
+- [WebComponents.md](../05-Browser-Platform/WebComponents.md): classes as elements of a page
 - [WeakReferences.md](../08-Performance-and-Memory/WeakReferences.md): data for objects that you did not create
 - [ProxyReflect.md](ProxyReflect.md): why private members fail behind a proxy
 - [DesignPatterns.md](DesignPatterns.md): when a class is worth it, and when a function is enough
