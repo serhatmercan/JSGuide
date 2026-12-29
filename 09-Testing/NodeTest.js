@@ -42,12 +42,6 @@ await test("gives a discount from 100 on", () => {
     assert.equal(getPrice(100), 90);
 });  // => undefined
 
-// Exit Code: One Failed Test Is Enough for 1
-runTests(`
-    test("adds", () => assert.equal(1 + 1, 2));
-    test("rounds", () => assert.equal(Math.round(1.4), 2));
-`);  // => ok: adds, not ok: rounds, exit code 1
-
 // Result as a Value: run() Reports Each Test as an Object
 // NOTE: run() does not set the exit code after a failure. A script of your own has to do it.
 async function getResults(sText) {
@@ -82,23 +76,6 @@ await describe("cart", () => {
 });
 aHooks.join(", ");  // => before, beforeEach, adds, afterEach, beforeEach, removes, afterEach, after
 
-// Hook That Fails: before() Stops the Whole Suite
-runTests(`
-    describe("cart", () => {
-        before(() => { throw new Error("no database"); });
-        test("adds", () => {});
-        test("removes", () => {});
-    });
-`);  // => not ok: adds, not ok: removes, not ok: cart, exit code 1
-
-// Hook That Fails: afterEach() Makes a Good Test Red
-runTests(`
-    describe("cart", () => {
-        afterEach(() => { throw new Error("cannot delete the file"); });
-        test("adds", () => assert.equal(1 + 1, 2));
-    });
-`);  // => not ok: adds, not ok: cart, exit code 1
-
 // Subtest w/ await: The Next Line Waits
 const aWithAwait = [];
 await test("order with await", async (t) => {
@@ -123,35 +100,95 @@ await test("order without await", (t) => {
 });
 aWithoutAwait;  // => ["next line", "saved"]
 
-// Subtest That Fails: The Parent Fails, Too
-runTests(`
-    test("cart", async (t) => {
-        await t.test("adds", () => {});
-        await t.test("removes", () => assert.fail());
+// Known Bug: The Test Is Green as Long as the Bug Exists, and Red after the Repair
+// NOTE: test.expectFailure() needs Node.js 24.14. Before, assert.throws() says nearly the same.
+const getKnownBug = (sName, sCheck) => (test.expectFailure
+    ? `test.expectFailure("${sName}", () => ${sCheck});`
+    : `test("${sName}", () => assert.throws(() => ${sCheck}));`);
+
+// Failures: Each of Them Is Enough for Exit Code 1
+// NOTE: before() that fails stops the whole suite, afterEach() that fails makes a good test red. A subtest that fails
+//       makes its parent red. Tests of one file see the same variables, so "starts empty" finds the pen.
+const sFailures = runTests(`
+    test("adds", () => assert.equal(1 + 1, 2));
+    test("rounds", () => assert.equal(Math.round(1.4), 2));
+
+    describe("suite with before", () => {
+        before(() => { throw new Error("no database"); });
+        test("first", () => {});
+        test("second", () => {});
     });
-`);  // => ok: adds, not ok: removes, not ok: cart, exit code 1
-
-// Skip and Todo w/ a Reason: skip Does Not Run, todo Runs and May Fail
-runTests(`
-    test("prints", { skip: "no printer" }, () => assert.fail());
-    test("rounds", { todo: "half a cent" }, () => assert.fail());
-`);  // => ok: prints # SKIP no printer, not ok: rounds # TODO half a cent, exit code 0
-
-// Trap: t.skip() Does Not End the Test, and a Failure Behind It Does Not Count
-// NOTE: Write return t.skip("no printer").
-runTests(`
-    test("prints", (t) => {
-        t.skip("no printer");
-        assert.fail();
+    describe("suite with afterEach", () => {
+        afterEach(() => { throw new Error("cannot delete the file"); });
+        test("good test", () => assert.equal(1 + 1, 2));
     });
-`);  // => not ok: prints # SKIP no printer, exit code 0
+    test("parent", async (t) => {
+        await t.test("good child", () => {});
+        await t.test("bad child", () => assert.fail());
+    });
 
-// Trap: only Has No Effect w/out the Flag
+    const aCart = [];
+    test("puts a pen", () => assert.equal(aCart.push("pen"), 1));
+    test("starts empty", () => assert.equal(aCart.length, 0));
+
+    ${getKnownBug("known bug after the repair", `assert.equal((1.5).toFixed(0), "2")`)}
+`);
+sFailures.replace(" # EXPECTED FAILURE", "").split(", ").join("\n");
+// => Report
+/*
+ok: adds
+not ok: rounds
+not ok: first
+not ok: second
+not ok: suite with before
+not ok: good test
+not ok: suite with afterEach
+ok: good child
+not ok: bad child
+not ok: parent
+ok: puts a pen
+not ok: starts empty
+not ok: known bug after the repair
+exit code 1
+*/
+
+// Green by Design or by Mistake: Nothing Here Changes Exit Code 0
+// NOTE: skip does not run, todo runs and may fail. t.skip() does not end the test, and a failure behind it does not
+//       count: write return t.skip("no printer"). only has no effect without its flag.
+// NOTE: A time limit cannot interrupt a loop, so "counts" passes after 200 ms. A loop that never ends is not stopped at
+//       all, and the run hangs. Then only a limit from outside helps, such as the one of the pipeline.
 const sOnly = `
     test.only("adds", () => {});
     test("removes", () => {});
 `;
-runTests(sOnly);                 // => ok: adds, ok: removes, exit code 0
+const sGreen = runTests(`
+    test("skip", { skip: "no printer" }, () => assert.fail());
+    test("todo", { todo: "half a cent" }, () => assert.fail());
+    test("t.skip", (t) => {
+        t.skip("no printer");
+        assert.fail();
+    });
+    ${sOnly}
+    test("counts", { timeout: 20 }, () => {
+        const iEnd = Date.now() + 200;
+        while (Date.now() < iEnd);
+    });
+    ${getKnownBug("known bug", `assert.equal((1.005).toFixed(2), "1.01")`)}
+`);
+sGreen.replace(" # EXPECTED FAILURE", "").split(", ").join("\n");
+// => Report
+/*
+ok: skip # SKIP no printer
+not ok: todo # TODO half a cent
+not ok: t.skip # SKIP no printer
+ok: adds
+ok: removes
+ok: counts
+ok: known bug
+exit code 0
+*/
+
+// only w/ Its Flag
 runTests(sOnly, "--test-only");  // => ok: adds, exit code 0
 
 // Name Filter: A Regular Expression for Tests and Suites
@@ -200,13 +237,6 @@ runTests(oCounted, ...aMinimum);                                 // => ok: adds,
 runTests(oCounted, ...aMinimum, "tests/**/*.test.js");           // => exit code 1
 runTests(oCounted, ...aMinimum, "--test-name-pattern=remvoes");  // => ok: cart.test.js, exit code 1
 
-// Shared State: Tests of One File See the Same Variables
-runTests(`
-    const aCart = [];
-    test("adds", () => assert.equal(aCart.push("pen"), 1));
-    test("starts empty", () => assert.equal(aCart.length, 0));
-`);  // => ok: adds, not ok: starts empty, exit code 1
-
 // Files: Each One Has Its Own Process, So globalThis Is Not Shared
 const sCount = `
     globalThis.iFiles = (globalThis.iFiles ?? 0) + 1;
@@ -223,29 +253,10 @@ runTests(`
     test("adds", () => {});
 `, "--test-timeout=200");  // => not ok: loads, ok: adds, exit code 1
 
-// Trap: A Time Limit Cannot Interrupt a Loop, and the Slow Test Passes
-// NOTE: A loop that never ends is not stopped at all, and the run hangs. Then only a limit from outside helps, such as
-//       the one of the pipeline.
-runTests(`
-    test("counts", { timeout: 20 }, () => {
-        const iEnd = Date.now() + 200;
-        while (Date.now() < iEnd);
-    });
-`);  // => ok: counts, exit code 0
-
 // Trap: process.exit(0) in the Code Hides All Tests of the File
 runTests(`
     test("imports", () => process.exit(0));
     test("rounds", () => assert.fail());
 `);  // => ok: cart.test.js, exit code 0
-
-// Known Bug: The Test Is Green as Long as the Bug Exists, and Red after the Repair
-// NOTE: test.expectFailure() needs Node.js 24.14. Before, assert.throws() says nearly the same.
-const getKnownBug = (sCheck) => (test.expectFailure
-    ? `test.expectFailure("rounds half a cent", () => ${sCheck});`
-    : `test("rounds half a cent", () => assert.throws(() => ${sCheck}));`);
-const runKnownBug = (sCheck) => runTests(getKnownBug(sCheck)).replace(" # EXPECTED FAILURE", "");
-runKnownBug(`assert.equal((1.005).toFixed(2), "1.01")`);  // => ok: rounds half a cent, exit code 0
-runKnownBug(`assert.equal((1.5).toFixed(0), "2")`);       // => not ok: rounds half a cent, exit code 1
 
 // More: ./Assertions.js for the comparisons
