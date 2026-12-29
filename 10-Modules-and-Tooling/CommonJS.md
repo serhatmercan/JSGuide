@@ -114,4 +114,5 @@ and `import` ignores `NODE_PATH`.
 - [ESModules.md](ESModules.md): live bindings, order and cycles there
 - [ThisBinding.md](../03-Functions-and-Patterns/ThisBinding.md): `this` at the top of a file
 - [Fundamentals.js](../01-Language-Core/Fundamentals.js): a CommonJS file where `this` surprises
-- Planned: PackageJSON, Publishing
+- [PackageJSON.md](PackageJSON.md): `type`, `exports` and conditions
+- Planned: Publishing

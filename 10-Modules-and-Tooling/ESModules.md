@@ -123,4 +123,5 @@ parser; when they run, and how to avoid a chain of requests, is in
 - [Process.md](../06-Node/Process.md): exit codes, also 13
 - [ResourceLoading.js](../08-Performance-and-Memory/ResourceLoading.js): a loader for `import()` that asks only once
 - [CommonJS.md](CommonJS.md): the older system, and how both work together
-- Planned: PackageJSON, Bundling
+- [PackageJSON.md](PackageJSON.md): how Node.js finds a package and the format of a file
+- Planned: Bundling

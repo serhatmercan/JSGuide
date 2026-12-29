@@ -7,6 +7,7 @@ How JavaScript files are connected: ES modules, CommonJS and packages.
 | [Module.js](Module.js) | short syntax: named, renamed, namespace and default `import` and `export`, `import()`, `globalThis` | Node.js, browser | ES2020 | — |
 | [ESModules.js](ESModules.js) | live bindings, order, cycles, one instance per address, barrel files, `import()` that fails, `import.meta`, top-level `await` | Node.js | top-level `await`; `import.meta.main`, Node.js 24.2 | [ESModules.md](ESModules.md) |
 | [CommonJS.cjs](CommonJS.cjs) | `require`, `module.exports`, cache, cycles, `require()` of an ES module, named imports from CommonJS, `createRequire`, a package in both forms | Node.js | — | [CommonJS.md](CommonJS.md) |
+| [PackageJSON.js](PackageJSON.js) | `type` and file endings, `exports`, conditions, `imports` with `#`, self-reference, `engines`, `node --run` | Node.js | — | [PackageJSON.md](PackageJSON.md) |
 
 - **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
   as expected, `Browser` means it needs a page.
