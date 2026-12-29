@@ -96,12 +96,15 @@ JSDoc comments *(TypeScript documentation, not tested here)*. Planned: JSDoc typ
 
 **An old project,** step by step:
 
-1. Format everything once, in a commit of its own that changes nothing else. Write its hash into
-   `.git-blame-ignore-revs` *(team advice)*.
+1. Format everything once, in a commit of its own that changes nothing else *(team advice)*. Write its hash into
+   `.git-blame-ignore-revs`, so that `git blame` skips it. Git 2.43 read the file only after
+   `git config blame.ignoreRevsFile .git-blame-ignore-revs` (own test). The documentation of Git 2.98 calls it a
+   default, that of 2.56 does not yet.
 2. Switch on the recommended rules. `eslint --suppress-all` writes the present errors into `eslint-suppressions.json`.
    After that the exit code was 0, and a new `==` in another file was an error.
 3. In a file from that list one mistake more shows **all** of its errors. One mistake less ends with exit code 2, until
-   `--prune-suppressions` cleans the list. So it can only get shorter.
+   `--prune-suppressions` cleans the list. But a second `--suppress-all` simply adds the new errors, and the exit code
+   is 0 again. So the list gets shorter only as long as nobody does that: look at its changes in every review.
 4. Add one rule at a time, and repair what it finds in its own commit *(team advice)*.
 
 **The order** *(team advice)*: the editor formats when you save and shows the linter while you write. In the pipeline
@@ -130,6 +133,7 @@ the rest.
   [suppressions](https://eslint.org/docs/latest/use/suppressions),
   [require-atomic-updates](https://eslint.org/docs/latest/rules/require-atomic-updates)
 - Prettier: [linters](https://prettier.io/docs/integrating-with-linters), [hooks](https://prettier.io/docs/precommit)
+- Git: [git blame](https://git-scm.com/docs/git-blame) (`--ignore-revs-file`, `blame.ignoreRevsFile`)
 - TypeScript: [checking JavaScript](https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html)
 
 ## Related files
