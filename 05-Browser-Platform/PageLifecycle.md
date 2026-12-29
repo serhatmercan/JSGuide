@@ -50,6 +50,7 @@ about one second.
 | a listener for `unload` | kept, the listener does not run | not kept |
 | the header `Cache-Control: no-store` (no cookies in the test) | kept | not kept |
 | an open WebSocket | kept, the socket is closed | not kept |
+| an open `EventSource` | kept, events go on after the return | not kept |
 | a running `fetch()`, or a Web Lock that it holds | kept | not kept |
 | `beforeunload`, an IndexedDB connection, a `BroadcastChannel`, a worker | kept | kept |
 
@@ -76,8 +77,8 @@ tools of Chrome.
 - **A listener for `unload`.** In Chrome and Edge it does not run any more, in Firefox it costs the cache. Take
   `pagehide`, and look for libraries that still use it.
 - **Closing only at `pagehide`.** web.dev recommends to close connections there. In Firefox 162 this was too late for a
-  running `fetch()`, a held lock and an open WebSocket: the page was not kept (own test). Hold them only as long as
-  necessary.
+  running `fetch()`, a held lock, an open WebSocket and an open `EventSource`: the page was not kept (own test). Hold
+  them only as long as necessary.
 - **A `beforeunload` listener that is always there.** Add it with the first unsaved change, and remove it after saving.
 - **An own text for the question.** The browser shows its own. Without a click or a key in the page it does not ask.
 - **Page views counted only at the start.** A return from the cache is not counted. Listen to `pageshow`.
@@ -112,5 +113,6 @@ tools of Chrome.
 - [WebVitals.md](../08-Performance-and-Memory/WebVitals.md): what to measure and send
 - [FetchAdvanced.md](FetchAdvanced.md): `keepalive` and its limit
 - [CrossContext.js](CrossContext.js): locks and channels between tabs
+- [WebSocketAndSSE.js](WebSocketAndSSE.js): connections that have to end and start again
 - [TokenStorage.md](../07-Security/TokenStorage.md): what does not belong in the storage of the page
 - [Process.md](../06-Node/Process.md): the end of a Node.js process

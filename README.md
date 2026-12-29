@@ -4,14 +4,14 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **110 example files**, about 17,800 lines of JavaScript, in 10 of 12 planned folders
+- **111 example files**, about 18,100 lines of JavaScript, in 10 of 12 planned folders
   ([Topics Covered](#topics-covered)). **Chapters:** 66.
-- **What runs where:** 86 files run to the end in Node.js, 2 stop there as expected, and 22 need
+- **What runs where:** 86 files run to the end in Node.js, 2 stop there as expected, and 23 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
   compares their `// =>` comments with the real results. Most browser files were run in a real
   browser, too ([Running Examples](#running-examples)).
-- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (20.9 KB) maps topics to files and names the
+- **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (21.2 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
 - **Conventions** for folders, chapters, file names and comments: [CLAUDE.md](CLAUDE.md).
@@ -60,7 +60,7 @@ The conventions are in [CLAUDE.md](CLAUDE.md).
 | [02-Data-and-Collections](02-Data-and-Collections/README.md) | arrays, objects, `Map`, `Set`, strings, numbers, dates, regular expressions, property descriptors, copying array methods, sorting, cloning, JSON, floating point and `BigInt`, Unicode, advanced patterns, `Intl`, `Temporal`, typed arrays | 20 |
 | [03-Functions-and-Patterns](03-Functions-and-Patterns/README.md) | functions, `this`, prototypes, classes, private members, memoization, debounce and throttle, symbols, iterators, generators, proxies, design patterns, recursion, function design | 15 |
 | [04-Async-and-Concurrency](04-Async-and-Concurrency/README.md) | event loop, promises and combinators, `async` / `await`, errors, cancellation, concurrency limits, async iteration, web streams, shared memory, timers | 10 |
-| [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events and delegation, observers, storage, `fetch` and its options, page lifecycle, workers, messages and locks between tabs, service workers | 13 |
+| [05-Browser-Platform](05-Browser-Platform/README.md) | DOM, events and delegation, observers, storage, `fetch` and its options, page lifecycle, workers, messages and locks between tabs, service workers, live connections | 14 |
 | [06-Node](06-Node/README.md) | processes, events, the event loop, files, streams, buffers, HTTP servers, HTTP clients, worker threads, child processes, SQLite, command line, request context, diagnostics | 14 |
 | [07-Security](07-Security/README.md) | cross-site scripting, Content Security Policy, framing, CORS, CSRF, token storage, prototype pollution, injection, URL validation, slow regular expressions, passwords, supply chain, Web Crypto, Node.js permissions | 14 |
 | [08-Performance-and-Memory](08-Performance-and-Memory/README.md) | measuring, benchmarking, profiling, engine basics, memory leaks, weak references, long tasks, layout, Web Vitals, HTTP caching, resource loading, long lists, complexity | 13 |

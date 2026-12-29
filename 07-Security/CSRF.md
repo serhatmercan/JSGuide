@@ -97,4 +97,5 @@ default may still send a new cookie with a `POST` for about two minutes.
 - [CORS.md](CORS.md): who may read the response
 - [Framing.md](Framing.md): your page in a foreign frame, where the user clicks without knowing it
 - [AJAX.js](../05-Browser-Platform/AJAX.js), [Http.js](../05-Browser-Platform/Http.js): requests from the page
+- [WebSocketAndSSE.js](../05-Browser-Platform/WebSocketAndSSE.js): a WebSocket needs the check of `Origin`, too
 - [HttpServer.md](../06-Node/HttpServer.md): methods, status codes and errors of a server
