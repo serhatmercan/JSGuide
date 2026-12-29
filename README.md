@@ -9,8 +9,9 @@ Personal Notes, Practical Examples & JavaScript Reference
 - **What runs where:** 86 files run to the end in Node.js, 2 stop there as expected, and 30 need
   a browser ([Running Examples](#running-examples)).
 - **Tested:** `python tools/run_examples.py` runs the Node.js files with Node.js 24 and 26 and
-  compares their `// =>` comments with the real results. Most browser files were run in a real
-  browser, too ([Running Examples](#running-examples)).
+  compares their `// =>` comments with the real results. `python tools/run_browser_examples.py`
+  does the same for 23 of the 30 browser files in Chrome and Edge
+  ([Running Examples](#running-examples)).
 - **AI entry file:** [ai/AGENTS.md](ai/AGENTS.md) (22.2 KB) maps topics to files and names the
   labels an assistant must respect; `python tools/build_agents_map.py --check` keeps it current
   ([For AI Assistants](#for-ai-assistants)).
@@ -47,7 +48,7 @@ NN-Area/
   Topic.js    examples with "// => " results
   Topic.md    chapter, only where the why matters
 ai/           entry file for AI assistants, generated
-tools/        generator and example runner (Python, standard library)
+tools/        generator and example runners (Python standard library, Node.js without packages)
 ```
 
 The conventions are in [CLAUDE.md](CLAUDE.md).
@@ -98,16 +99,16 @@ The column "Runs in" in each folder README says where a file runs:
 
 - **One file:** `node 02-Data-and-Collections/Array.js` from the repository root, or open a page that loads the browser file.
 - **All Node.js files:** `python tools/run_examples.py` runs them and compares every `// =>` comment with the real result, except samples marked `e.g.` It uses `node` from the PATH; the environment variable `JSGUIDE_NODE` can list several Node.js binaries instead, separated like PATH.
-- **Browser files:** `run_examples.py` does not run them. They were tested by hand-started scripts:
+- **Browser files:** `python tools/run_browser_examples.py` opens 23 of the 30 browser files in Chrome and Edge and compares their `// =>` comments in the same way. It needs Node.js 24 or later and the installed browsers, no package and no internet connection: a local server answers instead of the demo API. The environment variable `JSGUIDE_BROWSERS` can list the browser binaries, separated like PATH. The runner was tested only on Windows.
 
-| Files | Tested in |
-|---|---|
-| `05-Browser-Platform`, `12-Third-Party/jQuery.js` | Chrome 159, Edge 159 and Firefox 162, with every `// =>` comment compared, except samples marked `e.g.` |
-| `07-Security/XSS.js`, the browser files of `08-Performance-and-Memory`, all files marked `Node.js, browser` | Chrome 159, run once |
-| `04-Async-and-Concurrency/Promise.js` | Chrome 159, Edge 159 and Firefox 162, run once with and without a position |
-| `12-Third-Party/Axios.js`, `12-Third-Party/GoogleMap.js` | syntax-checked only, not run |
+| Files | Chrome 159 and Edge 159 | Firefox 162 |
+|---|---|---|
+| the 23 files that the runner covers | `run_browser_examples.py` | by hand on 2026-12-29, every `// =>` comment compared |
+| `05-Browser-Platform/WebSocketAndSSE.js`, `12-Third-Party/jQuery.js` | by hand on 2026-12-29, every `// =>` comment compared | the same |
+| `LongLists.js`, `LongTasks.js` and `ResourceLoading.js` in `08-Performance-and-Memory`, all files marked `Node.js, browser` | run once by hand, only in Chrome | not tested |
+| `12-Third-Party/Axios.js`, `12-Third-Party/GoogleMap.js` | syntax-checked only, not run | the same |
 
-  No file was tested in Safari, and only the files in the rows that name it were tested in Firefox. Some files call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
+"By hand" means: with scripts that are not part of this repository. Real clicks and keys, for example Escape, Tab, a middle click or a dropped file, were tested in this way in all three browsers on 2026-12-29, a dropped file only in Chrome and Edge. No file was tested in Safari. Opened by yourself, some files call the public demo API `jsonplaceholder.typicode.com` and need an internet connection.
 
 ## For AI Assistants
 

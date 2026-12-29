@@ -45,8 +45,9 @@ Open the page from a local server, for example under `127.0.0.1`. What a file ne
 - **A second page on another port, its text is at the top:** `CrossContext.js`
 - **The public demo API** `jsonplaceholder.typicode.com`: `AJAX.js`, `Http.js`
 
-**Tested** in Chrome 159, Edge 159 and Firefox 162: each file runs to its end, and its `// =>` comments match the
-results, except samples marked `e.g.`, which are not compared. A local server stood in for the demo API. Safari was not
-tested. `run_examples.py` does not run these files.
+**Tested:** `python tools/run_browser_examples.py` runs these files in Chrome and Edge, except `WebSocketAndSSE.js`, and
+compares their `// =>` comments with the real results. The same comparison in Firefox 162, `WebSocketAndSSE.js`, and
+real clicks and keys were tested by hand on 2026-12-29. In Firefox one result of `FetchAdvanced.js` (`keepalive`) can
+differ from run to run. Safari was not tested. Details: [Running Examples](../README.md#running-examples).
 
 Back to the [overview](../README.md#topics-covered).

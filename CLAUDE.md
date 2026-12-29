@@ -9,7 +9,7 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
 - Personal, example-driven JavaScript reference up to senior level: short
   snippets, one topic per file, plus a chapter where the reasons matter. A
   reference, not a runnable project; add no `package.json`, build, linter
-  config or test setup. The one exception is `tools/run_examples.py`.
+  config or test setup. The exceptions are the two example runners in `tools/`.
 - Covers the language, browser APIs, Node.js, security, performance,
   testing, modules and interop with TypeScript. Third-party libraries and
   APIs (Axios, jQuery, Google Maps) are marked *(third-party)*. UI5-specific
@@ -27,10 +27,11 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   `07` security, `08` performance, `09` testing, `10` modules, `11`
   TypeScript, `12` third-party. No subfolders. Create a folder with its
   first topic. The only other folders are `ai/` (entry file for AI
-  assistants) and `tools/` (its generator and the example runner, Python
-  standard library plus one Node.js hook).
+  assistants) and `tools/` (its generator and the two example runners, Python
+  standard library plus Node.js scripts without packages).
 - Each folder has a `README.md`: title `# NN — Title` (em dash), one
-  sentence, then the table `File | Covers | Runs in | Version | Chapter`.
+  sentence (folder 05 also names the order of its rows), then the table
+  `File | Covers | Runs in | Version | Chapter`, the only table in the file.
   "Runs in" is exactly `Node.js`, `Node.js, stops`, `Browser` or
   `Node.js, browser` (checked in both). `—` marks an empty cell. A topic with
   only a chapter has `[Topic.md](Topic.md)` under File and `—` under Runs in
@@ -119,6 +120,18 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   `// STOPS IN NODE.JS: ReferenceError: alert is not defined`.
 - In a file whose first line says `Node.js 26+` or `Node.js 24.5+`, older
   versions are skipped.
+
+## Browser example runner
+- `python tools/run_browser_examples.py` does the same in Chrome and Edge for
+  the browser files listed under `PAGES` in `tools/browser_pages.mjs`. It must
+  pass in both before a commit that touches such a file. `JSGUIDE_BROWSERS` can
+  list other browser binaries; never write a machine path into the repository.
+- A new browser file gets an entry under `PAGES`, with the HTML and the server
+  answers it needs, or under `NOT_COVERED` with the reason.
+- The runner has no clicks and no keys, and Firefox is not covered. Test both by
+  hand, and write date and version into "Running Examples" of the root README.
+- A result must not depend on a fixed waiting time: wait for the event or for
+  the next picture (`requestAnimationFrame`).
 
 ## Versions and sources
 - A file that needs a feature newer than Node.js 24 or not yet widely
