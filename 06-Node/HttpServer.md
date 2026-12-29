@@ -119,4 +119,5 @@ of them limits your own work. For that, use `AbortSignal.timeout()` on the calls
 - [AsyncContext.md](AsyncContext.md): a request ID in every log line
 - [IntegrationTests.js](../09-Testing/IntegrationTests.js): a server on a free port for each test
 - [UnstableTests.md](../09-Testing/UnstableTests.md): why an example here no longer waits a fixed time
+- [RuntimeValidation.md](../11-TypeScript-Interop/RuntimeValidation.md): checking the body of a request
 - [HttpClient.js](HttpClient.js): the other side, reused connections and the reset at the end of `keepAliveTimeout`

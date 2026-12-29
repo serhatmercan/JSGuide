@@ -2,6 +2,10 @@
 
 Types for people who write JavaScript: checking without a build, running `.ts` in Node.js, and data that no type checks.
 
+The rows are the reading order. Begin with the first two: what Node.js does with types, and what no type can do. Then
+`JsDocTypes.js` for a project that stays JavaScript, and `Narrowing.ts` for everybody who writes types.
+`Declarations.md` is for a package that others use, `Migration.md` for a project that shall move.
+
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
 | [TypeStripping.ts](TypeStripping.ts) | what Node.js removes, no type check, line and column, `private`, syntax that does not run and what to write instead, imports with `.ts`, `import type`, `tsconfig.json`, packages | Node.js | stable since Node.js 24.12 | [TypeStripping.md](TypeStripping.md) |

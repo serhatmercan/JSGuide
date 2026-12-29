@@ -143,3 +143,4 @@ the rest.
 - [NodeTest.md](../09-Testing/NodeTest.md): tests and their exit code
 - [Coverage.md](../09-Testing/Coverage.md): what the tests reach
 - [JsDocTypes.md](../11-TypeScript-Interop/JsDocTypes.md): types in comments, checked without a build
+- [Migration.md](../11-TypeScript-Interop/Migration.md): from JavaScript to TypeScript in small steps

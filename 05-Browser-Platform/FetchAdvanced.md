@@ -111,4 +111,5 @@ The options that change what is sent or what you get:
 - [WebStreams.md](../04-Async-and-Concurrency/WebStreams.md): reading a body in parts, and backpressure
 - [CORS.md](../07-Security/CORS.md): what the server must allow for `include`
 - [HttpCaching.md](../08-Performance-and-Memory/HttpCaching.md): the headers behind the `cache` option
+- [RuntimeValidation.md](../11-TypeScript-Interop/RuntimeValidation.md): checking the data of an answer
 - [HttpClient.js](../06-Node/HttpClient.js): requests in Node.js
