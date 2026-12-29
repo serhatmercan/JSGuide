@@ -104,3 +104,4 @@ This is what Chrome 159 did with a test page (own test, 2026-12-23):
 ## Related files
 
 - [XSS.md](XSS.md): the first line of defence
+- [ImportMaps.js](../10-Modules-and-Tooling/ImportMaps.js): an import map is an inline script, too

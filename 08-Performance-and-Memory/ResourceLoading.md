@@ -141,3 +141,4 @@ style sheet and the first script needed 300 ms, the other files 30 to 100 ms:
 - [Observers.js](../05-Browser-Platform/Observers.js): loading before an element comes into view
 - [ServiceWorker.md](../05-Browser-Platform/ServiceWorker.md): answers without a network
 - [Bundling.md](../10-Modules-and-Tooling/Bundling.md): code splitting
+- [ImportMaps.js](../10-Modules-and-Tooling/ImportMaps.js): modules in a page without a build

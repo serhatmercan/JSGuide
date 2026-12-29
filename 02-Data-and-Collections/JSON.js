@@ -156,3 +156,5 @@ Object.assign({}, oInput).Admin;        // => true (the assignment has set the p
 ({ ...oInput }).Admin;                  // => undefined
 // NOTE: Valid JSON is not yet valid data. Limits for input from outside are in 07, schemas in RuntimeValidation
 // (planned, 11).
+
+// More: ./ImportAttributes.js in 10-Modules-and-Tooling (import a JSON file)

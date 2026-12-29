@@ -104,4 +104,5 @@ second real case. Changing a function into a class later is a small step.
 - [EventEmitter.js](../06-Node/EventEmitter.js): the observer of Node.js
 - [ProxyReflect.md](ProxyReflect.md): observing without the help of the object
 - [FunctionDesign.md](FunctionDesign.md): parameters, results and side effects
+- [ESModules.md](../10-Modules-and-Tooling/ESModules.md): one instance of a module for the whole program
 - Planned: Mocking in `09` (test doubles for injected helpers)

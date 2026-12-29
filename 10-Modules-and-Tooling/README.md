@@ -1,6 +1,6 @@
 # 10 — Modules and Tooling
 
-How JavaScript files are connected: ES modules, CommonJS and packages.
+How JavaScript files are connected, installed, built and published.
 
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
@@ -17,10 +17,17 @@ How JavaScript files are connected: ES modules, CommonJS and packages.
 | [Workspaces.md](Workspaces.md) | several packages in one repository, links, one lock file, imports that are not declared, own names and the public registry, scripts and their order | — | npm 11.6 | — |
 | [Publishing.md](Publishing.md) | what gets into a package, breaking changes that are often missed, pre-releases and tags, deprecating, limits of unpublish, a list before a release | — | npm 11.6 | — |
 
-- **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Node.js, stops` means it stops there
-  as expected, `Browser` means it needs a page.
-- **Version:** the ECMAScript edition to watch, `—` if there is none.
+- **Runs in:** `Node.js` means checked with Node.js 24 and 26, `Browser` means it needs a page, `Node.js, browser`
+  means checked in both, `—` marks a topic with only a chapter.
+- **Version:** the edition, feature or tool version to watch, `—` if there is none.
 - **Chapter:** the text that explains the why, `—` if there is none.
+
+**Reading order:**
+
+1. How files are connected: `Module.js`, `ESModules`, `CommonJS`, `PackageJSON`, `ImportAttributes.js`.
+2. Working with packages: `Dependencies`, then `Workspaces` and `Publishing` if you need them.
+3. For a page: `ImportMaps.js` without a build, `Bundling` and `SourceMaps.js` with one.
+4. `CodeQuality` fits at any time.
 
 `Module.js` is an ES module. Node.js detects the module syntax; in a page, load it with `<script type="module">`.
 
