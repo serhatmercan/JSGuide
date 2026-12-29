@@ -100,6 +100,7 @@ Look for this problem in every place where a string with outside data goes to:
 ## Related files
 
 - [XSS.md](XSS.md): the same problem in HTML
+- [Forms.js](../05-Browser-Platform/Forms.js): checks in the page help the user, they protect nothing
 - [ChildProcess.js](../06-Node/ChildProcess.js): all ways to start a program
 - [Sqlite.js](../06-Node/Sqlite.js): transactions, types and constraints
 - Planned: RuntimeValidation
