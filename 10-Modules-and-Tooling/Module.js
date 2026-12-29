@@ -1,5 +1,5 @@
 // Load a Module in HTML
-// NOTE: No defer is needed: a module always waits until the page has been parsed.
+// NOTE: No defer is needed: a module waits until the page has been parsed. Only w/ async does it run earlier.
 // <script type="module" src="./Module.js"></script>
 
 // Import from Another File

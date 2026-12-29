@@ -61,9 +61,9 @@ started.
 do not depend on it go on. If the promise is rejected, no importer runs.
 
 **In the browser** the address is asked for exactly as written, so the file ending belongs to it. The server must send a
-JavaScript content type, and a module from another origin needs [CORS](../07-Security/CORS.md). Modules never stop the
-parser; when they run, and how to avoid a chain of requests, is in
-[ResourceLoading.md](../08-Performance-and-Memory/ResourceLoading.md).
+JavaScript content type, and a module from another origin needs [CORS](../07-Security/CORS.md). A module does not
+stop the parser while it loads. It runs after the page has been parsed, or with `async` as soon as it is there. How to
+avoid a chain of requests is in [ResourceLoading.md](../08-Performance-and-Memory/ResourceLoading.md).
 
 ## Trade-offs
 
