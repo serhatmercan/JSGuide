@@ -189,6 +189,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 
 - `TypeStripping.ts`: what Node.js removes, no type check, line and column, `private`, syntax that does not run and what to write instead, imports with `.ts`, `import type`, `tsconfig.json`, packages [stable since Node.js 24.12]; chapter `TypeStripping.md`
 - `RuntimeValidation.js`: a small validator, JSON, unknown fields and `__proto__`, `NaN`, empty text, forms, environment variables by name, useful messages, one check at the border; chapter `RuntimeValidation.md`
+- `JsDocTypes.js`: `@ts-check`, `@param`, `@typedef`, `@import`, `@template`, `@satisfies` against `@type`, fixed values without `@enum`, casts, empty lists [TypeScript 7]; chapter `JsDocTypes.md`
 
 ### 12-Third-Party
 

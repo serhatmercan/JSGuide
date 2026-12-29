@@ -94,6 +94,7 @@ and the editor. These options make `tsc` report what Node.js could not run:
 ## Related files
 
 - [TypeStripping.ts](TypeStripping.ts): every case of this chapter
+- [JsDocTypes.md](JsDocTypes.md): types without another file ending
 - [RuntimeValidation.md](RuntimeValidation.md): checking data while the program runs
 - [PackageJSON.md](../10-Modules-and-Tooling/PackageJSON.md): `type`, and short names with `imports`
 - [Publishing.md](../10-Modules-and-Tooling/Publishing.md): what belongs into a package

@@ -83,7 +83,7 @@ if (oOrder.Status == "1") close(oOrder);
 ```
 
 **Type check without a build:** `// @ts-check` in a file or `checkJs` for all lets TypeScript check JavaScript with
-JSDoc comments *(TypeScript documentation, not tested here)*. Planned: JSDoc types in `11`.
+JSDoc comments. See [JsDocTypes.md](../11-TypeScript-Interop/JsDocTypes.md).
 
 ## Trade-offs
 
@@ -141,4 +141,5 @@ the rest.
 - [Dependencies.md](Dependencies.md): exact versions of the tools
 - [Bundling.md](Bundling.md): the last step of the pipeline
 - [NodeTest.md](../09-Testing/NodeTest.md): tests and their exit code
-- [Coverage.md](../09-Testing/Coverage.md): what the tests reach. Planned: JSDoc types in `11`
+- [Coverage.md](../09-Testing/Coverage.md): what the tests reach
+- [JsDocTypes.md](../11-TypeScript-Interop/JsDocTypes.md): types in comments, checked without a build
