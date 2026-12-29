@@ -81,6 +81,8 @@ parser; when they run, and how to avoid a chain of requests, is in
 
 - **Setting something above the `import`.** It comes too late, because imports run first. Pass it to a function, or set
   it in a file that is imported before.
+- **`catch()` after `import()` that hides everything.** Take the second choice only for `ERR_MODULE_NOT_FOUND` and throw
+  other errors again, see [ErrorHandling.md](../01-Language-Core/ErrorHandling.md).
 - **No file ending.** `./price` works with `require()` and in some build tools, but not here.
 - **`import()` with a name from outside.** It runs the code that it finds. Choose from a fixed list, see
   [Injection.md](../07-Security/Injection.md).

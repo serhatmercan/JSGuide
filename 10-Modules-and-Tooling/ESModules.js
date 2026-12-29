@@ -308,13 +308,26 @@ runFiles({
     `
 });  // => Error: no settings
 
-// Optional Module: import() with a Second Choice
+// Optional Module: A Second Choice Only When the Module Is Missing
+// NOTE: Every other error is thrown again, otherwise a broken module looks like a missing one. The same code also comes
+//       when packer.js is there, but a file that it imports is not. Only the message names the missing file.
+const sChooseFile = `
+    async function loadPacker() {
+        try {
+            return await import("./packer.js");
+        } catch (oError) {
+            if (oError.code !== "ERR_MODULE_NOT_FOUND") throw oError;
+            return import("node:zlib");
+        }
+    }
+    const { gzipSync } = await loadPacker();
+    console.log(typeof gzipSync);
+`;
+runFiles({ "main.js": sChooseFile });  // => function
 runFiles({
-    "main.js": `
-        const { gzipSync } = await import("not-installed").catch(() => import("node:zlib"));
-        console.log(typeof gzipSync);
-    `
-});  // => function
+    "packer.js": `throw new Error("packer.js is broken");`,
+    "main.js": sChooseFile
+});  // => Error: packer.js is broken
 
 // Trap: Two Files That Wait for Each Other Never Finish
 // NOTE: main.js waits for plugin.js, and plugin.js imports main.js. No error, only a warning and exit code 13.
