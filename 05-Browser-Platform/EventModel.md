@@ -105,6 +105,7 @@ An own event stays inside a shadow root unless it has `composed: true`. Outside,
 
 ## Related files
 
+- [BrowserTesting.md](../09-Testing/BrowserTesting.md): what `click()` in a test does not show
 - [Event.js](Event.js): adding and removing listeners
 - [WebComponents.md](WebComponents.md): events that leave a component
 - [EventEmitter.js](../06-Node/EventEmitter.js): events in Node.js, and `EventTarget` there

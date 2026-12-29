@@ -167,6 +167,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `IntegrationTests.js`: own server on port 0, wrong answers on purpose, no foreign network, a folder for each test, test data, SQLite in memory, rollback after each test, a program in a second process [`await test()`, Node.js 24.3; `node:sqlite` release candidate]
 - `Coverage.js`: lines, branches and functions, files that no test imports, thresholds, comments that hide code, 100 % without a check, testing the tests by hand [coverage is experimental]; chapter `Coverage.md`
 - `PropertyTesting.js`: rules instead of single values, a generator with seed and borders, a smaller failing input, comparing with a simple version, traps
+- `BrowserTesting.md`: what needs a real browser, a simulated DOM measured, a click from a script against a real one, finding elements as a user does, waiting for a state, more than one browser, end-to-end tests
 
 ### 10-Modules-and-Tooling
 

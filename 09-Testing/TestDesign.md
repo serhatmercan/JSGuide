@@ -129,4 +129,5 @@ Nothing here depends on a version.
 - [IntegrationTests.js](IntegrationTests.js): several parts with a real server, folder and database
 - [PropertyTesting.js](PropertyTesting.js): a rule for many inputs
 - [Coverage.md](Coverage.md): breaking the code on purpose to test the tests
+- [BrowserTesting.md](BrowserTesting.md): what needs a real browser
 - [UnstableTests.md](UnstableTests.md): a test that passes only sometimes
