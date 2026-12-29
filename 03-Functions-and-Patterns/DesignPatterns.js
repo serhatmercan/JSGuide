@@ -68,7 +68,7 @@ class Stock {
     }
     setAmount(iAmount) {
         this.#iAmount = iAmount;
-        for (const notify of [...this.#aListeners]) {  // a copy, so a listener can remove itself
+        for (const notify of [...this.#aListeners]) {  // a copy: a listener added meanwhile waits
             notify(this.#iAmount);
         }
     }

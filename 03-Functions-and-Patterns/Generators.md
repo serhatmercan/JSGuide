@@ -23,9 +23,9 @@ to look at in the debugger *(team advice)*.
 
 ## How it works
 
-**Pull, not push.** Nothing runs until somebody asks. The call of a generator function executes not one line of it, so a
-check of the arguments throws only at the first `next()`. Put such checks into a normal function that returns the
-generator.
+**Pull, not push.** Nothing runs until somebody asks. The call of a generator function runs not one line of its body,
+only the defaults and the destructuring of its parameters. So a check of the arguments throws only at the first
+`next()`. Put such checks into a normal function that returns the generator.
 
 **One pass.** An iterator goes forward and cannot be reset. An iterable should therefore give a new iterator for each
 loop: `*[Symbol.iterator]() { … }` in a class does this. A generator object returns itself, so a second loop finds

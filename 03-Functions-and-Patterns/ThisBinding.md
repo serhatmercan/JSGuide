@@ -44,9 +44,9 @@ aNames.forEach((s) => oCart.add(s));  // the call has its dot again
 **bind** creates a new function that remembers `this` and the first arguments. A second `bind` can add arguments but not
 change `this`, because it only wraps the first bound function. `new` ignores the bound object.
 
-**Callbacks.** The one who calls decides. Array methods make a plain call, but take a second argument for `this`.
-`addEventListener` uses the element with the listener. A timer in Node.js passes its `Timeout` object, a browser the
-window.
+**Callbacks.** The one who calls decides. Array methods such as `map()` and `find()` make a plain call, but take a
+second argument for `this`; `reduce()` and `sort()` do not. `addEventListener` uses the element with the listener. A
+timer in Node.js passes its `Timeout` object, a browser the window.
 
 **Top level.** `this` is `undefined` in a module, `module.exports` in a CommonJS file, and the global object in a
 classic script.

@@ -14,7 +14,8 @@ oSteps.next();  // => { value: undefined, done: true }
 // Trap: Loops and Spread Do Not See the Value of return
 [...createSteps()];  // => ["read", "check"]
 
-// Lazy: The Call Runs Nothing, Not Even the Check of the Arguments
+// Lazy: The Call Does Not Run the Body, Not Even the Check of the Arguments
+// NOTE: Only defaults and destructuring of the parameters run at the call.
 function getError(run) {
     try {
         return run();
