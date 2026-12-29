@@ -169,6 +169,37 @@ runTests(sSuites, "--test-skip-pattern=price");  // => ok: adds, ok: removes, ok
 // Trap: A Filter w/out a Match Is Green, Only the File Is Reported
 runTests(sSuites, "--test-name-pattern=remvoes");  // => ok: cart.test.js, exit code 0
 
+// Trap: A Search That Finds No File Is Green, Too
+// NOTE: The default search and a pattern accept an empty result. Only the plain name of a missing file is an error.
+const sOneTest = `test("adds", () => {});`;
+runTests({ "cart.tests.js": sOneTest });   // => exit code 0 (the ending is .test.js)
+runTests(sOneTest, "tests/**/*.test.js");  // => exit code 0
+runTests(sOneTest, "price.test.js");       // => exit code 1
+
+// Protection: A Reporter of Your Own Counts the Tests and Sets the Exit Code
+// NOTE: A filter without a match reports one test, the file. So ask for the number that you expect, not only for
+//       more than 0.
+const oCounted = {
+    "cart.test.js": `test("adds", () => {}); test("removes", () => {});`,
+    "minimum.js": `
+        export default async function* countTests(oEvents) {
+            let iTests = 0;
+            for await (const { type: sType, data: oData } of oEvents) {
+                if (sType === "test:summary" && !oData.file) iTests = oData.counts.tests;
+            }
+            if (iTests >= 2) return;
+            process.exitCode = 1;
+            yield \`only \${iTests} tests\\n\`;
+        }
+    `
+};
+const aMinimum = [
+    "--test-reporter-destination=stdout", "--test-reporter=./minimum.js", "--test-reporter-destination=stderr"
+];
+runTests(oCounted, ...aMinimum);                                 // => ok: adds, ok: removes, exit code 0
+runTests(oCounted, ...aMinimum, "tests/**/*.test.js");           // => exit code 1
+runTests(oCounted, ...aMinimum, "--test-name-pattern=remvoes");  // => ok: cart.test.js, exit code 1
+
 // Shared State: Tests of One File See the Same Variables
 runTests(`
     const aCart = [];
@@ -193,6 +224,8 @@ runTests(`
 `, "--test-timeout=200");  // => not ok: loads, ok: adds, exit code 1
 
 // Trap: A Time Limit Cannot Interrupt a Loop, and the Slow Test Passes
+// NOTE: A loop that never ends is not stopped at all, and the run hangs. Then only a limit from outside helps, such as
+//       the one of the pipeline.
 runTests(`
     test("counts", { timeout: 20 }, () => {
         const iEnd = Date.now() + 200;

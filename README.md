@@ -4,7 +4,7 @@ Personal Notes, Practical Examples & JavaScript Reference
 
 **At a glance**
 
-- **126 example files**, about 22,000 lines of JavaScript, in 11 of 12 planned folders
+- **126 example files**, about 22,100 lines of JavaScript, in 11 of 12 planned folders
   ([Topics Covered](#topics-covered)). **Chapters:** 78.
 - **What runs where:** 93 files run to the end in Node.js, 2 stop there as expected, and 31 need
   a browser ([Running Examples](#running-examples)).

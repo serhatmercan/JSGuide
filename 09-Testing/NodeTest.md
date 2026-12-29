@@ -41,6 +41,8 @@ with results, use `run()`: it gives an event for each test, but it does not set 
 | `expectFailure`, and the test fails | `ok` | 0 |
 | `expectFailure`, and the test passes | `not ok` | 1 |
 | a filter that fits no test | the file is `ok` | 0 |
+| a pattern or the default search finds no file | no test at all | 0 |
+| the plain name of a missing file | `Could not find …` | 1 |
 | `process.exit(0)` in the tested code | the file is `ok`, its tests are missing | 0 |
 
 **Hooks** run around the suite (`before`, `after`) or around each test (`beforeEach`, `afterEach`). When one fails
@@ -75,7 +77,14 @@ imports changes; in our test a change of `price.js` started only the test file t
 
 - **No time limit.** The default is none. A promise that never settles kept `node --test` waiting until we stopped it.
   Set `--test-timeout` in the pipeline.
-- **A time limit against a loop.** The limit is a timer. A loop blocks it, and the slow test passes.
+- **A wrong folder or file name in the pipeline.** A pattern that fits nothing is green, also with a limit for coverage.
+  Count the tests: the last examples about files in [NodeTest.js](NodeTest.js) use a small reporter that sets the exit
+  code when there are fewer tests than expected.
+- **A time limit against a loop.** The limit is a timer in the same thread, and a loop blocks it. A slow loop passes.
+  A loop that never ends keeps the whole run waiting: with `timeout`, `--test-timeout`, `--test-force-exit` and
+  `--test-isolation=none` *(own tests)*. The parent process does not stop the file. Only a limit from outside does,
+  such as the one of the pipeline. On Windows, the looping file ended together with the stopped parent; not tested
+  elsewhere.
 - **`t.skip()` without `return`.** The rest of the test runs, and its failure does not count.
 - **`only` forgotten in a commit.** With `--test-only` in the pipeline, all the others are silently left out.
 - **A typing error in the filter.** The run is green, and no test has run. Look at the number of tests.
