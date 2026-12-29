@@ -126,4 +126,5 @@ sets.
 - [SupplyChain.md](../07-Security/SupplyChain.md): lockfile, install scripts, and other people's packages
 - [CommandLine.js](../06-Node/CommandLine.js): a program that a script starts
 - [Dependencies.md](Dependencies.md): ranges, lock file and duplicates
-- Planned: Workspaces, Publishing
+- [Workspaces.md](Workspaces.md): several packages in one repository
+- Planned: Publishing
