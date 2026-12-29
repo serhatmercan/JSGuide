@@ -82,12 +82,15 @@ Look for this problem in every place where a string with outside data goes to:
 
 ## Sources
 
-- Node.js: [`child_process.exec()`](https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback),
+- Node.js:
+  [`child_process.exec()`](https://nodejs.org/api/child_process.html#child_processexeccommand-options-callback),
   [`child_process.execFile()`](https://nodejs.org/api/child_process.html#child_processexecfilefile-args-options-callback),
-  [`path.relative()`](https://nodejs.org/api/path.html#pathrelativefrom-to), [SQLite](https://nodejs.org/api/sqlite.html),
-  [`node:vm`](https://nodejs.org/api/vm.html), [Deprecated APIs](https://nodejs.org/api/deprecations.html),
+  [`path.relative()`](https://nodejs.org/api/path.html#pathrelativefrom-to),
+  [SQLite](https://nodejs.org/api/sqlite.html), [`node:vm`](https://nodejs.org/api/vm.html),
+  [Deprecated APIs](https://nodejs.org/api/deprecations.html),
   [Security best practices](https://nodejs.org/en/learn/getting-started/security-best-practices)
-- OWASP (read 2026-12-23): [OS Command Injection Defense](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html),
+- OWASP (read 2026-12-23):
+  [OS Command Injection Defense](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html),
   [SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html),
   [Path Traversal Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.html),
   [NoSQL Security](https://cheatsheetseries.owasp.org/cheatsheets/NoSQL_Security_Cheat_Sheet.html),
