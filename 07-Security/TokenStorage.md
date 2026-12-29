@@ -106,4 +106,5 @@ the token leaves the page and works on another computer until it expires. That i
 ## Related files
 
 - [Storage.js](../05-Browser-Platform/Storage.js): the storage APIs and `document.cookie`
+- [ServiceWorker.md](../05-Browser-Platform/ServiceWorker.md): its caches also stay on the disk after the logout
 - [CSRF.js](CSRF.js): a session cookie, and a token that belongs to the session

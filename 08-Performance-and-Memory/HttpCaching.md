@@ -18,7 +18,8 @@ of somebody else.
 - HTML and data under a fixed address: store, but ask each time.
 - Personal data: only in the browser, or not at all.
 
-A service worker has its own cache, which your code controls. This chapter is about the cache that only knows headers.
+A service worker has its own cache, which your code controls, see
+[ServiceWorker.md](../05-Browser-Platform/ServiceWorker.md). This chapter is about the cache that only knows headers.
 
 ## How it works
 
@@ -127,4 +128,5 @@ server.
 - [Http.js](../05-Browser-Platform/Http.js): requests with `fetch`
 - [HttpServer.md](../06-Node/HttpServer.md): the server that sends the headers
 - [ResourceLoading.md](ResourceLoading.md): the order of the requests that remain
-- Planned: ServiceWorker, Bundling (hashed names from a build)
+- [ServiceWorker.md](../05-Browser-Platform/ServiceWorker.md): a cache that your code controls
+- Planned: Bundling (hashed names from a build)
