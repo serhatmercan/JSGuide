@@ -191,6 +191,7 @@ Each heading is a folder in the root of JSGuide; the lines below it are its file
 - `RuntimeValidation.js`: a small validator, JSON, unknown fields and `__proto__`, `NaN`, empty text, forms, environment variables by name, useful messages, one check at the border; chapter `RuntimeValidation.md`
 - `JsDocTypes.js`: `@ts-check`, `@param`, `@typedef`, `@import`, `@template`, `@satisfies` against `@type`, fixed values without `@enum`, casts, empty lists [TypeScript 7]; chapter `JsDocTypes.md`
 - `Narrowing.ts`: `unknown` against `any`, `typeof`, `in`, unions with a kind, `never` for a forgotten case, guards that lie, `as` and `!`, callbacks, what strict finds [TypeScript 7]; chapter `Narrowing.md`
+- `Declarations.md`: what a `.d.ts` is, making it from JSDoc, `types` in `exports`, `.d.mts` and `.d.cts`, a declaration that lies, `@types`, what gets into the package [TypeScript 7]
 
 ### 12-Third-Party
 

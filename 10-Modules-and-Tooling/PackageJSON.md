@@ -128,3 +128,4 @@ sets.
 - [Dependencies.md](Dependencies.md): ranges, lock file and duplicates
 - [Workspaces.md](Workspaces.md): several packages in one repository
 - [Publishing.md](Publishing.md): what gets into the package
+- [Declarations.md](../11-TypeScript-Interop/Declarations.md): the condition `types`

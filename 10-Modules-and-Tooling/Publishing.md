@@ -72,7 +72,8 @@ dependent package *(npm 12, read 2026-12-29)*. A secret that was in a package is
   [CommonJS.md](CommonJS.md).
 - **Many small main versions or rare big ones:** small ones are easier to follow. Announce a removal with a warning in a
   version before it.
-- **Types:** they belong into the package, and they are part of the promise. Planned: types in `11`.
+- **Types:** they belong into the package, and they are part of the promise. See
+  [Declarations.md](../11-TypeScript-Interop/Declarations.md).
 
 **Before a release** *(team advice)*:
 
@@ -108,4 +109,5 @@ dependent package *(npm 12, read 2026-12-29)*. A secret that was in a package is
 ## Related files
 
 - [PackageJSON.md](PackageJSON.md): `exports`, `engines` and `type`
+- [Declarations.md](../11-TypeScript-Interop/Declarations.md): types in the package, and declarations that lie
 - [SupplyChain.md](../07-Security/SupplyChain.md): tokens and trusted publishing
