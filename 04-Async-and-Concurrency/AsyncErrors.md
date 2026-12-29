@@ -93,6 +93,7 @@ rejection becomes an uncaught exception and the process ends with exit code 1.
 
 ## Related files
 
+- [AsyncTesting.js](../09-Testing/AsyncTesting.js): a forgotten `await` in a test
 - [PromiseCombinators.md](PromiseCombinators.md): what happens when one of several promises rejects
 - [EventLoop.md](EventLoop.md): why a timer callback runs outside your `try` block
 - [TryCatch.js](../01-Language-Core/TryCatch.js): synchronous errors

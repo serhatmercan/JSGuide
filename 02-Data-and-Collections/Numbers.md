@@ -108,6 +108,7 @@ Division drops the fraction. `Math` methods and plain `JSON.stringify()` do not 
 
 ## Related files
 
+- [PropertyTesting.js](../09-Testing/PropertyTesting.js): dividing an amount into parts without losing a cent
 - [Math.js](Math.js): the methods of `Math`, random numbers
 - [JSON.js](JSON.js): large numbers and `BigInt` in JSON
 - [Sqlite.js](../06-Node/Sqlite.js): 64 bit integers in a database

@@ -2,6 +2,10 @@
 
 What to test, and how with the tools that belong to Node.js.
 
+The rows are the reading order. Begin with the first three. Then take what your code needs: `Mocking.js` and
+`AsyncTesting.js` for parts and time, `UnstableTests.js` when a test is red only sometimes, `IntegrationTests.js` for
+server, files and database. The last four are for a project that has tests already, `LegacyTests.js` for one that has none.
+
 | File | Covers | Runs in | Version | Chapter |
 |---|---|---|---|---|
 | [TestDesign.md](TestDesign.md) | what is worth a test, behaviour instead of steps, names, one reason to fail, values at the limits, kinds of tests and their price, stub, spy, fake and mock, deleting a test | — | — | — |
