@@ -3,9 +3,16 @@
 JSGuide has no rules of its own: it is a collection of lookup snippets and
 short chapters, and UI5 code follows the UI rules of UIGuide. ai/AGENTS.md
 therefore holds a fixed text (where rules are, and the labels an assistant
-must respect) and a generated map from topics to files.
+must respect) and a generated map: for each area folder its topics in one
+line, then one short line per file. What a file covers in detail is not in it,
+because the file is loaded in every session of a project that imports it; an
+assistant finds that in the folder README.
 
-The map comes from the table in the README.md of each area folder
+A line has the file name and marks: "B" for a browser file, "NB" for one that
+runs in both, "stops" for one that stops in Node.js, "+ch" for a chapter with
+the same name, and the version in brackets.
+
+The files come from the table in the README.md of each area folder
 (NN-Title-Words/), with the columns
     File | Covers | Runs in | Version | Chapter
 - File: [Topic.js](Topic.js), or [Topic.md](Topic.md) for a topic that has
@@ -14,8 +21,8 @@ The map comes from the table in the README.md of each area folder
 - Chapter: [Topic.md](Topic.md) or "—".
 Folders that do not exist yet are not an error.
 
-The table "Topics Covered" in the root README.md (Folder | Covers | Files) is
-checked, not used for the map: every area folder needs a row with a link and
+The topics of a folder come from "Covers" in the table "Topics Covered" of the
+root README.md (Folder | Covers | Files). That table is checked, too: every area folder needs a row with a link and
 the number of rows in its folder table; a folder that does not exist yet has
 no link and the text *planned*.
 
@@ -65,6 +72,7 @@ ROOT_COLUMNS = ["Folder", "Covers", "Files"]
 PLANNED = "*planned*"
 GLANCE_TITLE = "**At a glance**"
 NONE = "—"
+MARKS = {NODE: "", STOPS: "stops", BOTH: "NB", BROWSER: "B", NONE: ""}  # explained in MAP_HEADER
 SIZE = re.compile(r"\[ai/AGENTS\.md\]\(ai/AGENTS\.md\)\s+\(([0-9]+\.[0-9]) KB\)")  # stated under "At a glance"
 TOPIC_SUFFIXES = (".js", ".cjs", ".mjs", ".ts", ".md")
 
@@ -88,19 +96,27 @@ HEADER = (
 MAP_HEADER = (
     "\n## 2 Where to look\n"
     "\n"
-    "Each heading is a folder in the root of JSGuide; the lines below it are its files. In a project "
-    "that imports this file, read them under `../JSGuide/` when the guide is cloned next to the "
-    f"project, or under {REPOSITORY}/blob/master/. Brackets show the version to watch.\n"
+    "Each heading is a folder in the root of JSGuide. Below it stand its topics in one line, then its "
+    "files. Choose the folder and the file by name. If the name does not tell enough, open the "
+    "`README.md` of that folder: its table says what each file covers. In a project that imports this "
+    "file, read them under `../JSGuide/` when the guide is cloned next to the project, or under "
+    f"{REPOSITORY}/blob/master/.\n"
+    "\n"
+    "Marks:\n"
+    "\n"
+    "- `B`: needs a browser page, and in `12-Third-Party` also the library. Do not run it in Node.js.\n"
+    "- `NB`: runs in Node.js and in the browser.\n"
+    "- `stops`: stops in Node.js as expected, which is not a defect to fix. Its `// STOPS IN NODE.JS:` "
+    "line names the error.\n"
+    "- `+ch`: a chapter with the same name and the ending `.md` explains the reasons.\n"
+    "- Brackets: the version or feature to watch.\n"
 )
 
 LABELS = (
     "\n## 3 Labels to respect\n"
     "\n"
-    "- Browser files need a page, and some also a library; do not run them in Node.js: {browser}.\n"
-    "- `Node.js, browser` files run in both: {both}.\n"
-    "- Files that stop in Node.js as expected, which is not a defect to fix: {stops}. Their "
-    "`// STOPS IN NODE.JS:` line names the error.\n"
-    "- All other examples run to the end with Node.js 24 and 26, unless their first line names a newer version.\n"
+    "- Examples without the mark `B` or `stops` run to the end with Node.js 24 and 26, unless their first "
+    "line names a newer version.\n"
     "- `VERSION-DEPENDENT`: the first line of a file, or a note in a chapter, names the edition, the "
     "Node.js version and the browser support. Check them against the target before you use the feature.\n"
     "- Chapters are the `.md` files next to the examples. Read the chapter before you choose between "
@@ -111,8 +127,8 @@ LABELS = (
     "- Third-party libraries, not plain JavaScript: everything in `12-Third-Party`. "
     "Use them only if the project already does.\n"
     "- Legacy patterns are kept on purpose for comparison: `XMLHttpRequest` in `AJAX.js`, `$.ajax` in `jQuery.js`, "
-    "`substr` in `String.js`, `var` in `Definition.js` and `Fundamentals.js`. Do not modernize them; in "
-    "new code use `fetch`, `slice`, `const` and `let`.\n"
+    "`substr` in `String.js`, `var` in `Definition.js`, `Fundamentals.js`, `ScopeAndClosures.js` "
+    "and `LegacyTests.js`. Do not modernize them; in new code use `fetch`, `slice`, `const` and `let`.\n"
     "- Demo endpoints (`jsonplaceholder.typicode.com`), service paths, keys (`\"xxx\"`) and names are "
     "placeholders. Replace them with values of the project.\n"
 )
@@ -216,26 +232,27 @@ def read_areas() -> list[Area]:
     return areas
 
 
-def check_root_table(areas: list[Area]) -> None:
-    """Compare the folders and file counts of the root README with the area folders."""
+def check_root_table(areas: list[Area]) -> dict[str, str]:
+    """Compare the root README with the area folders and return the topics of each folder."""
     text = README.read_text(encoding="utf-8")
     section = re.search(rf"^## {ROOT_SECTION}\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL)
     table = table_cells(section.group(1).splitlines()) if section else []
     if len(table) < 3 or table[0] != ROOT_COLUMNS or any(len(cells) != 3 for cells in table):
         raise SystemExit(f'error: README.md: no table {" | ".join(ROOT_COLUMNS)} under "{ROOT_SECTION}"')
     expected = {f"[{area.folder}]({area.folder}/README.md)": str(len(area.topics)) for area in areas}
-    found: set[str] = set()
-    for folder, _covers, count in table[2:]:
+    found: dict[str, str] = {}
+    for folder, covers, count in table[2:]:
         if count == PLANNED and AREA.match(folder) and not (ROOT / folder).exists():
             continue
         if folder not in expected or folder in found:
             raise SystemExit(f"error: README.md: wrong or repeated folder row: {folder} | {count}")
         if count != expected[folder]:
             raise SystemExit(f"error: README.md: {folder} has the count {count}, its table has {expected[folder]} files")
-        found.add(folder)
-    missing = sorted(set(expected) - found)
+        found[folder] = covers
+    missing = sorted(set(expected) - set(found))
     if missing:
         raise SystemExit(f"error: README.md: no row for {', '.join(missing)}")
+    return {folder.partition("]")[0][1:]: covers for folder, covers in found.items()}
 
 
 def check_glance(areas: list[Area]) -> None:
@@ -281,27 +298,22 @@ def check_size(data: bytes) -> None:
         )
 
 
-def map_lines(area: Area) -> list[str]:
-    """Return the heading and one line per topic of a folder."""
-    lines = [f"\n### {area.folder}\n\n"]
+def map_lines(area: Area, covers: str) -> list[str]:
+    """Return the heading, the topics and one short line per file of a folder."""
+    lines = [f"\n### {area.folder}\n\n{covers}\n\n"]
     for topic in area.topics:
-        version = "" if topic.version == NONE else f" [{topic.version}]"
-        chapter = f"; chapter `{topic.chapter.rpartition('/')[2]}`" if topic.chapter else ""
-        lines.append(f"- `{topic.path.rpartition('/')[2]}`: {topic.covers}{version}{chapter}\n")
+        version = "" if topic.version == NONE else f"[{topic.version}]"
+        parts = [f"`{topic.path.rpartition('/')[2]}`", MARKS[topic.runs_in], "+ch" if topic.chapter else "", version]
+        lines.append(f"- {' '.join(filter(None, parts))}\n")
     return lines
 
 
 def build() -> str:
     areas = read_areas()
-    check_root_table(areas)
+    covers = check_root_table(areas)
     check_glance(areas)
-
-    def names(runs_in: str) -> str:
-        found = [f"`{topic.path}`" for area in areas for topic in area.topics if topic.runs_in == runs_in]
-        return ", ".join(found) or "none yet"
-
-    labels = LABELS.format(browser=names(BROWSER), both=names(BOTH), stops=names(STOPS))
-    return "".join([HEADER, MAP_HEADER, *(line for area in areas for line in map_lines(area)), labels])
+    lines = [line for area in areas for line in map_lines(area, covers[area.folder])]
+    return "".join([HEADER, MAP_HEADER, *lines, LABELS])
 
 
 def main() -> int:

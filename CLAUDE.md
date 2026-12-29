@@ -61,6 +61,12 @@ not add a rules file. UI5 code follows UIGuide's docs/UI-Development-Rules.md
   "Topics Covered", adds, moves or removes a topic file, or changes the
   script, regenerate it;
   `python tools/build_agents_map.py --check` must pass.
+- `ai/AGENTS.md` stays short, because it is loaded in every session of a project
+  that imports it. It holds for each folder its topics ("Covers" in "Topics
+  Covered") and one line per file: the name, the marks `B` (browser), `NB`
+  (both), `stops` and `+ch` (chapter), and the version. "Covers" of the folder
+  README is not in it. So a topic that nobody would guess from a file name
+  belongs into "Topics Covered".
 - The generator also compares the numbers under "At a glance" in the root README
   (example files, chapters, files per runtime). A wrong number stops the normal
   build too, not only `--check`. After adding a file: correct the root README
